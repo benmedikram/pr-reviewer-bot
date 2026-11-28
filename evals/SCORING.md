@@ -35,3 +35,4 @@ If a condition is run more than once, report each run separately (and the range)
 
 2026-11-10: clarified that location alone never makes a finding ambiguous (made after labeling the first 5 rows, before any results were computed).
 2026-11-13: added the definition of emitted findings, the labeling procedure and the rule for repeated runs. These document how experiment 0 was scored and change no label or result.
+2026-11-28: a finding based on a convention that postdates the PR is judged low-value, with the justification "convention postdates the PR" 
