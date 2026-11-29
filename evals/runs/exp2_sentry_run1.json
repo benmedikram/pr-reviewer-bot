@@ -1,0 +1,23 @@
+{
+  "label": "exp2_sentry_run1",
+  "condition": "sentry",
+  "date_utc": "2026-11-29T18:12:04+00:00",
+  "model": "openai/gpt-oss-120b",
+  "temperature": 0,
+  "prompt_version": "playbook-v2",
+  "prompt_template_sha256": "55f4d912e8bba677478bfe3fec19b5e3de6537b240cda5e65612e4f4edc95227",
+  "playbook_file": "evals\\playbooks\\sentry_AGENTS.md",
+  "playbook_sha256": "d3d4e0941757e1576bea893c6cc55341234ea1a17dfcc3d296971893c702ee86",
+  "max_chars": 6000,
+  "pause_s": 45,
+  "bot_commit": "4ebae9a",
+  "code_uncommitted_changes": false,
+  "usage": {
+    "calls": 46,
+    "input_tokens": 106805,
+    "output_tokens": 26762,
+    "failed_attempts": 16
+  },
+  "cost_usd": 0.032078,
+  "pricing": "$0.15 / $0.60 per million input / output tokens, no caching discount"
+}
