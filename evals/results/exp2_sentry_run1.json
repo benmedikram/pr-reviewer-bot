@@ -1,0 +1,394 @@
+[
+  {
+    "repo": "getsentry/sentry",
+    "pr": 94376,
+    "pr_title": "feat(upsampling) - Support upsampled error count with performance optimizations",
+    "kept": [
+      {
+        "file": "src/sentry/api/helpers/error_upsampling.py",
+        "line": 74,
+        "severity": "low",
+        "message": "Import inside function body; imports should be at module level unless required to avoid a circular import.",
+        "confidence": 0.9
+      },
+      {
+        "file": "tests/sentry/api/helpers/test_error_upsampling.py",
+        "line": 21,
+        "severity": "low",
+        "message": "Test creates Organization model directly via Organization.objects.create; tests should use fixtures or factory methods per testing guidelines.",
+        "confidence": 0.9
+      },
+      {
+        "file": "tests/snuba/api/endpoints/test_organization_events_stats.py",
+        "line": 3578,
+        "severity": "medium",
+        "message": "Test includes a real customer identifier (user email) in event tags, which should be avoided per AGENTS.md rule 4.",
+        "confidence": 0.95
+      },
+      {
+        "file": "tests/snuba/api/endpoints/test_organization_events_stats.py",
+        "line": 3601,
+        "severity": "medium",
+        "message": "Test uses a real organization slug in request parameters, which should be avoided per AGENTS.md rule 4.",
+        "confidence": 0.95
+      }
+    ],
+    "dropped": [],
+    "calls": 6,
+    "chunk_sizes": [
+      4439,
+      4398,
+      1649,
+      4443,
+      5802,
+      2022
+    ],
+    "diff_chars": 22375,
+    "diff_sha256": "eff887f75d92168cf9ac737a5f33bad83204aa102e057d97acdfc6ac24f200cd"
+  },
+  {
+    "repo": "getsentry/sentry",
+    "pr": 93824,
+    "pr_title": "Span Buffer Multiprocess Enhancement with Health Monitoring",
+    "kept": [
+      {
+        "file": "CLAUDE.md",
+        "line": 451,
+        "severity": "medium",
+        "message": "Use of hasattr() to narrow a union type; should use isinstance()",
+        "confidence": 1.0
+      },
+      {
+        "file": "src/sentry/spans/consumers/process/flusher.py",
+        "line": 86,
+        "severity": "low",
+        "message": "Concrete type 'list[int]' used for input parameter 'shards'; abstract type like 'Sequence[int]' is preferred per typing guidelines.",
+        "confidence": 0.93
+      },
+      {
+        "file": "src/sentry/spans/consumers/process/flusher.py",
+        "line": 137,
+        "severity": "low",
+        "message": "Concrete type 'list[int]' used for input parameter 'shards' in staticmethod; abstract type like 'Sequence[int]' is preferred per typing guidelines.",
+        "confidence": 0.93
+      }
+    ],
+    "dropped": [],
+    "calls": 5,
+    "chunk_sizes": [
+      2581,
+      5977,
+      4651,
+      3579,
+      2935
+    ],
+    "diff_chars": 19221,
+    "diff_sha256": "086d41689ed4dc1c2b0b33ef0e33139c906c009f178f32f9a0392f63cdeb6342"
+  },
+  {
+    "repo": "getsentry/sentry",
+    "pr": 77754,
+    "pr_title": "feat(ecosystem): Implement cross-system issue synchronization",
+    "kept": [
+      {
+        "file": "tests/sentry/integrations/services/test_assignment_source.py",
+        "line": 9,
+        "severity": "low",
+        "message": "Uses concrete dict type for type hint; prefer abstract Mapping from collections.abc per Python typing guidelines.",
+        "confidence": 0.95
+      },
+      {
+        "file": "tests/sentry/models/test_groupassignee.py",
+        "line": 199,
+        "severity": "medium",
+        "message": "Test creates model instance directly via ExternalIssue.objects.create; use fixture or factory instead.",
+        "confidence": 0.96
+      },
+      {
+        "file": "tests/sentry/models/test_groupassignee.py",
+        "line": 203,
+        "severity": "medium",
+        "message": "Test creates model instance directly via GroupLink.objects.create; use fixture or factory instead.",
+        "confidence": 0.96
+      }
+    ],
+    "dropped": [
+      {
+        "file": "src/sentry/integrations/utils/sync.py",
+        "line": 129,
+        "severity": "medium",
+        "message": "Import inside function body may cause performance issues; move to top-level unless required to avoid a circular import.",
+        "confidence": 0.95
+      }
+    ],
+    "calls": 4,
+    "chunk_sizes": [
+      5756,
+      5171,
+      1468,
+      4546
+    ],
+    "diff_chars": 16941,
+    "diff_sha256": "b4ff3810b7c2cd48975fd3f530a00675c8630ae011dd12f49de84d01695bfd41"
+  },
+  {
+    "repo": "getsentry/sentry",
+    "pr": 80528,
+    "pr_title": "ref(crons): Reorganize incident creation / issue occurrence logic",
+    "kept": [
+      {
+        "file": "src/sentry/monitors/logic/incident_occurrence.py",
+        "line": 34,
+        "severity": "low",
+        "message": "Import inside function body; avoid unless required for circular import.",
+        "confidence": 0.9
+      },
+      {
+        "file": "src/sentry/monitors/logic/incident_occurrence.py",
+        "line": 35,
+        "severity": "low",
+        "message": "Import inside function body; avoid unless required for circular import.",
+        "confidence": 0.9
+      },
+      {
+        "file": "src/sentry/monitors/logic/incidents.py",
+        "line": 19,
+        "severity": "medium",
+        "message": "Import inside function body; consider moving to module level unless required to avoid a circular import.",
+        "confidence": 0.75
+      },
+      {
+        "file": "src/sentry/monitors/logic/incidents.py",
+        "line": 94,
+        "severity": "medium",
+        "message": "Potential N+1 query: creating incident occurrences inside a loop may trigger additional database writes per iteration; consider bulk creation or batching.",
+        "confidence": 0.6
+      }
+    ],
+    "dropped": [],
+    "calls": 5,
+    "chunk_sizes": [
+      5728,
+      4815,
+      1189,
+      5833,
+      4306
+    ],
+    "diff_chars": 21117,
+    "diff_sha256": "38db08bf25b41a1df1e6c11da1f1d85dd3b7d2bf685bed580b13eea1eace954f"
+  },
+  {
+    "repo": "getsentry/sentry",
+    "pr": 95633,
+    "pr_title": "feat(uptime): Add ability to use queues to manage parallelism",
+    "kept": [
+      {
+        "file": "tests/sentry/remote_subscriptions/consumers/test_queue_consumer.py",
+        "line": 380,
+        "severity": "low",
+        "message": "Import inside function body; imports should be at module level unless needed to avoid a circular import.",
+        "confidence": 0.95
+      },
+      {
+        "file": "tests/sentry/uptime/consumers/test_results_consumer.py",
+        "line": 1722,
+        "severity": "low",
+        "message": "Branching logic (if) inside test method; tests should be procedural.",
+        "confidence": 0.95
+      },
+      {
+        "file": "tests/sentry/uptime/consumers/test_results_consumer.py",
+        "line": 1769,
+        "severity": "low",
+        "message": "Branching logic (if) inside test method; tests should be procedural.",
+        "confidence": 0.95
+      },
+      {
+        "file": "tests/sentry/uptime/consumers/test_results_consumer.py",
+        "line": 1816,
+        "severity": "low",
+        "message": "Branching logic (if) inside test method; tests should be procedural.",
+        "confidence": 0.95
+      },
+      {
+        "file": "tests/sentry/uptime/consumers/test_results_consumer.py",
+        "line": 1863,
+        "severity": "medium",
+        "message": "Test contains branching logic (if statement) which is discouraged; tests should be procedural.",
+        "confidence": 0.95
+      },
+      {
+        "file": "tests/sentry/uptime/consumers/test_results_consumer.py",
+        "line": 1916,
+        "severity": "medium",
+        "message": "Test contains branching logic (if statement) which is discouraged; tests should be procedural.",
+        "confidence": 0.95
+      },
+      {
+        "file": "tests/sentry/uptime/consumers/test_results_consumer.py",
+        "line": 1965,
+        "severity": "low",
+        "message": "Test contains branching logic (if statement) which is discouraged; tests should be procedural.",
+        "confidence": 0.95
+      },
+      {
+        "file": "tests/sentry/uptime/consumers/test_results_consumer.py",
+        "line": 1980,
+        "severity": "low",
+        "message": "Test contains branching logic (if statement) which is discouraged; tests should be procedural.",
+        "confidence": 0.95
+      },
+      {
+        "file": "tests/sentry/uptime/consumers/test_results_consumer.py",
+        "line": 2122,
+        "severity": "medium",
+        "message": "Branching logic inside test; tests should be procedural.",
+        "confidence": 1.0
+      }
+    ],
+    "dropped": [],
+    "calls": 13,
+    "chunk_sizes": [
+      1126,
+      5762,
+      5782,
+      1752,
+      5164,
+      5803,
+      5788,
+      4881,
+      2101,
+      5864,
+      5871,
+      5864,
+      2308
+    ],
+    "diff_chars": 55464,
+    "diff_sha256": "9d27364454bc6d7e25e7b07b94b6220d967d6e3cb1d883bc65ec92827dfdb4fe"
+  },
+  {
+    "repo": "getsentry/sentry",
+    "pr": 80168,
+    "pr_title": "feat(workflow_engine): Add in hook for producing occurrences from the stateful detector",
+    "kept": [
+      {
+        "file": "src/sentry/workflow_engine/models/detector.py",
+        "line": 59,
+        "severity": "low",
+        "message": "Use typing.Type[GroupType] instead of builtins.type[GroupType] for the return annotation.",
+        "confidence": 0.9
+      }
+    ],
+    "dropped": [
+      {
+        "file": "src/sentry/workflow_engine/processors/detector.py",
+        "line": 48,
+        "severity": "low",
+        "message": "Uses concrete type list for input parameter 'detectors'; abstract type Sequence should be used per typing guidelines.",
+        "confidence": 0.95
+      },
+      {
+        "file": "tests/sentry/workflow_engine/processors/test_detector.py",
+        "line": 1,
+        "severity": "low",
+        "message": "Test imports unittest and likely uses unittest.TestCase; pytest style is preferred per tests guidelines.",
+        "confidence": 0.8
+      }
+    ],
+    "calls": 8,
+    "chunk_sizes": [
+      2401,
+      5068,
+      3912,
+      2602,
+      4848,
+      4254,
+      3850,
+      3544
+    ],
+    "diff_chars": 29004,
+    "diff_sha256": "09764ac9a03a1ea65bca6451e56c14ec337a75ac0d232e0a5a0bbc319b13d917"
+  },
+  {
+    "repo": "getsentry/sentry",
+    "pr": 67876,
+    "pr_title": "GitHub OAuth Security Enhancement",
+    "kept": [
+      {
+        "file": "src/sentry/integrations/github/integration.py",
+        "line": 423,
+        "severity": "high",
+        "message": "External network call (safe_urlopen) performed synchronously in request handling; should be moved to a background task to avoid blocking the request.",
+        "confidence": 0.95
+      },
+      {
+        "file": "tests/sentry/integrations/github/test_integration.py",
+        "line": 451,
+        "severity": "medium",
+        "message": "Uses unittest-style assertion self.assertTemplateUsed; pytest style assertions are preferred.",
+        "confidence": 0.9
+      },
+      {
+        "file": "tests/sentry/integrations/github/test_integration.py",
+        "line": 429,
+        "severity": "low",
+        "message": "Hard\u2011coded real email address in test code; real customer identifiers should not appear in code, tests, or fixtures.",
+        "confidence": 0.85
+      },
+      {
+        "file": "tests/sentry/integrations/github/test_integration.py",
+        "line": 430,
+        "severity": "low",
+        "message": "Hard\u2011coded real organization name in test code; real customer identifiers should not appear in code, tests, or fixtures.",
+        "confidence": 0.85
+      }
+    ],
+    "dropped": [
+      {
+        "file": "tests/sentry/integrations/github/test_integration.py",
+        "line": 260,
+        "severity": "low",
+        "message": "Unittest-style assertion used; pytest style assertions preferred.",
+        "confidence": 0.95
+      },
+      {
+        "file": "tests/sentry/integrations/github/test_integration.py",
+        "line": 344,
+        "severity": "low",
+        "message": "Unittest-style assertion used; pytest style assertions preferred.",
+        "confidence": 0.95
+      },
+      {
+        "file": "tests/sentry/integrations/github/test_integration.py",
+        "line": 371,
+        "severity": "low",
+        "message": "Unittest-style assertion used; pytest style assertions preferred.",
+        "confidence": 0.95
+      },
+      {
+        "file": "tests/sentry/integrations/github/test_integration.py",
+        "line": 714,
+        "severity": "medium",
+        "message": "Uses unittest-style assertion self.assertTemplateUsed; pytest style assertions are preferred.",
+        "confidence": 0.9
+      },
+      {
+        "file": "tests/sentry/integrations/github/test_integration.py",
+        "line": 741,
+        "severity": "medium",
+        "message": "Uses unittest-style assertion self.assertDialogSuccess; pytest style assertions are preferred.",
+        "confidence": 0.9
+      }
+    ],
+    "calls": 5,
+    "chunk_sizes": [
+      3321,
+      3057,
+      5190,
+      4004,
+      4864
+    ],
+    "diff_chars": 19655,
+    "diff_sha256": "14aeb3352ca31a878eca6b829c0bd0d7eb86da3437e44acb2ce777d6b10dbde6"
+  }
+]
