@@ -1,0 +1,461 @@
+[
+  {
+    "repo": "getsentry/sentry",
+    "pr": 94376,
+    "pr_title": "feat(upsampling) - Support upsampled error count with performance optimizations",
+    "kept": [
+      {
+        "file": "src/sentry/api/endpoints/organization_events_stats.py",
+        "line": 124,
+        "severity": "medium",
+        "message": "User-visible error message changed without corresponding entry in CHANGES.md.",
+        "confidence": 0.95
+      },
+      {
+        "file": "src/sentry/api/helpers/error_upsampling.py",
+        "line": 12,
+        "severity": "medium",
+        "message": "Missing CHANGES.md entry for new public helper functions related to error upsampling.",
+        "confidence": 0.95
+      },
+      {
+        "file": "src/sentry/search/events/datasets/discover.py",
+        "line": 1041,
+        "severity": "medium",
+        "message": "Missing CHANGES.md entry and documentation update for new aggregation function 'upsampled_count'.",
+        "confidence": 0.95
+      },
+      {
+        "file": "src/sentry/testutils/factories.py",
+        "line": 351,
+        "severity": "medium",
+        "message": "Broad except catches all exceptions and silently ignores them, potentially hiding errors.",
+        "confidence": 0.95
+      },
+      {
+        "file": "src/sentry/testutils/factories.py",
+        "line": 356,
+        "severity": "medium",
+        "message": "Broad except catches all exceptions and silently ignores them, potentially hiding errors.",
+        "confidence": 0.95
+      },
+      {
+        "file": "src/sentry/testutils/factories.py",
+        "line": 353,
+        "severity": "low",
+        "message": "Nit: Condition 'if client_sample_rate:' skips zero values, ignoring a valid sample_rate of 0.",
+        "confidence": 0.94
+      },
+      {
+        "file": "tests/snuba/api/endpoints/test_organization_events_stats.py",
+        "line": 3559,
+        "severity": "medium",
+        "message": "self.user is used before being assigned in setUp, which can cause an AttributeError or incorrect authentication for the test suite.",
+        "confidence": 0.96
+      }
+    ],
+    "dropped": [],
+    "calls": 6,
+    "chunk_sizes": [
+      4439,
+      4398,
+      1649,
+      4443,
+      5802,
+      2022
+    ],
+    "diff_chars": 22375,
+    "diff_sha256": "eff887f75d92168cf9ac737a5f33bad83204aa102e057d97acdfc6ac24f200cd"
+  },
+  {
+    "repo": "getsentry/sentry",
+    "pr": 67876,
+    "pr_title": "GitHub OAuth Security Enhancement",
+    "kept": [
+      {
+        "file": "src/sentry/integrations/github/integration.py",
+        "line": 344,
+        "severity": "medium",
+        "message": "User-visible behavior change (added OAuthLoginView to pipeline views) without a corresponding entry in CHANGES.md.",
+        "confidence": 0.95
+      },
+      {
+        "file": "src/sentry/integrations/github/integration.py",
+        "line": 428,
+        "severity": "medium",
+        "message": "Broad `except Exception:` catches all errors and silently discards them, potentially hiding failures.",
+        "confidence": 0.96
+      },
+      {
+        "file": "src/sentry/integrations/github/integration.py",
+        "line": 389,
+        "severity": "medium",
+        "message": "Adds new public OAuthLoginView class introducing user-visible behavior but no entry added to CHANGES.md.",
+        "confidence": 0.92
+      },
+      {
+        "file": "tests/sentry/integrations/github/test_integration.py",
+        "line": 116,
+        "severity": "high",
+        "message": "Hard-coded secret token in test code.",
+        "confidence": 0.95
+      }
+    ],
+    "dropped": [],
+    "calls": 5,
+    "chunk_sizes": [
+      3321,
+      3057,
+      5190,
+      4004,
+      4864
+    ],
+    "diff_chars": 19655,
+    "diff_sha256": "14aeb3352ca31a878eca6b829c0bd0d7eb86da3437e44acb2ce777d6b10dbde6"
+  },
+  {
+    "repo": "getsentry/sentry",
+    "pr": 93824,
+    "pr_title": "Span Buffer Multiprocess Enhancement with Health Monitoring",
+    "kept": [
+      {
+        "file": "src/sentry/spans/consumers/process/factory.py",
+        "line": 74,
+        "severity": "medium",
+        "message": "Potential unhandled None value for max_processes when flusher_processes is omitted; SpanFlusher may expect an int and could raise an error.",
+        "confidence": 0.93
+      },
+      {
+        "file": "src/sentry/spans/consumers/process/flusher.py",
+        "line": 65,
+        "severity": "high",
+        "message": "Potential division by zero when max_processes or assigned_shards is zero; process_index = i % self.num_processes will raise ZeroDivisionError.",
+        "confidence": 0.95
+      },
+      {
+        "file": "src/sentry/spans/consumers/process/flusher.py",
+        "line": 247,
+        "severity": "medium",
+        "message": "Potential type error: self.process_restarts was previously an integer counter but is now accessed as a dict with a process_index key, which may raise TypeError or KeyError if not initialized as a dict.",
+        "confidence": 0.85
+      },
+      {
+        "file": "src/sentry/spans/consumers/process/flusher.py",
+        "line": 251,
+        "severity": "medium",
+        "message": "Potential type error: incrementing self.process_restarts[process_index] assumes self.process_restarts is a dict, but earlier code treated it as an int counter; this mismatch could cause runtime errors.",
+        "confidence": 0.85
+      },
+      {
+        "file": "src/sentry/spans/consumers/process/flusher.py",
+        "line": 267,
+        "severity": "high",
+        "message": "Potential AttributeError: the renamed call to self._ensure_processes_alive() may not correspond to an existing method (original was self._ensure_process_alive()). This looks like a typo that would raise at runtime.",
+        "confidence": 0.8
+      }
+    ],
+    "dropped": [],
+    "calls": 5,
+    "chunk_sizes": [
+      2581,
+      5977,
+      4651,
+      3579,
+      2935
+    ],
+    "diff_chars": 19221,
+    "diff_sha256": "086d41689ed4dc1c2b0b33ef0e33139c906c009f178f32f9a0392f63cdeb6342"
+  },
+  {
+    "repo": "getsentry/sentry",
+    "pr": 77754,
+    "pr_title": "feat(ecosystem): Implement cross-system issue synchronization",
+    "kept": [],
+    "dropped": [],
+    "calls": 4,
+    "chunk_sizes": [
+      5756,
+      5171,
+      1468,
+      4546
+    ],
+    "diff_chars": 16941,
+    "diff_sha256": "b4ff3810b7c2cd48975fd3f530a00675c8630ae011dd12f49de84d01695bfd41"
+  },
+  {
+    "repo": "getsentry/sentry",
+    "pr": 80528,
+    "pr_title": "ref(crons): Reorganize incident creation / issue occurrence logic",
+    "kept": [
+      {
+        "file": "src/sentry/monitors/logic/incident_occurrence.py",
+        "line": 148,
+        "severity": "medium",
+        "message": "Potential unhandled edge case: get_text_list is called with an empty list when failed_checkins contains no recognized statuses, which may produce an empty string or error.",
+        "confidence": 0.7
+      },
+      {
+        "file": "src/sentry/monitors/logic/incidents.py",
+        "line": 59,
+        "severity": "medium",
+        "message": "Potential IndexError if failure_issue_threshold is zero or no previous checkins are found; validate threshold > 0 before accessing previous_checkins[0].",
+        "confidence": 0.9
+      },
+      {
+        "file": "src/sentry/monitors/logic/mark_failed.py",
+        "line": 4,
+        "severity": "high",
+        "message": "Removed import of `timezone`; subsequent code may reference `timezone` and raise a NameError at runtime.",
+        "confidence": 0.8
+      },
+      {
+        "file": "src/sentry/monitors/types.py",
+        "line": 105,
+        "severity": "high",
+        "message": "Missing import for `TypedDict` and `datetime` used in `SimpleCheckIn` definition, which will raise NameError at import time.",
+        "confidence": 0.95
+      },
+      {
+        "file": "src/sentry/monitors/logic/mark_failed.py",
+        "line": 79,
+        "severity": "medium",
+        "message": "`try_incident_threshold` is called but not imported or defined in this module, which may cause a NameError at runtime.",
+        "confidence": 0.8
+      }
+    ],
+    "dropped": [],
+    "calls": 5,
+    "chunk_sizes": [
+      5728,
+      4815,
+      1189,
+      5833,
+      4306
+    ],
+    "diff_chars": 21117,
+    "diff_sha256": "38db08bf25b41a1df1e6c11da1f1d85dd3b7d2bf685bed580b13eea1eace954f"
+  },
+  {
+    "repo": "getsentry/sentry",
+    "pr": 95633,
+    "pr_title": "feat(uptime): Add ability to use queues to manage parallelism",
+    "kept": [
+      {
+        "file": "src/sentry/consumers/__init__.py",
+        "line": 121,
+        "severity": "high",
+        "message": "User-visible behavior change: added new mode 'thread-queue-parallel' to click.Choice without a corresponding entry in CHANGES.md.",
+        "confidence": 0.96
+      },
+      {
+        "file": "src/sentry/consumers/__init__.py",
+        "line": 141,
+        "severity": "medium",
+        "message": "Help text for '--max-workers' option changed without updating documentation or CHANGES.md, introducing a user-visible behavior change.",
+        "confidence": 0.92
+      },
+      {
+        "file": "src/sentry/remote_subscriptions/consumers/queue_consumer.py",
+        "line": 132,
+        "severity": "high",
+        "message": "Exception class 'queue.ShutDown' does not exist in the standard library; this will raise an AttributeError at runtime.",
+        "confidence": 1.0
+      },
+      {
+        "file": "src/sentry/remote_subscriptions/consumers/queue_consumer.py",
+        "line": 142,
+        "severity": "high",
+        "message": "Exception class 'queue.ShutDown' does not exist in the standard library; this will raise an AttributeError at runtime.",
+        "confidence": 1.0
+      },
+      {
+        "file": "src/sentry/remote_subscriptions/consumers/queue_consumer.py",
+        "line": 144,
+        "severity": "medium",
+        "message": "Catching broad 'Exception' may hide errors; consider catching specific exception types instead.",
+        "confidence": 1.0
+      },
+      {
+        "file": "src/sentry/remote_subscriptions/consumers/queue_consumer.py",
+        "line": 238,
+        "severity": "high",
+        "message": "Calling shutdown on queue.Queue which does not exist in the Python 3.10 standard library; this may raise AttributeError at runtime.",
+        "confidence": 0.88
+      },
+      {
+        "file": "src/sentry/remote_subscriptions/consumers/queue_consumer.py",
+        "line": 239,
+        "severity": "medium",
+        "message": "Broad except Exception hides errors; consider catching specific exceptions or re\u2011raising after logging.",
+        "confidence": 0.95
+      },
+      {
+        "file": "src/sentry/remote_subscriptions/consumers/queue_consumer.py",
+        "line": 290,
+        "severity": "medium",
+        "message": "Broad except Exception hides errors; consider catching specific exceptions or re\u2011raising after logging.",
+        "confidence": 0.95
+      },
+      {
+        "file": "src/sentry/remote_subscriptions/consumers/queue_consumer.py",
+        "line": 317,
+        "severity": "medium",
+        "message": "Generic `except Exception:` hides specific errors; consider catching specific exception types instead.",
+        "confidence": 0.95
+      },
+      {
+        "file": "src/sentry/remote_subscriptions/consumers/result_consumer.py",
+        "line": 254,
+        "severity": "high",
+        "message": "Missing import for 'partial' from functools; this will raise a NameError at runtime.",
+        "confidence": 0.95
+      },
+      {
+        "file": "src/sentry/remote_subscriptions/consumers/result_consumer.py",
+        "line": 96,
+        "severity": "low",
+        "message": "Nit: Attribute 'thread_queue_parallel' lacks a type hint; add ': bool' for static type checking.",
+        "confidence": 0.9
+      },
+      {
+        "file": "src/sentry/remote_subscriptions/consumers/result_consumer.py",
+        "line": 108,
+        "severity": "medium",
+        "message": "User-visible mode 'thread-queue-parallel' added without a corresponding entry in CHANGES.md.",
+        "confidence": 0.9
+      },
+      {
+        "file": "src/sentry/remote_subscriptions/consumers/result_consumer.py",
+        "line": 108,
+        "severity": "medium",
+        "message": "User-visible behavior change not reflected in documentation; update docs accordingly.",
+        "confidence": 0.9
+      },
+      {
+        "file": "src/sentry/remote_subscriptions/consumers/result_consumer.py",
+        "line": 108,
+        "severity": "medium",
+        "message": "Does the addition of the 'thread-queue-parallel' mode maintain backward compatibility and is the old behavior deprecated as per project policy?",
+        "confidence": 0.85
+      },
+      {
+        "file": "tests/sentry/remote_subscriptions/consumers/test_queue_consumer.py",
+        "line": 302,
+        "severity": "medium",
+        "message": "Test 'test_preserves_order_within_group' has no assertions or implementation, so it cannot fail.",
+        "confidence": 0.95
+      },
+      {
+        "file": "tests/sentry/uptime/consumers/test_results_consumer.py",
+        "line": 1748,
+        "severity": "medium",
+        "message": "Shared mutable list `processed_guids` is appended from multiple threads without synchronization, risking race conditions and flaky test results.",
+        "confidence": 0.9
+      },
+      {
+        "file": "tests/sentry/uptime/consumers/test_results_consumer.py",
+        "line": 1960,
+        "severity": "medium",
+        "message": "Test may not fail: no assertions verifying behavior.",
+        "confidence": 0.95
+      },
+      {
+        "file": "tests/sentry/uptime/consumers/test_results_consumer.py",
+        "line": 2005,
+        "severity": "low",
+        "message": "Nit: test_thread_queue_parallel_graceful_shutdown only asserts that queue_pool is None after shutdown, which may always be true and does not verify that processing completed correctly.",
+        "confidence": 0.7
+      },
+      {
+        "file": "tests/sentry/uptime/consumers/test_results_consumer.py",
+        "line": 2145,
+        "severity": "medium",
+        "message": "Bare 'except Exception:' hides errors; consider catching specific exceptions or re\u2011raising them.",
+        "confidence": 0.95
+      }
+    ],
+    "dropped": [],
+    "calls": 13,
+    "chunk_sizes": [
+      1126,
+      5762,
+      5782,
+      1752,
+      5164,
+      5803,
+      5788,
+      4881,
+      2101,
+      5864,
+      5871,
+      5864,
+      2308
+    ],
+    "diff_chars": 55464,
+    "diff_sha256": "9d27364454bc6d7e25e7b07b94b6220d967d6e3cb1d883bc65ec92827dfdb4fe"
+  },
+  {
+    "repo": "getsentry/sentry",
+    "pr": 80168,
+    "pr_title": "feat(workflow_engine): Add in hook for producing occurrences from the stateful detector",
+    "kept": [
+      {
+        "file": "src/sentry/workflow_engine/processors/detector.py",
+        "line": 49,
+        "severity": "medium",
+        "message": "The public signature of `process_detectors` now returns a dict instead of a list. Ask whether backwards compatibility is handled and if the old behavior is deprecated.",
+        "confidence": 0.9
+      },
+      {
+        "file": "src/sentry/workflow_engine/processors/detector.py",
+        "line": 166,
+        "severity": "high",
+        "message": "Missing imports for `IssueOccurrence` and `Any` used in the return type of `build_occurrence_and_event_data`; this will raise a NameError at runtime.",
+        "confidence": 0.95
+      },
+      {
+        "file": "tests/sentry/workflow_engine/processors/test_detector.py",
+        "line": 47,
+        "severity": "medium",
+        "message": "Test leaves a mock patch active without cleanup, causing shared mutable state across tests (patcher __enter__ called but never __exit__).",
+        "confidence": 0.95
+      },
+      {
+        "file": "tests/sentry/workflow_engine/processors/test_detector.py",
+        "line": 191,
+        "severity": "medium",
+        "message": "The test passes a hard\u2011coded value of 6 for group_2 while the data packet defines group_vals for \"group_2\" as 10; this likely a bug causing the test to validate incorrect behavior.",
+        "confidence": 0.8
+      },
+      {
+        "file": "tests/sentry/workflow_engine/processors/test_detector.py",
+        "line": 208,
+        "severity": "high",
+        "message": "`call` is used in the mock assertion but not imported; this will raise a NameError when the test runs.",
+        "confidence": 0.9
+      }
+    ],
+    "dropped": [
+      {
+        "file": "tests/sentry/workflow_engine/processors/test_detector.py",
+        "line": 128,
+        "severity": "high",
+        "message": "Indentation error: the `def build_data_packet` line is mis\u2011indented, causing a syntax error and preventing the test module from loading.",
+        "confidence": 0.95
+      }
+    ],
+    "calls": 8,
+    "chunk_sizes": [
+      2401,
+      5068,
+      3912,
+      2602,
+      4848,
+      4254,
+      3850,
+      3544
+    ],
+    "diff_chars": 29004,
+    "diff_sha256": "09764ac9a03a1ea65bca6451e56c14ec337a75ac0d232e0a5a0bbc319b13d917"
+  }
+]
