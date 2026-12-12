@@ -2,15 +2,41 @@
 
 ## Summary
 
-| Exp. | Context | Findings | Precision (strict) | Recall (strict) | Precision (lenient) | Recall (lenient) | Cost per PR |
+Same model, same 7 Sentry PRs (22 reference issues), same chunking, same pipeline code; only the prompt changes. Scoring rules: `SCORING.md`. Strict matches are the headline figures; lenient = strict + ambiguous.
+
+| Exp. | Condition | Findings | Precision (strict) | Recall (strict) | Precision (lenient) | Recall (lenient) | Cost per PR |
 |---|---|---|---|---|---|---|---|
-| 0 | Click playbook applied to Sentry (initial experiment) | 28 | 0/28 = 0.0% | 0/22 = 0.0% | 1/28 = 3.6% | 1/22 = 4.5% | $0.0051 |
-| 1 | Generic prompt, no playbook | not run yet | | | | | |
-| 2 | Sentry-specific playbook | not run yet | | | | | |
+| 0 (rerun) | Click playbook | 45 | 2/45 = 4.4% | 2/22 = 9.1% | 3/45 = 6.7% | 3/22 = 13.6% | $0.0062 |
+| 1 | Generic prompt, no playbook | 104 | 6/104 = 5.8% | 6/22 = 27.3% | 9/104 = 8.7% | 8/22 = 36.4% | $0.0044 |
+| 2 | Sentry playbook | 28 | 0/28 = 0.0% | 0/22 = 0.0% | 0/28 = 0.0% | 0/22 = 0.0% | $0.0046 |
+| 0 (initial, superseded) | Click playbook, partial runs, 2 PRs truncated | 28 | 0/28 = 0.0% | 0/22 = 0.0% | 1/28 = 3.6% | 1/22 = 4.5% | $0.0051 |
 
-Experiments 1 and 2 will use the same model, PRs, chunking, cached diffs and code commit as experiment 0, and the scoring rules in `SCORING.md`.
+| Exp. | actionable | low-value | incorrect | Share incorrect | Tokens in / out | Model calls | Run date (UTC) | Bot commit |
+|---|---|---|---|---|---|---|---|---|
+| 0 (rerun) | 2 | 10 | 33 | 73% | 133,945 / 38,703 | 46 | 2026-12-12 | a6bfe7f |
+| 1 | 6 | 22 | 76 | 73% | 68,763 / 33,562 | 46 | 2026-11-16 | d94eaf1 |
+| 2 | 0 | 11 | 17 | 61% | 106,805 / 26,762 | 46 | 2026-11-29 | 4ebae9a |
 
-## Experiment 0: Click playbook applied to Sentry
+Run records: `runs/exp0_click_run2.json`, `runs/exp1_generic_run1.json`, `runs/exp2_sentry_run1.json`. Scoring sheets: `scoring/exp0_click_run2.csv`, `scoring/exp1_generic_run1.csv`, `scoring/exp2_sentry_run1.csv`. Failure analysis: `FAILURE_ANALYSIS.md`.
+
+### Setup common to the three runs
+Model `openai/gpt-oss-120b` (Groq free tier), temperature 0, one run per condition. Every PR got the same diff and the same chunks in each run (checked with `evals/check_run.py`), chunks of at most 6000 characters, no truncation. The pipeline code is identical between the three commits (`git diff` on `reviewer/` and `evals/run_experiment.py` is empty). Playbooks: Click's AGENTS.md (27 rules) and a Sentry playbook built from Sentry's own AGENTS.md files (SHA-256 in the run record). Anti-leakage rule: no rule was written because of a reference comment. Per-call latency was not compared for these runs.
+
+### Findings
+1. A generic prompt beats both playbooks on recall: 6 of 22 reference issues, against 2 and 0. All six actionable findings of experiment 1 are benchmark matches.
+2. Precision is low in every condition (6% or below); about three findings in four are wrong or do not apply, whatever the prompt.
+3. Playbook rules crowd out bug-finding. Playbook findings are mostly rule applications (changelog entries, imports inside functions, test factories, style). The Click rule on CHANGES.md produced 8 of the 45 findings of the rerun, all incorrect because Sentry has no CHANGES.md (its CHANGES file is generated at release).
+4. Rules fire mechanically: a polling-loop exit judged as branching logic in a test, placeholder e-mails on example.com judged as customer identifiers, `builtins.type` judged as a typing mistake.
+5. Cost is not a differentiator: $0.004 to $0.006 per PR on the free-tier model.
+6. 15 of the 16 reference issues missed by every run are visible in the code the model received; half are low-severity nits. See `FAILURE_ANALYSIS.md`.
+
+### Method notes
+- Matching is manual, by description, because the reference comments have no line numbers.
+- Verdicts were assigned to every emitted finding in the three runs (the sampling rule of 2026-11-28 was not applied; see `SCORING.md`).
+- Labeling of the rerun, experiment 1 and experiment 2: the sheets were pre-filled by an AI assistant that read the files at the head of each PR and checked repository conventions (Python version, changelog, test factories), then reviewed by the team.
+
+
+## Experiment 0, initial run (superseded by the rerun above)
 
 Setup: model openai/gpt-oss-120b (Groq free tier, temperature not set), playbook = AGENTS.md of benmedikram/click (27 rules), 7 scored Sentry PRs from the Martian Code Review Bench (MIT), 22 reference issues, 28 findings. Run date: 2026-10-05; assembled from several partial runs because of rate limits. Run record: `runs/exp0_click_playbook.md`. Labeled sheet: `scoring/exp0_click_playbook.csv`. All 28 rows: `scoring/exp0_click_playbook_table.md`.
 
@@ -96,14 +122,14 @@ PRs 93824 and 95633 cost more because they needed retries and several calls (lar
 
 Diffs are cached byte-for-byte (`evals/diffs/`, not committed) with SHA-256 hashes in `evals/diff_hashes.txt`. Latency per model call (successful calls): median 14.1 s, mean 17.8 s, max 58.2 s.
 
-### Superseded initial reading
+### Earlier superseded reading
 The first report counted 1 match out of 32 findings and 26 reference issues (3.1% precision, 3.8% recall) on 8 PRs, at $0.006956 per PR. It was revised because: PR 92393 was excluded; the match on PR 80168 is no longer counted as strict; and the match definition was made stricter. The earlier cost figure also included the 39 traces of a first run with the wrong playbook (superseded) and PR 92393. That first report also stated that 31 of 32 findings came from two rules; the labeled data gives 17 of 28.
 
 ## Known limitations
-- Small set: 7 PRs and 22 reference issues. The reference comments are partial and have no line numbers, so matching is semantic.
-- Labeling: done by Ikram, with a draft proposed by an AI assistant (Claude) for the match column and for wording; each verdict that depends on the code was checked by the labeler in the PR diff, and the checks are recorded in the justification column. There was no independent second labeler. Verdicts rely on the diff and on the current state of the Sentry repository for conventions.
-- One run per condition so far; outputs vary between runs.
-- Experiment 0 was assembled from several partial runs, and the code changed between them (JSON handling in `llm.py`, chunk packing). It is a documented starting point, not a clean control.
-- In experiment 0 the model saw only part of two large diffs: PR 95633 (44%) and PR 80168 (46%). These two PRs hold 5 of the 22 reference issues; 2 of them lie entirely outside the part the model saw (95633-R2 and 80168-R3), and 2 were only partly visible (95633-R1 and 80168-R1).
-- Splitting by file can also hide dependencies between files, and a cut in the middle of a line can create artifacts.
-- The playbook was written for Click; this experiment measures a mismatched context.
+- Small set: 7 PRs and 22 reference issues. The reference comments are partial and have no line numbers, so matching is semantic. The set has duplicates (93824-R2 and R4) and at least one comment not tied to the final diff (94376-R2), so recall cannot reach 100%.
+- One run per condition at temperature 0: the gaps between 6, 2 and 0 matches are indicative, not statistically tested. Outputs vary between runs.
+- Labeling: experiment 0 (initial) was labeled by the team with a draft from an AI assistant and no second labeler. The rerun, experiment 1 and experiment 2 were pre-filled by an AI assistant and are to be reviewed by the team; the matches behind the headline figures should be re-read by a second person.
+- Retries on free-tier rate limits are included in the token and cost figures (2 failed attempts in the rerun, 1 in experiment 1, 16 in experiment 2).
+- The Sentry playbook comes from the current Sentry AGENTS.md files, which postdate some of the PRs; conventions that postdate a PR are judged low-value.
+- Splitting by file can hide dependencies between files.
+- The initial experiment 0 was assembled from several partial runs, the code changed between them, and the model saw only part of two large diffs (PR 95633: 44%, PR 80168: 46%). It is kept as a documented starting point and replaced by the rerun.
