@@ -1,0 +1,23 @@
+{
+  "label": "exp0_click_run2",
+  "condition": "click",
+  "date_utc": "2026-12-12T20:34:03+00:00",
+  "model": "openai/gpt-oss-120b",
+  "temperature": 0,
+  "prompt_version": "playbook-v2",
+  "prompt_template_sha256": "55f4d912e8bba677478bfe3fec19b5e3de6537b240cda5e65612e4f4edc95227",
+  "playbook_file": "evals\\playbooks\\click_AGENTS.md",
+  "playbook_sha256": "c7ea7167befce5a188d3deb3e03a2a3da6c7d4bb3ccb35529b18e42a44e61557",
+  "max_chars": 6000,
+  "pause_s": 30,
+  "bot_commit": "a6bfe7f",
+  "code_uncommitted_changes": false,
+  "usage": {
+    "calls": 46,
+    "input_tokens": 133945,
+    "output_tokens": 38703,
+    "failed_attempts": 2
+  },
+  "cost_usd": 0.043314,
+  "pricing": "$0.15 / $0.60 per million input / output tokens, no caching discount"
+}

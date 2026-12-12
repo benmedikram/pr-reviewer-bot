@@ -4,3 +4,4 @@ venv/
 __pycache__/
 *.pyc
 evals/diffs/
+evals/scoring/*_context.txt
