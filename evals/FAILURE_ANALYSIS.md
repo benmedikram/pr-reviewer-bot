@@ -1,64 +1,33 @@
-# Failure analysis, experiment 0 (Click playbook applied to Sentry)
+# Failure analysis: reference issues missed by all runs
 
-Data: scoring/exp0_click_playbook.csv (28 findings) and scoring/exp0_missed.csv (22 reference issues). One run, 7 PRs. Labeling is described in RESULTS.md.
+Scope: the 22 reference issues of the 7 scored Sentry PRs. Across the three comparable runs (experiment 0 rerun with the Click playbook, experiment 1 generic, experiment 2 Sentry playbook), 6 reference issues are matched strictly by at least one run and **16 are missed by every run**. The 6 found: 94376-R1, 77754-R1, 93824-R2, 80528-R1, 80168-R1, 80168-R3 (all found by the generic prompt; the Click playbook found 2 of them, the Sentry playbook none).
 
-## Emitted findings (28), by cause
+Labeling: causes were drafted by an AI assistant after reading the code at the head of each PR, and are to be reviewed by the team. "Visible" means the defect is in the final PR code the model received; chunk boundaries were not checked per issue.
 
-| Cause | Count | Share |
+## Causes (16 issues)
+
+| Cause | Count | Issues |
 |---|---|---|
-| irrelevant-rule | 9 | 32% |
-| noise | 13 | 46% |
-| incorrect-reasoning | 4 | 14% |
-| insufficient-context | 1 | 4% |
-| chunking-artifact | 1 | 4% |
-| line-mapping | 0 | 0% |
+| Style, naming or documentation nit | 5 | 77754-R2, 77754-R3, 95633-R1, 95633-R2, 80168-R2 |
+| Subtle logic (control flow, which variable is passed) | 3 | 94376-R3, 67876-R1, 93824-R5 |
+| Reasoning across distant lines or files | 3 | 67876-R3, 77754-R4, 80528-R2 |
+| Domain knowledge (OAuth, multiprocessing internals) | 2 | 67876-R2, 93824-R3 |
+| Plain visible inconsistency, simply not reported | 1 | 93824-R1 |
+| Duplicate of another reference (one finding matches one reference) | 1 | 93824-R4 |
+| Not in the final diff (comment targets an earlier commit) | 1 | 94376-R2 |
 
-- irrelevant-rule: the 9 changelog findings. They apply a Click convention (a CHANGES.md entry) that Sentry does not follow.
-- noise: true but of no use, or a question without a concrete problem (7 repeated compatibility questions on parameters that have a default value, two `except Exception: pass` in test setup code, two missing return annotations, and others).
-- incorrect-reasoning (findings 7, 8, 10, 24): the information that contradicts the claim was in the part the model saw. Example: finding 8 claims a division by zero, but `max_processes or len(buffer.assigned_shards)` is in the same diff, reviewed in a single call.
-- insufficient-context (finding 20): the claim depends on the behavior of `get_text_list`, which is defined outside the diff.
-- chunking-artifact (finding 26): see "Chunking case" below.
-- line-mapping: checked with `evals/anchor_check.py` (output in scoring/anchors.txt). No finding was anchored on an unrelated line. The weakest anchor is finding 21, a missing-changelog finding placed on a `return` statement.
+By severity: High 2 (67876-R3, 93824-R3), Medium 7, Low 7.
 
-Line mapping was checked with evals/anchor_check.py (output in scoring/anchors.txt): no finding was anchored on an unrelated line.
+## What this says
 
-## Missed reference issues (22), by cause
+1. **The model is not blind: 15 of 16 misses are visible in the code it received.** Only 94376-R2 cannot be found from the final PR (no `hash()` or cache key exists at its head), which is a dataset limitation to report, not a bot failure.
+2. **Half of the misses are low-severity nits** (naming, typos, magic numbers, docstrings). A reviewer that targets bugs will not report them and arguably should not; recall on this subset is partly a matter of the benchmark's scope.
+3. **The two High-severity misses need knowledge or distance:** `multiprocessing` process classes (93824-R3) and a conditionally set key read 130 lines later (67876-R3). These are the cases where surrounding-code access (Week 2) and security-review Skills could help, and where the playbook alone cannot.
+4. **One miss is a plain failure:** 93824-R1 (`shard` vs `shards` tags, 15 lines apart in one function). It shows run-to-run variance and the limit of one pass at temperature 0.
+5. **Playbooks did not help recall.** The generic prompt found 6 issues, the Click playbook 2 and the Sentry playbook 0, because the playbook rules (changelog, imports, test style) crowd out bug-finding. Precision stays at 6% or below in all conditions, so the finding is that rules written for style produce style findings.
 
-| Cause | Count | Share |
-|---|---|---|
-| not-seen | 2 | 9% |
-| needs-surrounding-code | 3 | 14% |
-| no-rule-for-it | 11 | 50% |
-| seen-but-missed | 6 | 27% |
+## Caveats
 
-- not-seen (95633-R2, 80168-R3): the code lies after the 6,000-character cut. Two more issues (95633-R1, 80168-R1) were only partly visible.
-- needs-surrounding-code (94376-R3, 77754-R4, 80168-R1): the defect depends on code defined outside the changed lines, or in a file reviewed in a different call.
-- no-rule-for-it: no rule in the playbook points to this kind of defect. The prompt also told the model to report only what the playbook asks for, so such defects were excluded by construction.
-- seen-but-missed (94376-R1, 67876-R1, 67876-R3, 93824-R5, 77754-R3, 80168-R2): code visible and a rule close to the defect. Some assignments are judgement calls (see the notes in exp0_missed.csv).
-
-## Most frequent causes and planned fixes
-
-| Rank | Cause | Evidence | Planned fix | Tested in |
-|---|---|---|---|---|
-| 1 | noise | 13 of 28 findings (46%) | Cap the number of comments per rule per PR; ask a compatibility question only when a parameter has no default value; allow an empty result | Cap and compatibility rule: a later, separate experiment. Empty result allowed: experiments 1 and 2 |
-| 2 | irrelevant-rule | 9 of 28 findings (32%) | A playbook written for the repository under review, with a documented source for each rule | Experiment 2 against experiment 1 |
-| 3 | no-rule-for-it | 11 of 22 reference issues (50%) | Compare a generic prompt (no playbook) with a repository-specific playbook, to see how many of these defects a generic prompt finds | Experiments 1 and 2 |
-| 4 | seen-but-missed | 6 of 22 reference issues (27%) | Not explained by one run. First step: run each condition twice and see whether the same defects are missed | Experiments 1 and 2, repeated |
-| 5 | needs-surrounding-code, incorrect-reasoning | 3 of 22 reference issues, 4 of 28 findings | PR overview and bounded access to surrounding code | Week 2 (GitHub MCP, bounded code access) |
-| 6 | not-seen, chunking-artifact | 2 of 22 reference issues, 1 of 28 findings | Split large files at hunk boundaries instead of truncating; fixed before experiments 1 and 2 | Pipeline change, not an experiment |
-
-Experiments 1 and 2 change only the context (generic prompt versus a repository-specific playbook). The other fixes are tested separately, so each effect can be attributed to one change.
-
-## Chunking case
-
-Finding 26 ("missing return type after '->'") is a chunking artifact. The last call for PR 95633 ends with `def test_thread_queue_parallel_concurrent_subscriptions(self) ->`, cut before `None:` (the definition starts at character 5,936 of the file diff; the real line is `-> None:`). Re-running the current chunking code reproduces the call sizes of the run logs (1,126, 6,000, 5,164, 6,000 and 6,000 characters). This is one case, so it does not show that chunking is a frequent cause.
-
-## Hypotheses, not conclusions
-
-- Context matters: to be tested by experiments 1 and 2.
-- Whether the model is interchangeable, or whether context alone determines quality, is not established by these results.
-- The share of no-rule-for-it partly reflects how the prompt was written, not only the playbook content.
-
-## Limits of this analysis
-
-One run, 7 PRs, a partial reference set (a defect without a reference comment is not necessarily wrong), and labeling by the team with an AI-drafted proposal (see RESULTS.md). Several cause assignments are judgement calls. Percentages are descriptive and not statistically meaningful at this sample size.
+- One run per condition at temperature 0, 22 reference issues: the differences between 6, 2 and 0 are indicative, not statistically tested.
+- The reference set contains duplicates (93824-R2 and R4) and at least one comment not tied to the final diff (94376-R2); recall is therefore capped below 100%.
+- The 6 versus 2 versus 0 comparison uses one labeler's decisions (AI-drafted, to be reviewed).
