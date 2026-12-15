@@ -106,3 +106,23 @@ def test_read_file_budget_and_paths():
 ])
 def test_parse_findings(text, expected):
     assert parse_findings(text) == expected
+
+
+def test_file_content_comes_from_the_embedded_resource():
+    from mcp.types import CallToolResult, EmbeddedResource, TextContent, TextResourceContents
+    from reviewer.mcp_session import _resource_text, _text
+
+    result = CallToolResult(content=[
+        TextContent(type="text", text="successfully downloaded text file (SHA: abc)"),
+        EmbeddedResource(type="resource",
+                         resource=TextResourceContents(uri="repo://x", text="l1\nl2\n", mime_type="text/plain")),
+    ], is_error=False)
+    assert _resource_text(result) == "l1\nl2\n"          # no notice line, so line numbers stay right
+    assert "successfully downloaded" in _text(result)      # plain calls are unchanged
+
+
+def test_resources_only_falls_back_to_text_when_there_is_no_resource():
+    from mcp.types import CallToolResult, TextContent
+    from reviewer.mcp_session import _resource_text
+
+    assert _resource_text(CallToolResult(content=[TextContent(type="text", text="x")], is_error=False)) is None

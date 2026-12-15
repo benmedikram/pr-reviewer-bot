@@ -45,7 +45,7 @@ class McpFileFetcher:
         owner, name = self.repo.split("/", 1)
         coro = self.session.call("get_file_contents", {
             "owner": owner, "repo": name, "path": path, "ref": f"refs/pull/{self.pr}/head",
-        })
+        }, resources_only=True)
         return asyncio.run_coroutine_threadsafe(coro, self.loop).result(timeout=60)
 
 

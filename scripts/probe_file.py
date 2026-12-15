@@ -13,7 +13,8 @@ async def main(repo, pr, path):
     token = get_installation_token(get_installation_id_for_repo(repo))
     async with read_session(token) as s:
         out = await s.call("get_file_contents",
-                           {"owner": owner, "repo": name, "path": path, "ref": f"refs/pull/{pr}/head"})
+                           {"owner": owner, "repo": name, "path": path, "ref": f"refs/pull/{pr}/head"},
+                           resources_only=True)
     print("caracteres:", len(out), "| lignes:", len(out.splitlines()))
     print("debut:", repr(out[:300]))
 

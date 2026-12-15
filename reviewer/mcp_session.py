@@ -49,19 +49,34 @@ class McpSession:
     async def __aexit__(self, *exc):
         await self._stack.aclose()
 
-    async def call(self, tool: str, arguments: dict):
+    async def call(self, tool: str, arguments: dict, resources_only: bool = False):
         if tool not in self.tool_names:
             trace_event("guard:tool_not_exposed", tool=tool)
             raise GuardViolation(f"tool {tool!r} is not exposed in this session")
         result = await self._session.call_tool(tool, arguments)
         if _is_error(result):
             raise RuntimeError(f"MCP tool {tool} failed: {_text(result)[:300]}")
+        if resources_only:
+            # get_file_contents: the file itself is an embedded resource; the text item
+            # is only a notice ("successfully downloaded ...") that must not be mixed in.
+            body = _resource_text(result)
+            if body is not None:
+                return body
         return _text(result)
 
 
 def _is_error(result) -> bool:
     # mcp 2.x: is_error ; mcp 1.x: isError
     return bool(getattr(result, "is_error", getattr(result, "isError", False)))
+
+
+def _resource_text(result):
+    parts = [
+        c.resource.text
+        for c in result.content
+        if getattr(getattr(c, "resource", None), "text", None) is not None
+    ]
+    return "".join(parts) if parts else None
 
 
 def _text(result) -> str:
