@@ -48,10 +48,11 @@ async def _review_via_mcp(repo: str, pr: int, dry_run: bool):
     installation_id = get_installation_id_for_repo(repo)
     token = get_installation_token(installation_id)
     agents_md = load_agents_md(installation_id, repo)
-    scanner, model = GitleaksScanner(), PlaybookModel(agents_md, repo, pr)
+    scanner = GitleaksScanner()
 
     async with read_session(token) as rs:
         reader = McpReader(rs)
+        model = PlaybookModel(agents_md, repo, pr, read_session=rs)
         title, body = await reader.get_pr(repo, pr)
         kwargs = dict(repo=repo, pr=pr, title=title, description=body, dry_run=dry_run)
         if dry_run:
