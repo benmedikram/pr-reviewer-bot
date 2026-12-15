@@ -1,0 +1,73 @@
+﻿sans --read-only: 29 outils / avec: 16 outils
+RETIRES par --read-only: ['add_comment_to_pending_review', 'add_reply_to_pull_request_comment', 'create_branch', 'create_or_update_file', 'create_pull_request', 'create_repository', 'delete_file', 'fork_repository', 'merge_pull_request', 'pull_request_review_write', 'push_files', 'update_pull_request', 'update_pull_request_branch']
+RESTANTS: ['get_commit', 'get_file_contents', 'get_latest_release', 'get_release_by_tag', 'get_tag', 'list_branches', 'list_commits', 'list_pull_requests', 'list_releases', 'list_repository_collaborators', 'list_tags', 'pull_request_read', 'search_code', 'search_commits', 'search_pull_requests', 'search_repositories']
+{
+  "type": "object",
+  "properties": {
+    "body": {
+      "type": "string",
+      "description": "Review comment text"
+    },
+    "commitID": {
+      "type": "string",
+      "description": "SHA of commit to review"
+    },
+    "event": {
+      "type": "string",
+      "description": "Review action to perform.",
+      "enum": [
+        "APPROVE",
+        "REQUEST_CHANGES",
+        "COMMENT"
+      ]
+    },
+    "method": {
+      "type": "string",
+      "description": "The write operation to perform on pull request review.",
+      "enum": [
+        "create",
+        "submit_pending",
+        "delete_pending",
+        "resolve_thread",
+        "unresolve_thread"
+      ]
+    },
+    "owner": {
+      "type": "string",
+      "description": "Repository owner",
+      "x-mcp-header": "owner"
+    },
+    "pullNumber": {
+      "type": "number",
+      "description": "Pull request number"
+    },
+    "repo": {
+      "type": "string",
+      "description": "Repository name",
+      "x-mcp-header": "repo"
+    },
+    "resolutionReason": {
+      "type": "string",
+      "description": "Optional reason for resolving a Copilot code review thread: addressed, wont-fix, or invalid.",
+      "enum": [
+        "addressed",
+        "wont-fix",
+        "invalid"
+      ]
+    },
+    "threadId": {
+      "type": "string",
+      "description": "The node ID of the review thread (e.g., PRRT_kwDOxxx). Required for resolve_thread and unresolve_thread methods. Get thread IDs from pull_request_read with method get_review_comments."
+    }
+  },
+  "required": [
+    "method",
+    "owner",
+    "repo",
+    "pullNumber"
+  ]
+}
+session ecriture (tools=...): ['add_comment_to_pending_review', 'add_reply_to_pull_request_comment', 'create_pull_request', 'list_pull_requests', 'merge_pull_request', 'pull_request_read', 'pull_request_review_write', 'search_pull_requests', 'update_pull_request', 'update_pull_request_branch']
+toolsets=context: ['add_comment_to_pending_review', 'get_me', 'get_team_members', 'get_teams', 'pull_request_review_write', 'ui_get']
+toolsets=users: ['add_comment_to_pending_review', 'pull_request_review_write', 'search_users']
+toolsets=issues: ['add_comment_to_pending_review', 'add_issue_comment', 'get_label', 'issue_read', 'issue_write', 'list_issue_fields', 'list_issue_types', 'list_issues', 'pull_request_review_write', 'search_issues', 'sub_issue_write', 'update_issue_comment']

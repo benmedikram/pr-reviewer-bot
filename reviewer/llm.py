@@ -80,12 +80,15 @@ def _clean(findings) -> list[dict]:
 
 
 def get_findings(agents_md, diff: str, repo: str = "", pr: int = 0,
-                 retries: int = 4, delay: int = 10, label: str = "") -> list[dict]:
+                 retries: int = 4, delay: int = 10, label: str = "", pr_text: str = "") -> list[dict]:
     """agents_md=None selects the generic prompt (no playbook)."""
     if agents_md is None:
         prompt, version = GENERIC_TEMPLATE.format(diff=diff), GENERIC_VERSION
     else:
         prompt, version = PLAYBOOK_TEMPLATE.format(agents_md=agents_md, diff=diff), PLAYBOOK_VERSION
+    if pr_text:  # PR title/description, already wrapped as untrusted data
+        prompt += pr_text
+        version += "+prtext"
     with langfuse.start_as_current_observation(
         as_type="generation",
         name="pr-review",
