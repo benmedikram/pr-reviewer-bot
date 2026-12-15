@@ -27,6 +27,14 @@ class McpReader:
         return str(data.get("title") or ""), str(data.get("body") or "")
 
 
+def build_extra_prompt(diff: str, title: str, body: str, repo: str = "", pr: int = 0) -> str:
+    """Skills (instructions) first, then the PR text (untrusted data) last."""
+    from .guards import wrap_pr_text
+    from .skills import select_skills, skills_prompt
+
+    return skills_prompt(select_skills(diff), repo=repo, pr=pr) + wrap_pr_text(title, body)
+
+
 class PlaybookModel:
     """Wraps llm.get_findings. llm is imported lazily: importing it needs the Groq key."""
 
@@ -35,12 +43,12 @@ class PlaybookModel:
 
     async def review(self, diff: str, title: str, body: str) -> list[dict]:
         from .diff import annotate_diff, filter_findings, parse_diff
-        from .guards import wrap_pr_text
         from .llm import get_findings
 
         findings = await asyncio.to_thread(
             get_findings, self.agents_md, annotate_diff(diff),
-            repo=self.repo, pr=self.pr, pr_text=wrap_pr_text(title, body),
+            repo=self.repo, pr=self.pr,
+            pr_text=build_extra_prompt(diff, title, body, self.repo, self.pr),
         )
         kept, dropped = filter_findings(findings, parse_diff(diff))
         if dropped:
