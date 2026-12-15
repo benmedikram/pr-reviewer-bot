@@ -4,6 +4,7 @@ from __future__ import annotations
 import logging
 import posixpath
 import re
+import os
 
 logger = logging.getLogger("reviewer.guards")
 
@@ -31,6 +32,8 @@ class GuardViolation(Exception):
 def trace_event(name: str, **metadata) -> None:
     """Log which guard fired; also send it to Langfuse when available."""
     logger.warning("guard_event %s %s", name, metadata)
+    if os.environ.get("REVIEWER_TRACE_DISABLED") == "1":
+        return
     try:
         from langfuse import get_client
 
