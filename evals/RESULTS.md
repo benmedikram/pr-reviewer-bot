@@ -156,3 +156,4 @@ by word overlap), 15 labelled "same" and 15 "different".
 - With 30 pairs the agreement estimate is imprecise (roughly 78% to 99%).
 - The judge is slightly lenient: it can credit a finding that targets the right code but a different defect, so absolute precision may be a little inflated. All configurations are judged by the same judge, so comparisons between them are less affected.
 - The pairs come from word-overlap sampling, not from the natural distribution of findings.
+- Spot check: of 12 random judged matches from the bare config, 10 were clearly the same defect, 1 was borderline and 1 was a false match, consistent with the 93% validation agreement. Absolute precision may be inflated by a few points; comparisons between configs are less affected because the same judge scores all of them.
