@@ -1,0 +1,212 @@
+[
+  {
+    "pair_id": "P01",
+    "pr": "calcom-8087",
+    "file": "packages/app-store/vital/lib/reschedule.ts",
+    "line": 125,
+    "known_index": 1
+  },
+  {
+    "pair_id": "P02",
+    "pr": "discourse-d1c69189",
+    "file": "db/migrate/20150818190757_create_embeddable_hosts.rb",
+    "line": 25,
+    "known_index": 5
+  },
+  {
+    "pair_id": "P03",
+    "pr": "grafana-80329",
+    "file": "pkg/services/annotations/annotationsimpl/xorm_store.go",
+    "line": 557,
+    "known_index": 0
+  },
+  {
+    "pair_id": "P04",
+    "pr": "keycloak-38446",
+    "file": "services/src/main/java/org/keycloak/forms/login/freemarker/model/RecoveryAuthnCodeInputLoginBean.java",
+    "line": 19,
+    "known_index": 0
+  },
+  {
+    "pair_id": "P05",
+    "pr": "keycloak-37634",
+    "file": "services/src/main/java/org/keycloak/protocol/oidc/encode/AccessTokenContext.java",
+    "line": 73,
+    "known_index": 0
+  },
+  {
+    "pair_id": "P06",
+    "pr": "calcom-8087",
+    "file": "packages/lib/payment/handlePayment.ts",
+    "line": 26,
+    "known_index": 0
+  },
+  {
+    "pair_id": "P07",
+    "pr": "calcom-11059",
+    "file": "packages/app-store/salesforce/lib/CalendarService.ts",
+    "line": 86,
+    "known_index": 6
+  },
+  {
+    "pair_id": "P08",
+    "pr": "grafana-90045",
+    "file": "pkg/apiserver/rest/dualwriter_mode3.go",
+    "line": 97,
+    "known_index": 0
+  },
+  {
+    "pair_id": "P09",
+    "pr": "calcom-22532",
+    "file": "scripts/test-gcal-webhooks.sh",
+    "line": 68,
+    "known_index": 1
+  },
+  {
+    "pair_id": "P10",
+    "pr": "grafana-90045",
+    "file": "pkg/apiserver/rest/dualwriter_mode3.go",
+    "line": 50,
+    "known_index": 0
+  },
+  {
+    "pair_id": "P11",
+    "pr": "keycloak-38446",
+    "file": "server-spi-private/src/main/java/org/keycloak/utils/CredentialHelper.java",
+    "line": 129,
+    "known_index": 0
+  },
+  {
+    "pair_id": "P12",
+    "pr": "sentry-77754",
+    "file": "tests/sentry/integrations/services/test_assignment_source.py",
+    "line": 13,
+    "known_index": 1
+  },
+  {
+    "pair_id": "P13",
+    "pr": "discourse-4f8aed29",
+    "file": "app/models/topic_embed.rb",
+    "line": 48,
+    "known_index": 1
+  },
+  {
+    "pair_id": "P14",
+    "pr": "keycloak-33832",
+    "file": "crypto/elytron/src/main/java/org/keycloak/crypto/elytron/WildFlyElytronProvider.java",
+    "line": 77,
+    "known_index": 0
+  },
+  {
+    "pair_id": "P15",
+    "pr": "calcom-14740",
+    "file": "packages/trpc/server/routers/viewer/bookings/addGuests.handler.ts",
+    "line": 46,
+    "known_index": 1
+  },
+  {
+    "pair_id": "P16",
+    "pr": "grafana-94942",
+    "file": "pkg/expr/reader.go",
+    "line": 194,
+    "known_index": 0
+  },
+  {
+    "pair_id": "P17",
+    "pr": "keycloak-37634",
+    "file": "services/src/main/java/org/keycloak/protocol/oidc/encode/DefaultTokenContextEncoderProvider.java",
+    "line": 47,
+    "known_index": 0
+  },
+  {
+    "pair_id": "P18",
+    "pr": "grafana-90045",
+    "file": "pkg/apiserver/rest/dualwriter_mode3.go",
+    "line": 135,
+    "known_index": 2
+  },
+  {
+    "pair_id": "P19",
+    "pr": "calcom-14740",
+    "file": "apps/web/components/dialog/AddGuestsDialog.tsx",
+    "line": 26,
+    "known_index": 4
+  },
+  {
+    "pair_id": "P20",
+    "pr": "keycloak-37429",
+    "file": "themes/src/main/resources-community/theme/base/account/messages/messages_lt.properties",
+    "line": 101,
+    "known_index": 0
+  },
+  {
+    "pair_id": "P21",
+    "pr": "calcom-14740",
+    "file": "apps/web/components/dialog/AddGuestsDialog.tsx",
+    "line": 52,
+    "known_index": 5
+  },
+  {
+    "pair_id": "P22",
+    "pr": "calcom-10600",
+    "file": "apps/web/components/settings/EnableTwoFactorModal.tsx",
+    "line": 204,
+    "known_index": 2
+  },
+  {
+    "pair_id": "P23",
+    "pr": "calcom-10600",
+    "file": "packages/features/auth/lib/next-auth-options.ts",
+    "line": 148,
+    "known_index": 2
+  },
+  {
+    "pair_id": "P24",
+    "pr": "sentry-93824",
+    "file": "tests/sentry/spans/consumers/process/test_consumer.py",
+    "line": 88,
+    "known_index": 1
+  },
+  {
+    "pair_id": "P25",
+    "pr": "keycloak-37429",
+    "file": "themes/src/main/resources-community/theme/base/login/messages/messages_sk.properties",
+    "line": 501,
+    "known_index": 1
+  },
+  {
+    "pair_id": "P26",
+    "pr": "calcom-22532",
+    "file": "packages/features/apps/components/CredentialActionsDropdown.tsx",
+    "line": 92,
+    "known_index": 3
+  },
+  {
+    "pair_id": "P27",
+    "pr": "calcom-8087",
+    "file": "packages/app-store/wipemycalother/lib/reschedule.ts",
+    "line": 125,
+    "known_index": 1
+  },
+  {
+    "pair_id": "P28",
+    "pr": "calcom-10600",
+    "file": "apps/web/pages/api/auth/two-factor/totp/disable.ts",
+    "line": 51,
+    "known_index": 1
+  },
+  {
+    "pair_id": "P29",
+    "pr": "discourse-6669a2d9",
+    "file": "app/assets/javascripts/discourse/controllers/topic-unsubscribe.js.es6",
+    "line": 5,
+    "known_index": 1
+  },
+  {
+    "pair_id": "P30",
+    "pr": "calcom-7232",
+    "file": "packages/features/ee/workflows/components/WorkflowStepContainer.tsx",
+    "line": 439,
+    "known_index": 2
+  }
+]

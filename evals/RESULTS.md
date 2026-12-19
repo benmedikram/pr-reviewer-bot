@@ -133,3 +133,26 @@ The first report counted 1 match out of 32 findings and 26 reference issues (3.1
 - The Sentry playbook comes from the current Sentry AGENTS.md files, which postdate some of the PRs; conventions that postdate a PR are judged low-value.
 - Splitting by file can hide dependencies between files.
 - The initial experiment 0 was assembled from several partial runs, the code changed between them, and the model saw only part of two large diffs (PR 95633: 44%, PR 80168: 46%). It is kept as a documented starting point and replaced by the rerun.
+
+## LLM judge
+
+**Role.** Each review finding is matched to the known issues of its pull request by a second model call
+("same defect?"). One call per PR: the judge receives all known issues (A, B, C...) and all findings
+(1, 2, 3...) and returns, for each finding, the known issues it describes. A finding counts as correct
+if it matches at least one known issue; a known issue counts as found if at least one finding matches it.
+Precision, recall and F1 are computed from these counts (`evals/metrics.py`, tested on a toy case).
+
+**Setup.** Judge model: `gemini-3.1-flash-lite`, temperature 0, JSON output. It is not the model that
+writes the reviews (`gemini-3.5-flash-lite`). Prompt: `evals/judge.py`. A finding matches only if it points
+to the same defect (same root cause); the same code with a different defect, or a vague comment, does not match.
+
+**Validation.** 30 (finding, known issue) pairs drawn from the bare-prompt runs (10 close, 10 medium, 10 distant
+by word overlap), 15 labelled "same" and 15 "different".
+- Agreement with the labels: **93.3%** (28/30), Cohen's kappa **0.87** (bar: 85%).
+- Both disagreements are false matches (judge says "same", label says "different"): P06 and P28.
+  The judge never rejected a pair that the labels accepted.
+
+**Limitations.**
+- With 30 pairs the agreement estimate is imprecise (roughly 78% to 99%).
+- The judge is slightly lenient: it can credit a finding that targets the right code but a different defect, so absolute precision may be a little inflated. All configurations are judged by the same judge, so comparisons between them are less affected.
+- The pairs come from word-overlap sampling, not from the natural distribution of findings.

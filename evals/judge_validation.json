@@ -1,0 +1,218 @@
+{
+  "judge_model": "models/gemini-3.1-flash-lite",
+  "agreement": 0.9333333333333333,
+  "kappa": 0.8666666666666667,
+  "n": 30,
+  "pairs": [
+    {
+      "pair_id": "P01",
+      "human": true,
+      "judge": true,
+      "finding": "Array.prototype.forEach does not wait for async/await functions. The promises returned by the async callback will be ignored, leading to unh",
+      "known": "The code uses forEach with async callbacks, which causes asynchronous operations (e.g., calendar/video event deletions, payment refunds) to "
+    },
+    {
+      "pair_id": "P02",
+      "human": true,
+      "judge": true,
+      "finding": "Potential SQL injection vulnerability. Direct interpolation of string variable `h` into raw SQL query without sanitization.",
+      "known": "The SQL query in the `app/controllers/admin/embeddable_hosts_controller.rb` file uses string interpolation (`'#{h}'`) to insert values, whic"
+    },
+    {
+      "pair_id": "P03",
+      "human": true,
+      "judge": true,
+      "finding": "Logging at Error level for routine cleanup results ('cleaned annotations by count') is inappropriate since this is an expected, successful o",
+      "known": "The code uses Error log level for what appears to be debugging information. This will pollute error logs in production. Consider using Debug"
+    },
+    {
+      "pair_id": "P04",
+      "human": true,
+      "judge": true,
+      "finding": "Calling .get() on an Optional without checking if it is present can lead to a NoSuchElementException if no credential is found.",
+      "known": "Unsafe raw List deserialization without type safety. Calling Optional.get() directly on the Optional returned by RecoveryAuthnCodesUtils.get"
+    },
+    {
+      "pair_id": "P05",
+      "human": true,
+      "judge": true,
+      "finding": "Copy-paste error in null check: checking `grantType` instead of `rawTokenId` in `Objects.requireNonNull(grantType, \"Null rawTokenId not allo",
+      "known": "In AccessTokenContext constructor, the fourth Objects.requireNonNull validates grantType twice instead of validating rawTokenId, allowing nu"
+    },
+    {
+      "pair_id": "P06",
+      "human": false,
+      "judge": true,
+      "finding": "Awaiting `appStore[...]` implies `appStore` values are Promises, but app registries are typically synchronous objects. If this is a dynamic ",
+      "known": "Consider adding try-catch around the await to handle import failures gracefully"
+    },
+    {
+      "pair_id": "P07",
+      "human": true,
+      "judge": true,
+      "finding": "Checking `response.statusText !== 'OK'` is unreliable for determining HTTP success because different servers or proxies may populate statusT",
+      "known": "The Salesforce integration checks `response.statusText` instead of `response.ok` when handling OAuth token refresh responses. This can lead "
+    },
+    {
+      "pair_id": "P08",
+      "human": true,
+      "judge": true,
+      "finding": "Context is overwritten with `d.Log` instead of using the derived `log` with values (which was created on line 96 via `d.Log.WithValues(...)`",
+      "known": "The context is being created with d.Log instead of the log variable that was initialized with additional context values (name, kind, method)"
+    },
+    {
+      "pair_id": "P09",
+      "human": true,
+      "judge": true,
+      "finding": "Using `sed -i ''` is specific to macOS/BSD sed and will fail on Linux systems where `sed -i` does not expect an empty string argument.",
+      "known": "logic: macOS-specific sed syntax with empty string after -i flag will fail on Linux systems"
+    },
+    {
+      "pair_id": "P10",
+      "human": false,
+      "judge": false,
+      "finding": "Spawning a goroutine using the request context `ctx` is unsafe because the context is cancelled as soon as the HTTP request completes, which",
+      "known": "The context is being created with d.Log instead of the log variable that was initialized with additional context values (name, kind, method)"
+    },
+    {
+      "pair_id": "P11",
+      "human": false,
+      "judge": false,
+      "finding": "Calling createCredential on recoveryCodeCredentialProvider without checking if it is null could lead to a NullPointerException if the \"keycl",
+      "known": "Unsafe raw List deserialization without type safety. Calling Optional.get() directly on the Optional returned by RecoveryAuthnCodesUtils.get"
+    },
+    {
+      "pair_id": "P12",
+      "human": true,
+      "judge": true,
+      "finding": "Typo in test method name 'test_from_dict_inalid_data', should be 'test_from_dict_invalid_data'.",
+      "known": "The method name has a typo: test_from_dict_inalid_data should be test_from_dict_invalid_data."
+    },
+    {
+      "pair_id": "P13",
+      "human": false,
+      "judge": false,
+      "finding": "Using Kernel#open with a user-supplied or external URL (`open(url)`) is a security risk (Remote Code Execution if URI is prefixed with `|`, ",
+      "known": "The current origin validation using indexOf is insufficient and can be bypassed. An attacker could use a malicious domain like evil-discours"
+    },
+    {
+      "pair_id": "P14",
+      "human": false,
+      "judge": false,
+      "finding": "DefaultCryptoProvider, WildFlyElytronProvider, and FIPS1402Provider all return the exact same order value (200). If the javadoc states 'The ",
+      "known": "Returns wrong provider (default keystore instead of BouncyCastle)"
+    },
+    {
+      "pair_id": "P15",
+      "human": true,
+      "judge": true,
+      "finding": "The permission check uses both `isTeamAdmin` and `isTeamOwner` combined with `&&`, meaning a user must be BOTH an admin and an owner to pass",
+      "known": "The logic for checking team admin/owner permissions is incorrect. This condition uses AND (&&) which requires both isTeamAdmin AND isTeamOwn"
+    },
+    {
+      "pair_id": "P16",
+      "human": true,
+      "judge": true,
+      "finding": "The function enableSqlExpressions always returns false regardless of the feature flag state (lines 195-199), making SQL expressions complete",
+      "known": "The enableSqlExpressions function has flawed logic that always returns false, effectively disabling SQL expressions unconditionally:"
+    },
+    {
+      "pair_id": "P17",
+      "human": false,
+      "judge": false,
+      "finding": "Potential NullPointerException if userSession is null when clientSessionContext.getClientSession().getUserSession() returns null.",
+      "known": "In AccessTokenContext constructor, the fourth Objects.requireNonNull validates grantType twice instead of validating rawTokenId, allowing nu"
+    },
+    {
+      "pair_id": "P18",
+      "human": false,
+      "judge": false,
+      "finding": "Using request context `ctx` in a background goroutine (`go func()`) can lead to context cancellation issues, because `ctx` may be cancelled ",
+      "known": "Inconsistency: using name instead of options.Kind for metrics recording differs from other methods."
+    },
+    {
+      "pair_id": "P19",
+      "human": false,
+      "judge": false,
+      "finding": "ZAddGuestsInputSchema is defined inside the component render function, causing it to be recreated on every render.",
+      "known": "Starting with an array containing an empty string may cause validation issues. Consider starting with an empty array [] and handling the emp"
+    },
+    {
+      "pair_id": "P20",
+      "human": true,
+      "judge": true,
+      "finding": "The property value is in Italian ('Installa una delle seguenti applicazioni sul tuo cellulare:') instead of Lithuanian, which is inconsisten",
+      "known": "The translation is in Italian instead of Lithuanian. This should be translated to Lithuanian to match the file's locale (messages_lt.propert"
+    },
+    {
+      "pair_id": "P21",
+      "human": false,
+      "judge": false,
+      "finding": "isInvalidEmail is set to true when validation fails, but it is never reset to false when the user modifies the input values, meaning the err",
+      "known": "The `sendAddGuestsEmails` function does not check the `disableStandardEmails` flags in the `EventType` metadata, which may result in sending"
+    },
+    {
+      "pair_id": "P22",
+      "human": false,
+      "judge": false,
+      "finding": "Using the backup code string itself as the React 'key' prop could lead to duplicate key issues if the backend accidentally generates duplica",
+      "known": "Backup code validation is case-sensitive due to the use of indexOf(). This causes validation to fail if a user enters uppercase hex characte"
+    },
+    {
+      "pair_id": "P23",
+      "human": false,
+      "judge": false,
+      "finding": "Setting verified backup codes to `null` inside the array and saving the array leaves `null` values in the JSON string (e.g., `[\"code1\", null",
+      "known": "Backup code validation is case-sensitive due to the use of indexOf(). This causes validation to fail if a user enters uppercase hex characte"
+    },
+    {
+      "pair_id": "P24",
+      "human": true,
+      "judge": true,
+      "finding": "Monkeypatching 'time.sleep' to a no-op on line 88 interferes with the `time.sleep(0.1)` call on line 62 in `test_basic`, potentially making ",
+      "known": "The test_basic function in test_consumer.py uses a monkeypatched time.sleep that returns immediately, but then calls time.sleep(0.1) expecti"
+    },
+    {
+      "pair_id": "P25",
+      "human": false,
+      "judge": false,
+      "finding": "The message choice format references variable index {2} for the choice condition, but the original logic used {1}. Ensure that the choice fo",
+      "known": "The totpStep1 value uses Traditional Chinese terms in the Simplified Chinese file (zh_CN), which is likely incorrect for this locale. Please"
+    },
+    {
+      "pair_id": "P26",
+      "human": false,
+      "judge": false,
+      "finding": "cacheUpdatedAt is typed as Date | null | undefined, but passed directly to `new Date(cacheUpdatedAt)` without a null/undefined check or type",
+      "known": "Date is formatted with hardcoded 'en-US' locale instead of using the user's locale from useLocale, which can lead to incorrect date represen"
+    },
+    {
+      "pair_id": "P27",
+      "human": true,
+      "judge": true,
+      "finding": "Using `forEach` with an `async` callback does not properly await asynchronous operations. The loop will not wait for `calendar?.deleteEvent`",
+      "known": "The code uses forEach with async callbacks, which causes asynchronous operations (e.g., calendar/video event deletions, payment refunds) to "
+    },
+    {
+      "pair_id": "P28",
+      "human": false,
+      "judge": true,
+      "finding": "Throwing a raw Error with an internal error code in an API handler without a try/catch block can cause unhandled exceptions and leak stack t",
+      "known": "Error message mentions 'backup code login' but this is a disable endpoint, not login"
+    },
+    {
+      "pair_id": "P29",
+      "human": true,
+      "judge": true,
+      "finding": "Typo in method name 'stopNotificiationsText' (should likely be 'stopNotificationsText').",
+      "known": "Typo in property name: 'stopNotificiationsText' should be 'stopNotificationsText' (missing 'n' in 'Notifications')"
+    },
+    {
+      "pair_id": "P30",
+      "human": false,
+      "judge": false,
+      "finding": "Hardcoded English string \"Verification code\" is used instead of the translation function `t()` which is used elsewhere in the component.",
+      "known": "The 'cancelled' field is nullable, which can lead to existing records having null values instead of a default of false. This can cause incor"
+    }
+  ]
+}
