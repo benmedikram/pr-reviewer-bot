@@ -1,0 +1,7 @@
+name: skills
+model: models/gemini-3.5-flash-lite
+temperature: 0
+playbook: evals/playbooks/general_AGENTS.md
+skills: true
+tools: false
+set: ablation
