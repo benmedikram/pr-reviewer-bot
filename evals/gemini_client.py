@@ -8,6 +8,7 @@ import urllib.error
 import urllib.request
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
+from types import SimpleNamespace
 
 BASE = "https://generativelanguage.googleapis.com/v1beta/openai"
 RETRY_STATUS = {429, 500, 502, 503, 504, 599}
@@ -88,3 +89,37 @@ class Client:
                 self.sleep(BACKOFF[attempt])
                 continue
             raise ApiError(f"HTTP {status}: {data}")
+    def chat(self, messages, tools, run=1):
+        """Tool-calling request. Same cache, retries and daily counter as complete(); returns an
+        OpenAI-style object (choices[0].message.tool_calls, usage)."""
+        payload = {"model": self.model, "temperature": self.temperature,
+                   "messages": messages, "tools": tools, "tool_choice": "auto"}
+        key = hashlib.sha256(json.dumps([payload, run], sort_keys=True).encode("utf-8")).hexdigest()
+        path = self.cache_dir / f"{key}.json"
+        if path.exists():
+            self.stats["cached"] += 1
+            return _as_obj(json.loads(path.read_text(encoding="utf-8")))
+        for attempt in range(len(BACKOFF) + 1):
+            if self.requests_today() >= self.daily_limit:
+                raise DailyLimitReached(f"{self.daily_limit} requests used today: resume tomorrow")
+            self._counter().write_text(json.dumps({"n": self.requests_today() + 1}), encoding="utf-8")
+            self.stats["requests"] += 1
+            status, data = self.transport(payload)
+            if status == 200:
+                path.write_text(json.dumps(data), encoding="utf-8")
+                self.sleep(self.pause)
+                return _as_obj(data)
+            if status == 429 and "perday" in str(data).lower().replace(" ", ""):
+                raise DailyLimitReached(f"Provider daily quota reached: {str(data)[:200]}")
+            if status in RETRY_STATUS and attempt < len(BACKOFF):
+                self.sleep(BACKOFF[attempt])
+                continue
+            raise ApiError(f"HTTP {status}: {data}")
+
+def _as_obj(x):
+    """dict -> attribute access, so the bot's tool loop (OpenAI-style objects) can use cached JSON."""
+    if isinstance(x, dict):
+        return SimpleNamespace(**{k: _as_obj(v) for k, v in x.items()})
+    if isinstance(x, list):
+        return [_as_obj(v) for v in x]
+    return x
