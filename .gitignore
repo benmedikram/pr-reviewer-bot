@@ -5,3 +5,4 @@ __pycache__/
 *.pyc
 evals/diffs/
 evals/scoring/*_context.txt
+evals/cache/
