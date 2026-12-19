@@ -1,7 +1,8 @@
-"""Minimal Gemini client (OpenAI-compatible endpoint): disk cache, retries, daily request counter."""
+"""Minimal OpenAI-compatible client (Gemini by default): disk cache, retries, daily request counter per model."""
 import hashlib
 import json
 import os
+import re
 import time
 import urllib.error
 import urllib.request
@@ -29,18 +30,19 @@ def quota_day(now=None):
 
 class Client:
     def __init__(self, model, cache_dir, daily_limit=450, pause=4.5, temperature=0.0,
-                 api_key=None, transport=None, sleep=time.sleep):
-        self.model, self.cache_dir = model, Path(cache_dir)
+                 api_key=None, transport=None, sleep=time.sleep, base_url=BASE):
+        self.model, self.cache_dir, self.base_url = model, Path(cache_dir), base_url
         self.cache_dir.mkdir(parents=True, exist_ok=True)
         self.daily_limit, self.pause, self.temperature = daily_limit, pause, temperature
         self.key = api_key or os.getenv("GEMINI_API_KEY")
         self.transport, self.sleep = transport or self._http, sleep
         if transport is None and not self.key:
-            raise ValueError("GEMINI_API_KEY is missing (is .env loaded?)")
+            raise ValueError("API key is missing (is .env loaded?)")
         self.stats = {"cached": 0, "requests": 0}
 
     def _counter(self):
-        return self.cache_dir / f"_requests_{quota_day()}.json"
+        slug = re.sub(r"[^A-Za-z0-9]+", "_", self.model).strip("_")
+        return self.cache_dir / f"_requests_{quota_day()}_{slug}.json"
 
     def requests_today(self):
         p = self._counter()
@@ -48,7 +50,7 @@ class Client:
 
     def _http(self, payload):
         req = urllib.request.Request(
-            BASE + "/chat/completions", data=json.dumps(payload).encode("utf-8"),
+            self.base_url + "/chat/completions", data=json.dumps(payload).encode("utf-8"),
             headers={"Authorization": f"Bearer {self.key}", "Content-Type": "application/json"})
         try:
             with urllib.request.urlopen(req, timeout=180) as r:
@@ -80,7 +82,7 @@ class Client:
                 path.write_text(json.dumps(out), encoding="utf-8")
                 self.sleep(self.pause)
                 return out
-            if status == 429 and "per day" in str(data).lower():
+            if status == 429 and "perday" in str(data).lower().replace(" ", ""):
                 raise DailyLimitReached(f"Provider daily quota reached: {str(data)[:200]}")
             if status in RETRY_STATUS and attempt < len(BACKOFF):
                 self.sleep(BACKOFF[attempt])
