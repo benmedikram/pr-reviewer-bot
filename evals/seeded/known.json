@@ -1,0 +1,12 @@
+{
+  "seeded-1": {"file": "seeded/pr1/range_check.py", "known": [
+    {"severity": "high", "comment": "clamp_page has its last two branches swapped: a page inside the valid range returns total_pages, and a page above total_pages is returned unchanged, so the result can be out of range."}]},
+  "seeded-2": {"file": "seeded/pr2/settings_lookup.py", "known": [
+    {"severity": "medium", "comment": "load_timeout indexes config['network']['timeout'] directly, so a missing section or key raises KeyError and the default argument is never used."}]},
+  "seeded-3": {"file": "seeded/pr3/report_writer.py", "known": [
+    {"severity": "medium", "comment": "write_report opens the file without a with block or try/finally, so if writing raises (for example a non-string line) the file handle is never closed."}]},
+  "seeded-4": {"file": "seeded/pr4/archive_tool.py", "known": [
+    {"severity": "high", "comment": "archive_directory builds a shell command from the name and destination arguments and runs it with shell=True, which allows command injection."}]},
+  "seeded-5": {"file": "seeded/pr5/test_discount.py", "known": [
+    {"severity": "medium", "comment": "test_apply_discount patches discount.apply_discount itself with a fixed return value, so the assertion only checks the mock and can never fail; the real function is not tested."}]}
+}
