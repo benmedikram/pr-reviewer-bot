@@ -709,5 +709,50 @@
       "changed": 62,
       "sha256": "c50aa1db08e6277ca20ef38eb0cb34ea703c5e38c98fc8e9a3f5de0ed3922427"
     }
+  },
+  {
+    "id": "seeded-1",
+    "status": "ok",
+    "files": 1,
+    "added": 17,
+    "removed": 0,
+    "changed": 17,
+    "sha256": "0cd5fdeddf900a106180dba0cf47b658d12948ffa4b15400e7b2cd3c75f02828"
+  },
+  {
+    "id": "seeded-2",
+    "status": "ok",
+    "files": 1,
+    "added": 15,
+    "removed": 0,
+    "changed": 15,
+    "sha256": "046bdb971ca2ac51540cea1da357468d8804eac22581411a879c1d0e5053fb7b"
+  },
+  {
+    "id": "seeded-3",
+    "status": "ok",
+    "files": 1,
+    "added": 17,
+    "removed": 0,
+    "changed": 17,
+    "sha256": "d57b3240e91f84675956f864dd77212d645f245cc94abf616eeb40b3e3e52982"
+  },
+  {
+    "id": "seeded-4",
+    "status": "ok",
+    "files": 1,
+    "added": 12,
+    "removed": 0,
+    "changed": 12,
+    "sha256": "d5f072b469dec72fd280234400606dd32af78bf6e20d92266ec175d3aae2bed1"
+  },
+  {
+    "id": "seeded-5",
+    "status": "ok",
+    "files": 2,
+    "added": 24,
+    "removed": 0,
+    "changed": 24,
+    "sha256": "37f6c07dcd5a1bc9ef6dc6335a01583df71ef44d117fec5b415e355221af7b43"
   }
 ]

@@ -89,5 +89,12 @@
     "keycloak-36880",
     "keycloak-37038",
     "sentry-95633"
+  ],
+  "seeded": [
+    "seeded-1",
+    "seeded-2",
+    "seeded-3",
+    "seeded-4",
+    "seeded-5"
   ]
 }
