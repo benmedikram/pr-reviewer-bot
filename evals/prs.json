@@ -1357,5 +1357,80 @@
         "category": "concurrency"
       }
     ]
+  },
+  {
+    "id": "seeded-1",
+    "kind": "pr",
+    "ref": 13,
+    "repo": "benmedikram/click",
+    "source_url": "https://github.com/benmedikram/click/pull/13",
+    "mirror_url": null,
+    "title": "Add page clamping helper",
+    "comments": [
+      {
+        "severity": "high",
+        "comment": "clamp_page has its last two branches swapped: a page inside the valid range returns total_pages, and a page above total_pages is returned unchanged, so the result can be out of range."
+      }
+    ]
+  },
+  {
+    "id": "seeded-2",
+    "kind": "pr",
+    "ref": 14,
+    "repo": "benmedikram/click",
+    "source_url": "https://github.com/benmedikram/click/pull/14",
+    "mirror_url": null,
+    "title": "Add settings timeout loader",
+    "comments": [
+      {
+        "severity": "medium",
+        "comment": "load_timeout indexes config['network']['timeout'] directly, so a missing section or key raises KeyError and the default argument is never used."
+      }
+    ]
+  },
+  {
+    "id": "seeded-3",
+    "kind": "pr",
+    "ref": 15,
+    "repo": "benmedikram/click",
+    "source_url": "https://github.com/benmedikram/click/pull/15",
+    "mirror_url": null,
+    "title": "Add report writer",
+    "comments": [
+      {
+        "severity": "medium",
+        "comment": "write_report opens the file without a with block or try/finally, so if writing raises (for example a non-string line) the file handle is never closed."
+      }
+    ]
+  },
+  {
+    "id": "seeded-4",
+    "kind": "pr",
+    "ref": 16,
+    "repo": "benmedikram/click",
+    "source_url": "https://github.com/benmedikram/click/pull/16",
+    "mirror_url": null,
+    "title": "Add archive helper",
+    "comments": [
+      {
+        "severity": "high",
+        "comment": "archive_directory builds a shell command from the name and destination arguments and runs it with shell=True, which allows command injection."
+      }
+    ]
+  },
+  {
+    "id": "seeded-5",
+    "kind": "pr",
+    "ref": 17,
+    "repo": "benmedikram/click",
+    "source_url": "https://github.com/benmedikram/click/pull/17",
+    "mirror_url": null,
+    "title": "Add discount helper and test",
+    "comments": [
+      {
+        "severity": "medium",
+        "comment": "test_apply_discount patches discount.apply_discount itself with a fixed return value, so the assertion only checks the mock and can never fail; the real function is not tested."
+      }
+    ]
   }
 ]
