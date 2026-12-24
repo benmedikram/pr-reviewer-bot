@@ -1,0 +1,1474 @@
+[
+  {
+    "id": "calcom-10600",
+    "repo": "calcom/cal.com",
+    "known": 5,
+    "skipped": null,
+    "calls": 7,
+    "bad_json": 0,
+    "kept": [
+      {
+        "file": "apps/web/components/settings/EnableTwoFactorModal.tsx",
+        "line": 95,
+        "severity": "medium",
+        "message": "Using backupCodes.map directly inside Blob constructor without explicit type checking or fallback could lead to runtime errors if backupCodes is not an array of strings.",
+        "confidence": 0.8
+      },
+      {
+        "file": "apps/web/components/settings/EnableTwoFactorModal.tsx",
+        "line": 204,
+        "severity": "low",
+        "message": "Using the backup code string itself as the React `key` prop can cause issues if there are duplicate codes, though unlikely for crypto tokens, a composite key or index is generally safer.",
+        "confidence": 0.6
+      },
+      {
+        "file": "apps/web/pages/api/auth/two-factor/totp/disable.ts",
+        "line": 61,
+        "severity": "medium",
+        "message": "Using Array.prototype.indexOf for matching backup codes can be vulnerable to timing attacks. Consider using a constant-time comparison function.",
+        "confidence": 0.8
+      },
+      {
+        "file": "apps/web/pages/api/auth/two-factor/totp/setup.ts",
+        "line": 78,
+        "severity": "high",
+        "message": "Plaintext backup codes are being returned in the setup API response. They should be hashed or only returned once in a secure context, or at least handled carefully to prevent exposure if the response is logged or intercepted.",
+        "confidence": 0.85
+      },
+      {
+        "file": "packages/features/auth/lib/next-auth-options.ts",
+        "line": 148,
+        "severity": "medium",
+        "message": "Setting the verified backup code to `null` in the array rather than removing it via `splice` leaves `null` placeholders in the JSON array, which will accumulate over time and could cause issues or allow `null` values if not handled carefully.",
+        "confidence": 0.8
+      }
+    ],
+    "posted": [
+      {
+        "file": "apps/web/pages/api/auth/two-factor/totp/setup.ts",
+        "line": 78,
+        "severity": "high",
+        "message": "Plaintext backup codes are being returned in the setup API response. They should be hashed or only returned once in a secure context, or at least handled carefully to prevent exposure if the response is logged or intercepted.",
+        "confidence": 0.85
+      },
+      {
+        "file": "apps/web/components/settings/EnableTwoFactorModal.tsx",
+        "line": 95,
+        "severity": "medium",
+        "message": "Using backupCodes.map directly inside Blob constructor without explicit type checking or fallback could lead to runtime errors if backupCodes is not an array of strings.",
+        "confidence": 0.8
+      },
+      {
+        "file": "apps/web/pages/api/auth/two-factor/totp/disable.ts",
+        "line": 61,
+        "severity": "medium",
+        "message": "Using Array.prototype.indexOf for matching backup codes can be vulnerable to timing attacks. Consider using a constant-time comparison function.",
+        "confidence": 0.8
+      },
+      {
+        "file": "packages/features/auth/lib/next-auth-options.ts",
+        "line": 148,
+        "severity": "medium",
+        "message": "Setting the verified backup code to `null` in the array rather than removing it via `splice` leaves `null` placeholders in the JSON array, which will accumulate over time and could cause issues or allow `null` values if not handled carefully.",
+        "confidence": 0.8
+      }
+    ],
+    "dropped": [
+      "low_confidence"
+    ],
+    "tokens_in": 12684,
+    "tokens_out": 552
+  },
+  {
+    "id": "calcom-11059",
+    "repo": "calcom/cal.com",
+    "known": 9,
+    "skipped": null,
+    "calls": 10,
+    "bad_json": 0,
+    "kept": [
+      {
+        "file": "apps/web/pages/api/webhook/app-credential.ts",
+        "line": 17,
+        "severity": "medium",
+        "message": "The API route handler does not restrict the HTTP method (e.g., checking if req.method === 'POST'), which could allow unauthorized or unintended GET/PUT requests to trigger webhook execution if not handled by the router configuration.",
+        "confidence": 0.85
+      },
+      {
+        "file": "apps/web/pages/api/webhook/app-credential.ts",
+        "line": 31,
+        "severity": "medium",
+        "message": "Zod parsing errors on req.body are not caught, which will result in an unhandled exception or 500 server error instead of a clean 400 Bad Request response.",
+        "confidence": 0.9
+      },
+      {
+        "file": "apps/web/pages/api/webhook/app-credential.ts",
+        "line": 57,
+        "severity": "medium",
+        "message": "Calling JSON.parse on the result of symmetricDecrypt without a try/catch block can throw a SyntaxError if decryption fails or returns malformed JSON, resulting in an unhandled 500 error.",
+        "confidence": 0.9
+      },
+      {
+        "file": "packages/app-store/_utils/oauth/parseRefreshTokenResponse.ts",
+        "line": 8,
+        "severity": "high",
+        "message": "Using [z.string().toString()] as a computed object key in a Zod schema creates a constant key literally named \"string\", rather than acting as a dynamic property pattern. This will cause validation to fail or behave incorrectly for arbitrary number properties.",
+        "confidence": 0.95
+      },
+      {
+        "file": "packages/app-store/_utils/oauth/parseRefreshTokenResponse.ts",
+        "line": 25,
+        "severity": "medium",
+        "message": "Accessing 'refresh_token' on refreshToken.data may fail TypeScript compilation or lead to runtime issues because 'minimumTokenResponseSchema' does not define a 'refresh_token' field, meaning it won't be present in the inferred type.",
+        "confidence": 0.9
+      },
+      {
+        "file": "packages/app-store/salesforce/lib/CalendarService.ts",
+        "line": 86,
+        "severity": "medium",
+        "message": "Checking response.statusText instead of response.ok is unreliable because statusText can be empty or missing in certain HTTP/2 implementations and fetch environments, even when the request fails.",
+        "confidence": 0.85
+      },
+      {
+        "file": "packages/app-store/zoho-bigin/api/add.ts",
+        "line": 17,
+        "severity": "medium",
+        "message": "Hardcoding the slug as 'zoho-bigin' instead of using `appConfig.slug` reduces maintainability and is inconsistent with dynamic configuration approaches.",
+        "confidence": 0.9
+      }
+    ],
+    "posted": [
+      {
+        "file": "packages/app-store/_utils/oauth/parseRefreshTokenResponse.ts",
+        "line": 8,
+        "severity": "high",
+        "message": "Using [z.string().toString()] as a computed object key in a Zod schema creates a constant key literally named \"string\", rather than acting as a dynamic property pattern. This will cause validation to fail or behave incorrectly for arbitrary number properties.",
+        "confidence": 0.95
+      },
+      {
+        "file": "apps/web/pages/api/webhook/app-credential.ts",
+        "line": 31,
+        "severity": "medium",
+        "message": "Zod parsing errors on req.body are not caught, which will result in an unhandled exception or 500 server error instead of a clean 400 Bad Request response.",
+        "confidence": 0.9
+      },
+      {
+        "file": "apps/web/pages/api/webhook/app-credential.ts",
+        "line": 57,
+        "severity": "medium",
+        "message": "Calling JSON.parse on the result of symmetricDecrypt without a try/catch block can throw a SyntaxError if decryption fails or returns malformed JSON, resulting in an unhandled 500 error.",
+        "confidence": 0.9
+      },
+      {
+        "file": "packages/app-store/_utils/oauth/parseRefreshTokenResponse.ts",
+        "line": 25,
+        "severity": "medium",
+        "message": "Accessing 'refresh_token' on refreshToken.data may fail TypeScript compilation or lead to runtime issues because 'minimumTokenResponseSchema' does not define a 'refresh_token' field, meaning it won't be present in the inferred type.",
+        "confidence": 0.9
+      },
+      {
+        "file": "packages/app-store/zoho-bigin/api/add.ts",
+        "line": 17,
+        "severity": "medium",
+        "message": "Hardcoding the slug as 'zoho-bigin' instead of using `appConfig.slug` reduces maintainability and is inconsistent with dynamic configuration approaches.",
+        "confidence": 0.9
+      }
+    ],
+    "dropped": [
+      "over_limit",
+      "over_limit"
+    ],
+    "tokens_in": 19166,
+    "tokens_out": 772
+  },
+  {
+    "id": "calcom-14740",
+    "repo": "calcom/cal.com",
+    "known": 6,
+    "skipped": null,
+    "calls": 6,
+    "bad_json": 0,
+    "kept": [
+      {
+        "file": "apps/web/components/dialog/AddGuestsDialog.tsx",
+        "line": 26,
+        "severity": "medium",
+        "message": "ZAddGuestsInputSchema is defined inside the component on every render. It should be defined outside the component to avoid unnecessary recreation on each render.",
+        "confidence": 0.9
+      },
+      {
+        "file": "apps/web/components/dialog/AddGuestsDialog.tsx",
+        "line": 53,
+        "severity": "low",
+        "message": "When validation succeeds via safeParse, setIsInvalidEmail(false) is not explicitly called, meaning the error message might persist if a user previously entered invalid emails and then corrected them without resetting the state.",
+        "confidence": 0.8
+      },
+      {
+        "file": "packages/emails/templates/organizer-add-guests-email.ts",
+        "line": 28,
+        "severity": "medium",
+        "message": "Accessing `this.calEvent.attendees[0]` without verifying that the `attendees` array is not empty could lead to a TypeError if an event is processed with no attendees.",
+        "confidence": 0.85
+      },
+      {
+        "file": "packages/trpc/server/routers/viewer/bookings/addGuests.handler.ts",
+        "line": 46,
+        "severity": "high",
+        "message": "Using a logical AND (&&) between isTeamAdmin and isTeamOwner means a user must be BOTH an admin and an owner to pass this check, whereas usually team operations require an admin OR an owner.",
+        "confidence": 0.95
+      },
+      {
+        "file": "packages/ui/form/MultiEmail.tsx",
+        "line": 26,
+        "severity": "medium",
+        "message": "Using array index as React key can cause rendering and state bugs when items are reordered, added, or removed.",
+        "confidence": 0.9
+      }
+    ],
+    "posted": [
+      {
+        "file": "packages/trpc/server/routers/viewer/bookings/addGuests.handler.ts",
+        "line": 46,
+        "severity": "high",
+        "message": "Using a logical AND (&&) between isTeamAdmin and isTeamOwner means a user must be BOTH an admin and an owner to pass this check, whereas usually team operations require an admin OR an owner.",
+        "confidence": 0.95
+      },
+      {
+        "file": "apps/web/components/dialog/AddGuestsDialog.tsx",
+        "line": 26,
+        "severity": "medium",
+        "message": "ZAddGuestsInputSchema is defined inside the component on every render. It should be defined outside the component to avoid unnecessary recreation on each render.",
+        "confidence": 0.9
+      },
+      {
+        "file": "packages/ui/form/MultiEmail.tsx",
+        "line": 26,
+        "severity": "medium",
+        "message": "Using array index as React key can cause rendering and state bugs when items are reordered, added, or removed.",
+        "confidence": 0.9
+      },
+      {
+        "file": "packages/emails/templates/organizer-add-guests-email.ts",
+        "line": 28,
+        "severity": "medium",
+        "message": "Accessing `this.calEvent.attendees[0]` without verifying that the `attendees` array is not empty could lead to a TypeError if an event is processed with no attendees.",
+        "confidence": 0.85
+      },
+      {
+        "file": "apps/web/components/dialog/AddGuestsDialog.tsx",
+        "line": 53,
+        "severity": "low",
+        "message": "When validation succeeds via safeParse, setIsInvalidEmail(false) is not explicitly called, meaning the error message might persist if a user previously entered invalid emails and then corrected them without resetting the state.",
+        "confidence": 0.8
+      }
+    ],
+    "dropped": [],
+    "tokens_in": 11940,
+    "tokens_out": 475
+  },
+  {
+    "id": "calcom-14943",
+    "repo": "calcom/cal.com",
+    "known": 2,
+    "skipped": null,
+    "calls": 1,
+    "bad_json": 0,
+    "kept": [
+      {
+        "file": "packages/features/ee/workflows/api/scheduleSMSReminders.ts",
+        "line": 31,
+        "severity": "high",
+        "message": "The deleteMany query uses an OR condition where any record with retryCount > 1 will be deleted regardless of its method or scheduledDate. This is likely a bug and could prematurely delete reminders that exceed a retry threshold rather than just filtering them.",
+        "confidence": 0.95
+      }
+    ],
+    "posted": [
+      {
+        "file": "packages/features/ee/workflows/api/scheduleSMSReminders.ts",
+        "line": 31,
+        "severity": "high",
+        "message": "The deleteMany query uses an OR condition where any record with retryCount > 1 will be deleted regardless of its method or scheduledDate. This is likely a bug and could prematurely delete reminders that exceed a retry threshold rather than just filtering them.",
+        "confidence": 0.95
+      }
+    ],
+    "dropped": [],
+    "tokens_in": 1417,
+    "tokens_out": 100
+  },
+  {
+    "id": "calcom-22532",
+    "repo": "calcom/cal.com",
+    "known": 4,
+    "skipped": null,
+    "calls": 5,
+    "bad_json": 0,
+    "kept": [
+      {
+        "file": "packages/features/apps/components/CredentialActionsDropdown.tsx",
+        "line": 92,
+        "severity": "medium",
+        "message": "cacheUpdatedAt is typed as Date | null | undefined, but passed directly to new Date(cacheUpdatedAt) without checking if it is null or undefined first, which can result in an Invalid Date if falsy.",
+        "confidence": 0.9
+      }
+    ],
+    "posted": [
+      {
+        "file": "packages/features/apps/components/CredentialActionsDropdown.tsx",
+        "line": 92,
+        "severity": "medium",
+        "message": "cacheUpdatedAt is typed as Date | null | undefined, but passed directly to new Date(cacheUpdatedAt) without checking if it is null or undefined first, which can result in an Invalid Date if falsy.",
+        "confidence": 0.9
+      }
+    ],
+    "dropped": [],
+    "tokens_in": 10143,
+    "tokens_out": 132
+  },
+  {
+    "id": "calcom-7232",
+    "repo": "calcom/cal.com",
+    "known": 3,
+    "skipped": null,
+    "calls": 7,
+    "bad_json": 0,
+    "kept": [
+      {
+        "file": "packages/features/ee/workflows/components/WorkflowStepContainer.tsx",
+        "line": 439,
+        "severity": "low",
+        "message": "Hardcoded English string \"Verification code\" used instead of translation function `t()`.",
+        "confidence": 0.95
+      },
+      {
+        "file": "packages/features/ee/workflows/components/WorkflowStepContainer.tsx",
+        "line": 456,
+        "severity": "low",
+        "message": "Hardcoded English string \"Verify\" used instead of translation function `t()`.",
+        "confidence": 0.95
+      }
+    ],
+    "posted": [
+      {
+        "file": "packages/features/ee/workflows/components/WorkflowStepContainer.tsx",
+        "line": 439,
+        "severity": "low",
+        "message": "Hardcoded English string \"Verification code\" used instead of translation function `t()`.",
+        "confidence": 0.95
+      },
+      {
+        "file": "packages/features/ee/workflows/components/WorkflowStepContainer.tsx",
+        "line": 456,
+        "severity": "low",
+        "message": "Hardcoded English string \"Verify\" used instead of translation function `t()`.",
+        "confidence": 0.95
+      }
+    ],
+    "dropped": [],
+    "tokens_in": 10985,
+    "tokens_out": 455
+  },
+  {
+    "id": "calcom-8087",
+    "repo": "calcom/cal.com",
+    "known": 2,
+    "skipped": null,
+    "calls": 5,
+    "bad_json": 0,
+    "kept": [
+      {
+        "file": "packages/app-store/vital/lib/reschedule.ts",
+        "line": 125,
+        "severity": "medium",
+        "message": "Using an async function inside Array.prototype.forEach means the loop will not wait for the asynchronous calls (including `await getCalendar`) to finish before moving on or completing.",
+        "confidence": 0.95
+      },
+      {
+        "file": "packages/app-store/wipemycalother/lib/reschedule.ts",
+        "line": 125,
+        "severity": "medium",
+        "message": "Using `forEach` with an async callback does not wait for the promises to resolve. The asynchronous operations inside the loop will run concurrently without being awaited.",
+        "confidence": 0.95
+      },
+      {
+        "file": "packages/features/bookings/lib/handleCancelBooking.ts",
+        "line": 589,
+        "severity": "medium",
+        "message": "Awaiting `appStore[...]` assumes the store lookup itself is a Promise, which is unusual for a static object lookup. If `appStore` is a dynamic import map or similar, ensure it returns a Promise; otherwise, awaiting a non-promise value is redundant.",
+        "confidence": 0.7
+      },
+      {
+        "file": "packages/lib/payment/deletePayment.ts",
+        "line": 16,
+        "severity": "medium",
+        "message": "Awaiting `appStore[...]` assumes the store lookup is a Promise. Verify that accessing `appStore` dynamically requires an `await`.",
+        "confidence": 0.7
+      },
+      {
+        "file": "packages/lib/payment/handlePayment.ts",
+        "line": 26,
+        "severity": "medium",
+        "message": "Awaiting `appStore[...]` assumes the store lookup is a Promise. Verify that accessing `appStore` dynamically requires an `await`.",
+        "confidence": 0.7
+      },
+      {
+        "file": "packages/trpc/server/routers/viewer/bookings.tsx",
+        "line": 553,
+        "severity": "medium",
+        "message": "Using an async callback inside forEach does not await the asynchronous operations, leading to unhandled promises and execution order issues.",
+        "confidence": 0.95
+      }
+    ],
+    "posted": [
+      {
+        "file": "packages/app-store/vital/lib/reschedule.ts",
+        "line": 125,
+        "severity": "medium",
+        "message": "Using an async function inside Array.prototype.forEach means the loop will not wait for the asynchronous calls (including `await getCalendar`) to finish before moving on or completing.",
+        "confidence": 0.95
+      },
+      {
+        "file": "packages/app-store/wipemycalother/lib/reschedule.ts",
+        "line": 125,
+        "severity": "medium",
+        "message": "Using `forEach` with an async callback does not wait for the promises to resolve. The asynchronous operations inside the loop will run concurrently without being awaited.",
+        "confidence": 0.95
+      },
+      {
+        "file": "packages/trpc/server/routers/viewer/bookings.tsx",
+        "line": 553,
+        "severity": "medium",
+        "message": "Using an async callback inside forEach does not await the asynchronous operations, leading to unhandled promises and execution order issues.",
+        "confidence": 0.95
+      },
+      {
+        "file": "packages/features/bookings/lib/handleCancelBooking.ts",
+        "line": 589,
+        "severity": "medium",
+        "message": "Awaiting `appStore[...]` assumes the store lookup itself is a Promise, which is unusual for a static object lookup. If `appStore` is a dynamic import map or similar, ensure it returns a Promise; otherwise, awaiting a non-promise value is redundant.",
+        "confidence": 0.7
+      },
+      {
+        "file": "packages/lib/payment/deletePayment.ts",
+        "line": 16,
+        "severity": "medium",
+        "message": "Awaiting `appStore[...]` assumes the store lookup is a Promise. Verify that accessing `appStore` dynamically requires an `await`.",
+        "confidence": 0.7
+      }
+    ],
+    "dropped": [
+      "over_limit"
+    ],
+    "tokens_in": 8241,
+    "tokens_out": 689
+  },
+  {
+    "id": "discourse-060cda77",
+    "repo": "discourse/discourse",
+    "known": 6,
+    "skipped": null,
+    "calls": 7,
+    "bad_json": 0,
+    "kept": [
+      {
+        "file": "app/assets/javascripts/discourse/models/group.js",
+        "line": 21,
+        "severity": "medium",
+        "message": "Returning undefined instead of a resolved promise (e.g., Ember.RSVP.resolve()) when the group name is empty can break promise chains expecting a promise return value.",
+        "confidence": 0.9
+      }
+    ],
+    "posted": [
+      {
+        "file": "app/assets/javascripts/discourse/models/group.js",
+        "line": 21,
+        "severity": "medium",
+        "message": "Returning undefined instead of a resolved promise (e.g., Ember.RSVP.resolve()) when the group name is empty can break promise chains expecting a promise return value.",
+        "confidence": 0.9
+      }
+    ],
+    "dropped": [],
+    "tokens_in": 14137,
+    "tokens_out": 140
+  },
+  {
+    "id": "discourse-267d8be1",
+    "repo": "discourse/discourse",
+    "known": 1,
+    "skipped": null,
+    "calls": 1,
+    "bad_json": 0,
+    "kept": [],
+    "posted": [],
+    "dropped": [],
+    "tokens_in": 2161,
+    "tokens_out": 5
+  },
+  {
+    "id": "discourse-4f8aed29",
+    "repo": "discourse/discourse",
+    "known": 8,
+    "skipped": null,
+    "calls": 5,
+    "bad_json": 0,
+    "kept": [
+      {
+        "file": "app/controllers/embed_controller.rb",
+        "line": 28,
+        "severity": "medium",
+        "message": "Setting X-Frame-Options to ALLOWALL is non-standard and not supported by major browsers (use ALLOW-FROM or omit the header to allow embedding).",
+        "confidence": 0.8
+      },
+      {
+        "file": "app/jobs/scheduled/poll_feed.rb",
+        "line": 35,
+        "severity": "low",
+        "message": "Calling .scrub on i.content assumes all items have a content field and that it is a String; if i.content is nil, this will raise a NoMethodError.",
+        "confidence": 0.75
+      },
+      {
+        "file": "app/views/embed/best.html.erb",
+        "line": 6,
+        "severity": "medium",
+        "message": "Syntax error in ERB template: `<%- end if %>` is invalid. It should be `<% end %>`.",
+        "confidence": 0.99
+      },
+      {
+        "file": "app/models/topic_embed.rb",
+        "line": 48,
+        "severity": "high",
+        "message": "Using Kernel#open with an untrusted URL (`open(url)`) is a security vulnerability (Remote Code Execution / Command Injection via kernel open in older Ruby versions) and leaves SSRF unmitigated.",
+        "confidence": 0.95
+      }
+    ],
+    "posted": [
+      {
+        "file": "app/models/topic_embed.rb",
+        "line": 48,
+        "severity": "high",
+        "message": "Using Kernel#open with an untrusted URL (`open(url)`) is a security vulnerability (Remote Code Execution / Command Injection via kernel open in older Ruby versions) and leaves SSRF unmitigated.",
+        "confidence": 0.95
+      },
+      {
+        "file": "app/views/embed/best.html.erb",
+        "line": 6,
+        "severity": "medium",
+        "message": "Syntax error in ERB template: `<%- end if %>` is invalid. It should be `<% end %>`.",
+        "confidence": 0.99
+      },
+      {
+        "file": "app/controllers/embed_controller.rb",
+        "line": 28,
+        "severity": "medium",
+        "message": "Setting X-Frame-Options to ALLOWALL is non-standard and not supported by major browsers (use ALLOW-FROM or omit the header to allow embedding).",
+        "confidence": 0.8
+      },
+      {
+        "file": "app/jobs/scheduled/poll_feed.rb",
+        "line": 35,
+        "severity": "low",
+        "message": "Calling .scrub on i.content assumes all items have a content field and that it is a String; if i.content is nil, this will raise a NoMethodError.",
+        "confidence": 0.75
+      }
+    ],
+    "dropped": [],
+    "tokens_in": 13687,
+    "tokens_out": 392
+  },
+  {
+    "id": "discourse-5b229316",
+    "repo": "discourse/discourse",
+    "known": 3,
+    "skipped": null,
+    "calls": 1,
+    "bad_json": 0,
+    "kept": [],
+    "posted": [],
+    "dropped": [],
+    "tokens_in": 2127,
+    "tokens_out": 5
+  },
+  {
+    "id": "discourse-5f8a1302",
+    "repo": "discourse/discourse",
+    "known": 3,
+    "skipped": null,
+    "calls": 2,
+    "bad_json": 0,
+    "kept": [
+      {
+        "file": "app/models/blocked_email.rb",
+        "line": 16,
+        "severity": "medium",
+        "message": "Calling record.save inside should_block? without handling validation errors or checking return value can lead to silent failures if saving fails.",
+        "confidence": 0.85
+      },
+      {
+        "file": "lib/validators/email_validator.rb",
+        "line": 19,
+        "severity": "medium",
+        "message": "Using `setting.gsub('.', '\\.')` only replaces the first occurrence of a dot if `setting` is a string containing multiple dots or domains, because `gsub` without a block or regular expression string replacement treats the first argument as a literal string unless globally matched or escaped. In a whitelist/blacklist setting string (like domains or comma-separated values), this can lead to unescaped dots in regex construction (`Regexp.new`), causing overly broad matching (e.g. `example.com` becomes `example\\.com`, but multiple domains won't have all dots escaped properly).",
+        "confidence": 0.85
+      }
+    ],
+    "posted": [
+      {
+        "file": "app/models/blocked_email.rb",
+        "line": 16,
+        "severity": "medium",
+        "message": "Calling record.save inside should_block? without handling validation errors or checking return value can lead to silent failures if saving fails.",
+        "confidence": 0.85
+      },
+      {
+        "file": "lib/validators/email_validator.rb",
+        "line": 19,
+        "severity": "medium",
+        "message": "Using `setting.gsub('.', '\\.')` only replaces the first occurrence of a dot if `setting` is a string containing multiple dots or domains, because `gsub` without a block or regular expression string replacement treats the first argument as a literal string unless globally matched or escaped. In a whitelist/blacklist setting string (like domains or comma-separated values), this can lead to unescaped dots in regex construction (`Regexp.new`), causing overly broad matching (e.g. `example.com` becomes `example\\.com`, but multiple domains won't have all dots escaped properly).",
+        "confidence": 0.85
+      }
+    ],
+    "dropped": [],
+    "tokens_in": 4617,
+    "tokens_out": 282
+  },
+  {
+    "id": "discourse-6669a2d9",
+    "repo": "discourse/discourse",
+    "known": 2,
+    "skipped": null,
+    "calls": 4,
+    "bad_json": 0,
+    "kept": [
+      {
+        "file": "app/assets/javascripts/discourse/controllers/topic-unsubscribe.js.es6",
+        "line": 5,
+        "severity": "low",
+        "message": "Typo in method name 'stopNotificiationsText' (should likely be 'stopNotificationsText').",
+        "confidence": 0.95
+      },
+      {
+        "file": "app/assets/javascripts/discourse/templates/topic/unsubscribe.hbs",
+        "line": 3,
+        "severity": "low",
+        "message": "Property reference 'stopNotificiationsText' matches the typo in the controller.",
+        "confidence": 0.95
+      },
+      {
+        "file": "app/controllers/topics_controller.rb",
+        "line": 105,
+        "severity": "high",
+        "message": "TopicUser.find_by can return nil if no record is found for the user and topic, which will cause a NoMethodError when calling methods like .notification_level on nil.",
+        "confidence": 0.95
+      }
+    ],
+    "posted": [
+      {
+        "file": "app/controllers/topics_controller.rb",
+        "line": 105,
+        "severity": "high",
+        "message": "TopicUser.find_by can return nil if no record is found for the user and topic, which will cause a NoMethodError when calling methods like .notification_level on nil.",
+        "confidence": 0.95
+      },
+      {
+        "file": "app/assets/javascripts/discourse/controllers/topic-unsubscribe.js.es6",
+        "line": 5,
+        "severity": "low",
+        "message": "Typo in method name 'stopNotificiationsText' (should likely be 'stopNotificationsText').",
+        "confidence": 0.95
+      },
+      {
+        "file": "app/assets/javascripts/discourse/templates/topic/unsubscribe.hbs",
+        "line": 3,
+        "severity": "low",
+        "message": "Property reference 'stopNotificiationsText' matches the typo in the controller.",
+        "confidence": 0.95
+      }
+    ],
+    "dropped": [],
+    "tokens_in": 9091,
+    "tokens_out": 537
+  },
+  {
+    "id": "discourse-d1c69189",
+    "repo": "discourse/discourse",
+    "known": 7,
+    "skipped": null,
+    "calls": 7,
+    "bad_json": 0,
+    "kept": [
+      {
+        "file": "app/controllers/admin/embeddable_hosts_controller.rb",
+        "line": 15,
+        "severity": "medium",
+        "message": "Calling destroy on a potential nil object if the record is not found will raise a NoMethodError.",
+        "confidence": 0.85
+      },
+      {
+        "file": "db/migrate/20150818190757_create_embeddable_hosts.rb",
+        "line": 25,
+        "severity": "high",
+        "message": "SQL injection vulnerability: raw SQL string interpolation is used with unescaped input from site settings (`h`), which could allow malicious input to execute arbitrary SQL statements.",
+        "confidence": 0.95
+      }
+    ],
+    "posted": [
+      {
+        "file": "db/migrate/20150818190757_create_embeddable_hosts.rb",
+        "line": 25,
+        "severity": "high",
+        "message": "SQL injection vulnerability: raw SQL string interpolation is used with unescaped input from site settings (`h`), which could allow malicious input to execute arbitrary SQL statements.",
+        "confidence": 0.95
+      },
+      {
+        "file": "app/controllers/admin/embeddable_hosts_controller.rb",
+        "line": 15,
+        "severity": "medium",
+        "message": "Calling destroy on a potential nil object if the record is not found will raise a NoMethodError.",
+        "confidence": 0.85
+      }
+    ],
+    "dropped": [],
+    "tokens_in": 16268,
+    "tokens_out": 206
+  },
+  {
+    "id": "discourse-d38c4d5f",
+    "repo": "discourse/discourse",
+    "known": 5,
+    "skipped": null,
+    "calls": 9,
+    "bad_json": 0,
+    "kept": [],
+    "posted": [],
+    "dropped": [],
+    "tokens_in": 20694,
+    "tokens_out": 45
+  },
+  {
+    "id": "grafana-103633",
+    "repo": "grafana/grafana",
+    "known": 3,
+    "skipped": null,
+    "calls": 5,
+    "bad_json": 0,
+    "kept": [],
+    "posted": [],
+    "dropped": [],
+    "tokens_in": 8405,
+    "tokens_out": 25
+  },
+  {
+    "id": "grafana-107534",
+    "repo": "grafana/grafana",
+    "known": 1,
+    "skipped": null,
+    "calls": 2,
+    "bad_json": 0,
+    "kept": [],
+    "posted": [],
+    "dropped": [],
+    "tokens_in": 2899,
+    "tokens_out": 10
+  },
+  {
+    "id": "grafana-76186",
+    "repo": "grafana/grafana",
+    "known": 3,
+    "skipped": null,
+    "calls": 6,
+    "bad_json": 0,
+    "kept": [],
+    "posted": [],
+    "dropped": [],
+    "tokens_in": 9157,
+    "tokens_out": 34
+  },
+  {
+    "id": "grafana-80329",
+    "repo": "grafana/grafana",
+    "known": 2,
+    "skipped": null,
+    "calls": 3,
+    "bad_json": 0,
+    "kept": [
+      {
+        "file": "pkg/services/annotations/annotationsimpl/cleanup_test.go",
+        "line": 99,
+        "severity": "medium",
+        "message": "Creating 40003 annotations in a test loop may cause the test to run extremely slowly or time out, especially when executed with SQLite or in CI environments.",
+        "confidence": 0.8
+      },
+      {
+        "file": "pkg/services/annotations/annotationsimpl/xorm_store.go",
+        "line": 534,
+        "severity": "medium",
+        "message": "Debug or error logging is left using r.log.Error with a nil error ('err' is nil at this point). This should likely be Info or Debug level, or corrected to log the actual error.",
+        "confidence": 0.85
+      },
+      {
+        "file": "pkg/services/annotations/annotationsimpl/xorm_store.go",
+        "line": 537,
+        "severity": "medium",
+        "message": "Logging a successful/normal cleanup operation using r.log.Error instead of a non-error log level like Debug or Info.",
+        "confidence": 0.85
+      },
+      {
+        "file": "pkg/services/annotations/annotationsimpl/xorm_store.go",
+        "line": 554,
+        "severity": "medium",
+        "message": "Logging normal operational progress or state using r.log.Error is misleading as these are not error conditions.",
+        "confidence": 0.9
+      },
+      {
+        "file": "pkg/services/annotations/annotationsimpl/xorm_store.go",
+        "line": 557,
+        "severity": "medium",
+        "message": "Logging successful deletion counts and results using r.log.Error instead of an info or debug level.",
+        "confidence": 0.9
+      },
+      {
+        "file": "pkg/services/annotations/annotationsimpl/xorm_store.go",
+        "line": 576,
+        "severity": "medium",
+        "message": "Using r.log.Error for informational cleanup logging.",
+        "confidence": 0.9
+      },
+      {
+        "file": "pkg/services/annotations/annotationsimpl/xorm_store.go",
+        "line": 579,
+        "severity": "medium",
+        "message": "Using r.log.Error for logging successful tag cleanup results.",
+        "confidence": 0.9
+      },
+      {
+        "file": "pkg/services/annotations/annotationsimpl/xorm_store.go",
+        "line": 609,
+        "severity": "high",
+        "message": "Directly interpolating integer IDs into the SQL string when SQLite parameter limit is exceeded creates a potential SQL injection vector if ID values are ever untrusted, or syntax errors if formatting is mishandled. Even for internal IDs, using string formatting for SQL values is an anti-pattern.",
+        "confidence": 0.8
+      }
+    ],
+    "posted": [
+      {
+        "file": "pkg/services/annotations/annotationsimpl/xorm_store.go",
+        "line": 609,
+        "severity": "high",
+        "message": "Directly interpolating integer IDs into the SQL string when SQLite parameter limit is exceeded creates a potential SQL injection vector if ID values are ever untrusted, or syntax errors if formatting is mishandled. Even for internal IDs, using string formatting for SQL values is an anti-pattern.",
+        "confidence": 0.8
+      },
+      {
+        "file": "pkg/services/annotations/annotationsimpl/xorm_store.go",
+        "line": 554,
+        "severity": "medium",
+        "message": "Logging normal operational progress or state using r.log.Error is misleading as these are not error conditions.",
+        "confidence": 0.9
+      },
+      {
+        "file": "pkg/services/annotations/annotationsimpl/xorm_store.go",
+        "line": 557,
+        "severity": "medium",
+        "message": "Logging successful deletion counts and results using r.log.Error instead of an info or debug level.",
+        "confidence": 0.9
+      },
+      {
+        "file": "pkg/services/annotations/annotationsimpl/xorm_store.go",
+        "line": 576,
+        "severity": "medium",
+        "message": "Using r.log.Error for informational cleanup logging.",
+        "confidence": 0.9
+      },
+      {
+        "file": "pkg/services/annotations/annotationsimpl/xorm_store.go",
+        "line": 579,
+        "severity": "medium",
+        "message": "Using r.log.Error for logging successful tag cleanup results.",
+        "confidence": 0.9
+      }
+    ],
+    "dropped": [
+      "over_limit",
+      "over_limit",
+      "over_limit"
+    ],
+    "tokens_in": 7285,
+    "tokens_out": 724,
+    "tool_reads": 0,
+    "tool_refused": 0,
+    "plain_chunks": 0,
+    "model_calls": 3
+  },
+  {
+    "id": "grafana-90045",
+    "repo": "grafana/grafana",
+    "known": 3,
+    "skipped": null,
+    "calls": 7,
+    "bad_json": 0,
+    "kept": [
+      {
+        "file": "pkg/apiserver/rest/dualwriter_mode3.go",
+        "line": 51,
+        "severity": "high",
+        "message": "Passing the parent request context into a background goroutine creates a race condition because the parent context can be canceled or expire when the HTTP request finishes, invalidating the context used asynchronously.",
+        "confidence": 0.95
+      },
+      {
+        "file": "pkg/apiserver/rest/dualwriter_mode3.go",
+        "line": 97,
+        "severity": "medium",
+        "message": "In the Delete method, `ctx = klog.NewContext(ctx, d.Log)` overwrites `ctx` with the base logger instead of the enriched `log` created on line 96.",
+        "confidence": 0.9
+      },
+      {
+        "file": "pkg/apiserver/rest/dualwriter_mode3.go",
+        "line": 106,
+        "severity": "low",
+        "message": "Metric recording for storage duration uses `name` instead of `options.Kind` as the kind parameter, which is inconsistent with other methods (e.g., line 103).",
+        "confidence": 0.85
+      },
+      {
+        "file": "pkg/apiserver/rest/dualwriter_mode3.go",
+        "line": 110,
+        "severity": "high",
+        "message": "Passing the parent request context into a background goroutine creates a race condition because the parent context can be canceled or expire when the HTTP request finishes.",
+        "confidence": 0.95
+      },
+      {
+        "file": "pkg/apiserver/rest/dualwriter_mode3.go",
+        "line": 134,
+        "severity": "medium",
+        "message": "Spawning a goroutine using the request context without detaching or handling cancellation appropriately can lead to context cancellation issues, as the parent context may be canceled as soon as the HTTP request returns. Furthermore, passing the request context into an asynchronous goroutine can introduce data races if the context contains request-scoped values that are not concurrency-safe or if it is prematurely cancelled.",
+        "confidence": 0.85
+      },
+      {
+        "file": "pkg/apiserver/rest/dualwriter_mode3.go",
+        "line": 166,
+        "severity": "low",
+        "message": "In the asynchronous legacy DeleteCollection call, `d.recordStorageDuration` is called instead of `d.recordLegacyDuration`. Since this measures the legacy operation duration, it should likely be calling `d.recordLegacyDuration` consistent with the other asynchronous methods.",
+        "confidence": 0.9
+      },
+      {
+        "file": "pkg/apiserver/rest/dualwriter_mode3_test.go",
+        "line": 174,
+        "severity": "medium",
+        "message": "Variable 'p' is used without being declared or initialized in TestMode3_List (unlike TestMode3_Get which declares 'p := prometheus.NewRegistry()').",
+        "confidence": 0.95
+      }
+    ],
+    "posted": [
+      {
+        "file": "pkg/apiserver/rest/dualwriter_mode3.go",
+        "line": 51,
+        "severity": "high",
+        "message": "Passing the parent request context into a background goroutine creates a race condition because the parent context can be canceled or expire when the HTTP request finishes, invalidating the context used asynchronously.",
+        "confidence": 0.95
+      },
+      {
+        "file": "pkg/apiserver/rest/dualwriter_mode3.go",
+        "line": 110,
+        "severity": "high",
+        "message": "Passing the parent request context into a background goroutine creates a race condition because the parent context can be canceled or expire when the HTTP request finishes.",
+        "confidence": 0.95
+      },
+      {
+        "file": "pkg/apiserver/rest/dualwriter_mode3_test.go",
+        "line": 174,
+        "severity": "medium",
+        "message": "Variable 'p' is used without being declared or initialized in TestMode3_List (unlike TestMode3_Get which declares 'p := prometheus.NewRegistry()').",
+        "confidence": 0.95
+      },
+      {
+        "file": "pkg/apiserver/rest/dualwriter_mode3.go",
+        "line": 97,
+        "severity": "medium",
+        "message": "In the Delete method, `ctx = klog.NewContext(ctx, d.Log)` overwrites `ctx` with the base logger instead of the enriched `log` created on line 96.",
+        "confidence": 0.9
+      },
+      {
+        "file": "pkg/apiserver/rest/dualwriter_mode3.go",
+        "line": 134,
+        "severity": "medium",
+        "message": "Spawning a goroutine using the request context without detaching or handling cancellation appropriately can lead to context cancellation issues, as the parent context may be canceled as soon as the HTTP request returns. Furthermore, passing the request context into an asynchronous goroutine can introduce data races if the context contains request-scoped values that are not concurrency-safe or if it is prematurely cancelled.",
+        "confidence": 0.85
+      }
+    ],
+    "dropped": [
+      "over_limit",
+      "over_limit"
+    ],
+    "tokens_in": 17044,
+    "tokens_out": 788,
+    "tool_reads": 0,
+    "tool_refused": 0,
+    "plain_chunks": 0,
+    "model_calls": 7
+  },
+  {
+    "id": "grafana-94942",
+    "repo": "grafana/grafana",
+    "known": 2,
+    "skipped": null,
+    "calls": 3,
+    "bad_json": 0,
+    "kept": [
+      {
+        "file": "pkg/expr/reader.go",
+        "line": 194,
+        "severity": "medium",
+        "message": "The function enableSqlExpressions always returns false regardless of the feature flag state due to conflicting boolean logic (it checks if it is enabled globally, but if enabled it sets `enabled = true` and then returns `false` in both branches).",
+        "confidence": 0.95
+      }
+    ],
+    "posted": [
+      {
+        "file": "pkg/expr/reader.go",
+        "line": 194,
+        "severity": "medium",
+        "message": "The function enableSqlExpressions always returns false regardless of the feature flag state due to conflicting boolean logic (it checks if it is enabled globally, but if enabled it sets `enabled = true` and then returns `false` in both branches).",
+        "confidence": 0.95
+      }
+    ],
+    "dropped": [],
+    "tokens_in": 7309,
+    "tokens_out": 125,
+    "tool_reads": 0,
+    "tool_refused": 0,
+    "plain_chunks": 0,
+    "model_calls": 3
+  },
+  {
+    "id": "grafana-97529",
+    "repo": "grafana/grafana",
+    "known": 2,
+    "skipped": null,
+    "calls": 3,
+    "bad_json": 0,
+    "kept": [],
+    "posted": [],
+    "dropped": [],
+    "tokens_in": 4909,
+    "tokens_out": 15,
+    "tool_reads": 0,
+    "tool_refused": 0,
+    "plain_chunks": 0,
+    "model_calls": 3
+  },
+  {
+    "id": "keycloak-33832",
+    "repo": "keycloak/keycloak",
+    "known": 4,
+    "skipped": null,
+    "calls": 7,
+    "bad_json": 0,
+    "kept": [
+      {
+        "file": "authz/client/src/main/java/org/keycloak/authorization/client/util/crypto/ASN1Decoder.java",
+        "line": 160,
+        "severity": "medium",
+        "message": "Comparing `length >= limit` does not account for the current stream position (`count`). If `length` is large relative to `limit`, but not strictly greater than `limit`, or if multiple reads advance the stream, this check might fail or allow an out-of-bounds/overflow condition because `limit` is the total byte array length, while `length` is remaining bytes or absolute length.",
+        "confidence": 0.85
+      },
+      {
+        "file": "authz/client/src/main/java/org/keycloak/authorization/client/util/crypto/ASN1Decoder.java",
+        "line": 186,
+        "severity": "medium",
+        "message": "Using is.available() to set the mark limit in InputStream.mark() is unreliable because available() does not guarantee the number of bytes that can be read without blocking or the total stream size.",
+        "confidence": 0.85
+      },
+      {
+        "file": "crypto/elytron/src/main/java/org/keycloak/crypto/elytron/WildFlyElytronProvider.java",
+        "line": 77,
+        "severity": "medium",
+        "message": "DefaultCryptoProvider, WildFlyElytronProvider, and FIPS1402Provider all return the exact same order value (200). If the javadoc states that order is used to determine preference when multiple providers are on the classpath, having identical orders may lead to non-deterministic behavior or conflicts.",
+        "confidence": 0.8
+      }
+    ],
+    "posted": [
+      {
+        "file": "authz/client/src/main/java/org/keycloak/authorization/client/util/crypto/ASN1Decoder.java",
+        "line": 160,
+        "severity": "medium",
+        "message": "Comparing `length >= limit` does not account for the current stream position (`count`). If `length` is large relative to `limit`, but not strictly greater than `limit`, or if multiple reads advance the stream, this check might fail or allow an out-of-bounds/overflow condition because `limit` is the total byte array length, while `length` is remaining bytes or absolute length.",
+        "confidence": 0.85
+      },
+      {
+        "file": "authz/client/src/main/java/org/keycloak/authorization/client/util/crypto/ASN1Decoder.java",
+        "line": 186,
+        "severity": "medium",
+        "message": "Using is.available() to set the mark limit in InputStream.mark() is unreliable because available() does not guarantee the number of bytes that can be read without blocking or the total stream size.",
+        "confidence": 0.85
+      },
+      {
+        "file": "crypto/elytron/src/main/java/org/keycloak/crypto/elytron/WildFlyElytronProvider.java",
+        "line": 77,
+        "severity": "medium",
+        "message": "DefaultCryptoProvider, WildFlyElytronProvider, and FIPS1402Provider all return the exact same order value (200). If the javadoc states that order is used to determine preference when multiple providers are on the classpath, having identical orders may lead to non-deterministic behavior or conflicts.",
+        "confidence": 0.8
+      }
+    ],
+    "dropped": [],
+    "tokens_in": 13497,
+    "tokens_out": 438,
+    "tool_reads": 0,
+    "tool_refused": 0,
+    "plain_chunks": 0,
+    "model_calls": 8
+  },
+  {
+    "id": "keycloak-37429",
+    "repo": "keycloak/keycloak",
+    "known": 5,
+    "skipped": null,
+    "calls": 16,
+    "bad_json": 0,
+    "kept": [
+      {
+        "file": "misc/theme-verifier/src/main/java/org/keycloak/themeverifier/VerifyMessageProperties.java",
+        "line": 107,
+        "severity": "medium",
+        "message": "Potential StringIndexOutOfBoundsException or incorrect substring logic when calculating diff end bounds if sanitized and value lengths differ significantly.",
+        "confidence": 0.8
+      },
+      {
+        "file": "misc/theme-verifier/src/test/resources/illegalHtmlTag_en.properties",
+        "line": 17,
+        "severity": "low",
+        "message": "The HTML tag <div> is not properly closed (missing '>' or closing tag format).",
+        "confidence": 0.8
+      },
+      {
+        "file": "themes/src/main/resources-community/theme/base/account/messages/messages_lt.properties",
+        "line": 101,
+        "severity": "medium",
+        "message": "The Lithuanian resource file (messages_lt.properties) contains an Italian translation (\"Installa una delle seguenti applicazioni sul tuo cellulare:\") instead of Lithuanian.",
+        "confidence": 0.95
+      },
+      {
+        "file": "themes/src/main/resources-community/theme/base/account/messages/messages_zh_CN.properties",
+        "line": 112,
+        "severity": "medium",
+        "message": "The file is named messages_zh_CN.properties (Simplified Chinese), but the translation provided uses Traditional Chinese characters (\u624b\u6a5f, \u61c9\u7528\u7a0b\u5f0f\u4e4b\u4e00) instead of Simplified Chinese (\u624b\u673a, \u5e94\u7528\u7a0b\u5e8f\u4e4b\u4e00).",
+        "confidence": 0.95
+      },
+      {
+        "file": "themes/src/main/resources-community/theme/base/email/messages/messages_da.properties",
+        "line": 9,
+        "severity": "low",
+        "message": "There appears to be a typo in the Danish HTML string where 'nHvis' is used instead of 'Hvis' (retained from the previous line, but now inside a properly closed <p> tag).",
+        "confidence": 0.8
+      },
+      {
+        "file": "themes/src/main/resources-community/theme/base/email/messages/messages_lt.properties",
+        "line": 3,
+        "severity": "low",
+        "message": "Typo in email verification body: 'tao' should likely be 'tai', and 'nJei' contains an accidental 'n' prefix.",
+        "confidence": 0.9
+      },
+      {
+        "file": "themes/src/main/resources-community/theme/base/login/messages/messages_lt.properties",
+        "line": 71,
+        "severity": "high",
+        "message": "The translation for Lithuanian (messages_lt.properties) has been replaced with Italian ('Installa una delle seguenti applicazioni sul tuo cellulare:'). This is a language mismatch.",
+        "confidence": 1.0
+      }
+    ],
+    "posted": [
+      {
+        "file": "themes/src/main/resources-community/theme/base/login/messages/messages_lt.properties",
+        "line": 71,
+        "severity": "high",
+        "message": "The translation for Lithuanian (messages_lt.properties) has been replaced with Italian ('Installa una delle seguenti applicazioni sul tuo cellulare:'). This is a language mismatch.",
+        "confidence": 1.0
+      },
+      {
+        "file": "themes/src/main/resources-community/theme/base/account/messages/messages_lt.properties",
+        "line": 101,
+        "severity": "medium",
+        "message": "The Lithuanian resource file (messages_lt.properties) contains an Italian translation (\"Installa una delle seguenti applicazioni sul tuo cellulare:\") instead of Lithuanian.",
+        "confidence": 0.95
+      },
+      {
+        "file": "themes/src/main/resources-community/theme/base/account/messages/messages_zh_CN.properties",
+        "line": 112,
+        "severity": "medium",
+        "message": "The file is named messages_zh_CN.properties (Simplified Chinese), but the translation provided uses Traditional Chinese characters (\u624b\u6a5f, \u61c9\u7528\u7a0b\u5f0f\u4e4b\u4e00) instead of Simplified Chinese (\u624b\u673a, \u5e94\u7528\u7a0b\u5e8f\u4e4b\u4e00).",
+        "confidence": 0.95
+      },
+      {
+        "file": "misc/theme-verifier/src/main/java/org/keycloak/themeverifier/VerifyMessageProperties.java",
+        "line": 107,
+        "severity": "medium",
+        "message": "Potential StringIndexOutOfBoundsException or incorrect substring logic when calculating diff end bounds if sanitized and value lengths differ significantly.",
+        "confidence": 0.8
+      },
+      {
+        "file": "themes/src/main/resources-community/theme/base/email/messages/messages_lt.properties",
+        "line": 3,
+        "severity": "low",
+        "message": "Typo in email verification body: 'tao' should likely be 'tai', and 'nJei' contains an accidental 'n' prefix.",
+        "confidence": 0.9
+      }
+    ],
+    "dropped": [
+      "over_limit",
+      "over_limit"
+    ],
+    "tokens_in": 32337,
+    "tokens_out": 817,
+    "tool_reads": 0,
+    "tool_refused": 0,
+    "plain_chunks": 0,
+    "model_calls": 16
+  },
+  {
+    "id": "keycloak-37634",
+    "repo": "keycloak/keycloak",
+    "known": 4,
+    "skipped": null,
+    "calls": 13,
+    "bad_json": 0,
+    "kept": [
+      {
+        "file": "services/src/main/java/org/keycloak/protocol/oidc/encode/AccessTokenContext.java",
+        "line": 73,
+        "severity": "high",
+        "message": "Copy-paste error in null check: checking `grantType` instead of `rawTokenId` in `Objects.requireNonNull(grantType, \"Null rawTokenId not allowed\");`.",
+        "confidence": 1.0
+      },
+      {
+        "file": "services/src/main/java/org/keycloak/protocol/oidc/encode/DefaultTokenContextEncoderProvider.java",
+        "line": 47,
+        "severity": "medium",
+        "message": "Potential NullPointerException if clientSessionContext.getClientSession() or its getUserSession() returns null.",
+        "confidence": 0.8
+      },
+      {
+        "file": "services/src/main/java/org/keycloak/protocol/oidc/encode/DefaultTokenContextEncoderProvider.java",
+        "line": 66,
+        "severity": "medium",
+        "message": "Potential NullPointerException if encodedTokenId is null when passed to encodedTokenId.indexOf(':').",
+        "confidence": 0.9
+      },
+      {
+        "file": "testsuite/integration-arquillian/tests/base/src/test/java/org/keycloak/testsuite/AssertEvents.java",
+        "line": 483,
+        "severity": "high",
+        "message": "The condition checks if substring(3, 5) equals expectedGrantShortcut, but returns false when they are equal, which reverses the intended validation logic.",
+        "confidence": 0.95
+      }
+    ],
+    "posted": [
+      {
+        "file": "services/src/main/java/org/keycloak/protocol/oidc/encode/AccessTokenContext.java",
+        "line": 73,
+        "severity": "high",
+        "message": "Copy-paste error in null check: checking `grantType` instead of `rawTokenId` in `Objects.requireNonNull(grantType, \"Null rawTokenId not allowed\");`.",
+        "confidence": 1.0
+      },
+      {
+        "file": "testsuite/integration-arquillian/tests/base/src/test/java/org/keycloak/testsuite/AssertEvents.java",
+        "line": 483,
+        "severity": "high",
+        "message": "The condition checks if substring(3, 5) equals expectedGrantShortcut, but returns false when they are equal, which reverses the intended validation logic.",
+        "confidence": 0.95
+      },
+      {
+        "file": "services/src/main/java/org/keycloak/protocol/oidc/encode/DefaultTokenContextEncoderProvider.java",
+        "line": 66,
+        "severity": "medium",
+        "message": "Potential NullPointerException if encodedTokenId is null when passed to encodedTokenId.indexOf(':').",
+        "confidence": 0.9
+      },
+      {
+        "file": "services/src/main/java/org/keycloak/protocol/oidc/encode/DefaultTokenContextEncoderProvider.java",
+        "line": 47,
+        "severity": "medium",
+        "message": "Potential NullPointerException if clientSessionContext.getClientSession() or its getUserSession() returns null.",
+        "confidence": 0.8
+      }
+    ],
+    "dropped": [],
+    "tokens_in": 21603,
+    "tokens_out": 633,
+    "tool_reads": 0,
+    "tool_refused": 0,
+    "plain_chunks": 0,
+    "model_calls": 13
+  },
+  {
+    "id": "keycloak-38446",
+    "repo": "keycloak/keycloak",
+    "known": 2,
+    "skipped": null,
+    "calls": 7,
+    "bad_json": 0,
+    "kept": [
+      {
+        "file": "services/src/main/java/org/keycloak/forms/login/freemarker/model/RecoveryAuthnCodeInputLoginBean.java",
+        "line": 19,
+        "severity": "high",
+        "message": "Calling .get() on Optional without checking if it is present can lead to a NoSuchElementException if the user does not have a recovery codes credential.",
+        "confidence": 0.95
+      },
+      {
+        "file": "testsuite/integration-arquillian/tests/base/src/test/java/org/keycloak/testsuite/federation/storage/BackwardsCompatibilityUserStorageTest.java",
+        "line": 135,
+        "severity": "low",
+        "message": "Possible typo in configuration alias 'delayed-suthenticator-config' ('suthenticator' instead of 'authenticator').",
+        "confidence": 0.8
+      }
+    ],
+    "posted": [
+      {
+        "file": "services/src/main/java/org/keycloak/forms/login/freemarker/model/RecoveryAuthnCodeInputLoginBean.java",
+        "line": 19,
+        "severity": "high",
+        "message": "Calling .get() on Optional without checking if it is present can lead to a NoSuchElementException if the user does not have a recovery codes credential.",
+        "confidence": 0.95
+      },
+      {
+        "file": "testsuite/integration-arquillian/tests/base/src/test/java/org/keycloak/testsuite/federation/storage/BackwardsCompatibilityUserStorageTest.java",
+        "line": 135,
+        "severity": "low",
+        "message": "Possible typo in configuration alias 'delayed-suthenticator-config' ('suthenticator' instead of 'authenticator').",
+        "confidence": 0.8
+      }
+    ],
+    "dropped": [],
+    "tokens_in": 12577,
+    "tokens_out": 245,
+    "tool_reads": 0,
+    "tool_refused": 0,
+    "plain_chunks": 0,
+    "model_calls": 7
+  },
+  {
+    "id": "sentry-77754",
+    "repo": "getsentry/sentry",
+    "known": 4,
+    "skipped": null,
+    "calls": 4,
+    "bad_json": 0,
+    "kept": [
+      {
+        "file": "src/sentry/integrations/services/assignment_source.py",
+        "line": 18,
+        "severity": "high",
+        "message": "Using `timezone.now()` as a default argument in a dataclass evaluates only once at module import time, rather than generating a fresh timestamp when the instance is created.",
+        "confidence": 0.95
+      },
+      {
+        "file": "tests/sentry/integrations/services/test_assignment_source.py",
+        "line": 13,
+        "severity": "low",
+        "message": "Typo in test method name 'test_from_dict_inalid_data' ('inalid' should be 'invalid').",
+        "confidence": 0.99
+      }
+    ],
+    "posted": [
+      {
+        "file": "src/sentry/integrations/services/assignment_source.py",
+        "line": 18,
+        "severity": "high",
+        "message": "Using `timezone.now()` as a default argument in a dataclass evaluates only once at module import time, rather than generating a fresh timestamp when the instance is created.",
+        "confidence": 0.95
+      },
+      {
+        "file": "tests/sentry/integrations/services/test_assignment_source.py",
+        "line": 13,
+        "severity": "low",
+        "message": "Typo in test method name 'test_from_dict_inalid_data' ('inalid' should be 'invalid').",
+        "confidence": 0.99
+      }
+    ],
+    "dropped": [],
+    "tokens_in": 7036,
+    "tokens_out": 196,
+    "tool_reads": 0,
+    "tool_refused": 0,
+    "plain_chunks": 0,
+    "model_calls": 4
+  },
+  {
+    "id": "sentry-80168",
+    "repo": "getsentry/sentry",
+    "known": 3,
+    "skipped": null,
+    "calls": 8,
+    "bad_json": 0,
+    "kept": [],
+    "posted": [],
+    "dropped": [],
+    "tokens_in": 12546,
+    "tokens_out": 40,
+    "tool_reads": 0,
+    "tool_refused": 0,
+    "plain_chunks": 0,
+    "model_calls": 8
+  },
+  {
+    "id": "sentry-80528",
+    "repo": "getsentry/sentry",
+    "known": 2,
+    "skipped": null,
+    "calls": 5,
+    "bad_json": 0,
+    "kept": [
+      {
+        "file": "src/sentry/monitors/logic/incidents.py",
+        "line": 93,
+        "severity": "medium",
+        "message": "Querying MonitorCheckIn objects by id__in using IDs from `previous_checkins` may not preserve the ordering of `previous_checkins`, which could matter depending on how `create_incident_occurrence` processes them.",
+        "confidence": 0.8
+      }
+    ],
+    "posted": [
+      {
+        "file": "src/sentry/monitors/logic/incidents.py",
+        "line": 93,
+        "severity": "medium",
+        "message": "Querying MonitorCheckIn objects by id__in using IDs from `previous_checkins` may not preserve the ordering of `previous_checkins`, which could matter depending on how `create_incident_occurrence` processes them.",
+        "confidence": 0.8
+      }
+    ],
+    "dropped": [],
+    "tokens_in": 8828,
+    "tokens_out": 138,
+    "tool_reads": 0,
+    "tool_refused": 0,
+    "plain_chunks": 0,
+    "model_calls": 5
+  },
+  {
+    "id": "sentry-93824",
+    "repo": "getsentry/sentry",
+    "known": 5,
+    "skipped": null,
+    "calls": 5,
+    "bad_json": 0,
+    "kept": [
+      {
+        "file": "tests/sentry/spans/consumers/process/test_consumer.py",
+        "line": 88,
+        "severity": "medium",
+        "message": "Using monkeypatch to mock time.sleep with a no-op conflicts with line 62 where actual time.sleep(0.1) is called in the same test file, as line 88 applies globally to the test function.",
+        "confidence": 0.8
+      }
+    ],
+    "posted": [
+      {
+        "file": "tests/sentry/spans/consumers/process/test_consumer.py",
+        "line": 88,
+        "severity": "medium",
+        "message": "Using monkeypatch to mock time.sleep with a no-op conflicts with line 62 where actual time.sleep(0.1) is called in the same test file, as line 88 applies globally to the test function.",
+        "confidence": 0.8
+      }
+    ],
+    "dropped": [],
+    "tokens_in": 8240,
+    "tokens_out": 119,
+    "tool_reads": 0,
+    "tool_refused": 0,
+    "plain_chunks": 0,
+    "model_calls": 5
+  }
+]

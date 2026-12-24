@@ -133,6 +133,18 @@ def show(name, s):
             f"F1 {f('f1', '%.3f')} | cost/PR ${f('cost_per_pr', '%.5f')}")
 
 
+class LazyClient:
+    """Build the judge client only when a judgement is missing (a clean checkout needs no API key)."""
+
+    def __init__(self, factory):
+        self.factory, self._client = factory, None
+
+    def complete(self, prompt, run=1):
+        if self._client is None:
+            self._client = self.factory()
+        return self._client.complete(prompt, run)
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("configs", nargs="+")
@@ -145,7 +157,7 @@ def main():
     args = ap.parse_args()
 
     texts = known_texts(args.prs)
-    client = make_client(args.judge_model, args.daily_limit, args.pause)
+    client = LazyClient(lambda: make_client(args.judge_model, args.daily_limit, args.pause))
     summaries = {}
     try:
         for name in args.configs:

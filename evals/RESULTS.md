@@ -1,5 +1,117 @@
 # Evaluation results
 
+# Week 3 results (47 Martian PRs + 5 seeded PRs, Gemini 3.5 Flash Lite)
+
+## Overview
+One command scores a bot configuration on a fixed set of pull requests with known issues: the runner
+(`evals/run.py`) reviews each PR three times, an LLM judge matches findings to known issues, and
+`evals/score_runs.py` reports precision, recall, F1 and cost with mean and spread over runs.
+Key result so far: **the first version of the team playbook (AGENTS.md) and of the Skills did not improve
+the reviews; they cut recall by 10 to 13 points without changing precision** (table below).
+
+## Dataset
+- **47 usable PRs, 159 known issues** from the Martian Code Review Bench (sentry 7 PRs / 22 issues,
+  grafana 10 / 25, calcom 10 / 41, discourse 10 / 41, keycloak 10 / 30). 3 of the 50 Sentry-file entries
+  are excluded (two have no real PR, one has mis-attributed comments; see `EXCLUSIONS.md`). Discourse
+  entries are commits. All 47 diffs were fetched (0 failures).
+- **5 seeded PRs** on the sandbox fork (benmedikram/click #13 to #17), each with one known defect written
+  before the PRs existed (`evals/seeded/known.json`). Total: **52 PRs, not the 55 of the guide**, because of the exclusions.
+- **Split (seed 2026, `evals/split.json`):** 37 dev PRs (128 issues), **10 held-out PRs (31 issues), sealed until
+  week 7** and never used for tuning or analysis, and an **ablation set of 30 dev PRs** (111 issues; calcom 7,
+  discourse 8, grafana 7, keycloak 4, sentry 4) with at most 800 changed lines.
+- 4 PRs have more than 800 changed lines; the bot posts a summary only for them (no findings by design). They hold
+  11 of the 159 issues (7%) and are not in the ablation set. Recall on the full set is therefore capped at about 93%.
+
+## Method
+- **Reviewer model:** `gemini-3.5-flash-lite` (free tier, about 500 requests per day), temperature 0.
+  The production bot uses `gpt-oss-120b` on Groq, whose free tier (100 requests per day) would have made the
+  4-config ablation take about 47 days. The ablation therefore measures the effect of context **on Gemini**,
+  not on the production model. Costs are computed from the measured tokens at the production reference price
+  ($0.15 / $0.60 per million input / output tokens).
+- **Pipeline:** same as the bot: lock files dropped, PRs above 800 changed lines skipped, chunks of at most 6000
+  characters, one call per chunk, findings filtered to changed lines, then the guards (confidence at least 0.7,
+  at most 5 findings per PR).
+- **Configs:** `bare` (generic prompt), `agents` (+ general playbook `evals/playbooks/general_AGENTS.md`), `skills`
+  (+ the bot's Skills), `full` (+ the `read_file` tool, using the bot's own tool loop), and `agents_v2`
+  (playbook after the error analysis).
+- **Runs:** 3 per config. Even at temperature 0 the three runs differ (for example 5, 5, 4 posted findings on one PR),
+  so a run-to-run spread exists.
+- **Metrics (`evals/metrics.py`):** micro-aggregated over PRs. Precision = findings matched to at least one known
+  issue / findings posted. Recall = distinct known issues matched / known issues. Spread = maximum minus minimum over runs.
+- **Noise rule:** a difference between two configs smaller than the larger of their two spreads is called noise.
+- **Judge:** see the section "LLM judge" below.
+
+## Ablation (30 PRs, 3 runs per config)
+| Config | Precision | Recall | F1 | Cost per PR |
+|---|---|---|---|---|
+| bare | 0.660 (±0.020) | 0.321 (±0.009) | 0.432 (±0.012) | $0.00184 |
+| agents | 0.656 (±0.024) | 0.216 (±0.036) | 0.325 (±0.038) | $0.00214 |
+| skills | 0.675 (±0.053) | 0.195 (±0.027) | 0.303 (±0.032) | $0.00223 |
+| full | TODO | TODO | TODO | TODO |
+| agents_v2 (tuned on these PRs) | TODO | TODO | TODO | TODO |
+
+Spread is shown as ± (maximum minus minimum over the 3 runs).
+
+Reading (differences against `bare` unless stated):
+- `agents` and `skills`: precision is noise (-0.004 and +0.015); recall falls by 0.105 and 0.126, far above the
+  spreads; cost rises 16% and 21%.
+- `skills` against `agents`: precision +0.019, recall -0.021, F1 -0.022, all inside the spreads, so **noise**:
+  the Skills add nothing measurable to the playbook alone.
+- `bare` often reaches the cap of 5 findings per PR (11 findings dropped in run 1), which slightly holds its recall
+  back; the real gap to `agents` is therefore a little larger.
+- Tool use in `full`: TODO (reads per PR and fallbacks; in the first 23 PRs of run 1 the model read files only 4 times).
+- `agents_v2` was tuned on the error analysis of these same 30 PRs, so its row is optimistic.
+  TODO: check on dev PRs outside the ablation set if time allows.
+
+## Error analysis
+Details, tag definitions and before/after counts: `error_analysis.md`. Before (playbook v1): wrong findings were mostly
+`speculative` (19 of 50); missed issues were `silent` (9) and `subtle` (9) out of 30. The playbook v1 told the model to
+prefer fewer findings and to lower its confidence, and the model produced 37 raw findings against 72 for `bare`.
+TODO: after-numbers.
+
+## Seeded PRs
+TODO: results of the 5 seeded PRs once run.
+
+## Reproduce one row
+TODO: exact commands from a clean checkout.
+
+## Limitations (week 3)
+- The ablation uses Gemini 3.5 Flash Lite; the production model is gpt-oss-120b. Conclusions about context may not transfer.
+- 30 PRs, 111 known issues, 3 runs: spreads are estimated from three values.
+- The judge is slightly lenient and its 30 validation labels are not independent of an LLM (see below). The error-analysis
+  causes were also drafted by an AI assistant.
+- The known-issue lists are partial: some plausible defects reported by the bot count as wrong (`valid_extra`, 14 of 50
+  wrong findings in the sample), so measured precision is a lower bound.
+- The 4 PRs over 800 changed lines are excluded from the ablation; recall on the full set is capped at about 93%.
+- The held-out set was not used.
+
+## LLM judge
+
+**Role.** Each review finding is matched to the known issues of its pull request by a second model call
+("same defect?"). One call per PR: the judge receives all known issues (A, B, C...) and all findings
+(1, 2, 3...) and returns, for each finding, the known issues it describes. A finding counts as correct
+if it matches at least one known issue; a known issue counts as found if at least one finding matches it.
+Precision, recall and F1 are computed from these counts (`evals/metrics.py`, tested on a toy case).
+
+**Setup.** Judge model: `gemini-3.1-flash-lite`, temperature 0, JSON output. It is not the model that
+writes the reviews (`gemini-3.5-flash-lite`). Prompt: `evals/judge.py`. A finding matches only if it points
+to the same defect (same root cause); the same code with a different defect, or a vague comment, does not match.
+
+**Validation.** 30 (finding, known issue) pairs drawn from the bare-prompt runs (10 close, 10 medium, 10 distant
+by word overlap), 15 labelled "same" and 15 "different".
+- Agreement with the labels: **93.3%** (28/30), Cohen's kappa **0.87** (bar: 85%).
+- Both disagreements are false matches (judge says "same", label says "different"): P06 and P28.
+  The judge never rejected a pair that the labels accepted.
+
+**Limitations.**
+- The 30 validation labels were pre-labelled by an AI assistant (Claude) and checked by the authors.
+- With 30 pairs the agreement estimate is imprecise (roughly 78% to 99%).
+- The judge is slightly lenient: it can credit a finding that targets the right code but a different defect, so absolute precision may be a little inflated. All configurations are judged by the same judge, so comparisons between them are less affected.
+- The pairs come from word-overlap sampling, not from the natural distribution of findings.
+- Spot check: of 12 random judged matches from the bare config, 10 were clearly the same defect, 1 was borderline and 1 was a false match, consistent with the 93% validation agreement.
+
+# Week 1 results (Sentry only, gpt-oss-120b)
+
 ## Summary
 
 Same model, same 7 Sentry PRs (22 reference issues), same chunking, same pipeline code; only the prompt changes. Scoring rules: `SCORING.md`. Strict matches are the headline figures; lenient = strict + ambiguous.
@@ -90,19 +202,6 @@ An unmatched finding is not automatically wrong: the reference set is partial.
 - Some incorrect findings are reasoning errors despite available context: the claimed ZeroDivisionError in PR 93824 (row 8) ignores `max_processes or len(buffer.assigned_shards)`, defined a few lines above in the same diff; the "hard-coded secret" in PR 67876 (row 7) is a placeholder value in a mocked response.
 - The "syntax error" on PR 95633 (row 26) is incorrect; a chunking artifact is suspected (files were truncated at 6000 characters) and is to be confirmed.
 
-### Cases to review with the supervisor
-
-| id | PR | Bot finding | Reference issue | Match | Verdict | Justification |
-|---|---|---|---|---|---|---|
-| 4 | 94376 | `factories.py:351` Bare except Exception hides errors; consider catching specific exceptions. | - | none | low-value | Test factory wraps a chained dict lookup in except Exception: pass; any lookup error silently yields None. True but harmless in test setup code; narrowing to AttributeError would be a nit. |
-| 5 | 94376 | `factories.py:356` Bare except Exception hides errors; consider catching specific exceptions. | - | none | low-value | Test factory ignores any error from float(client_sample_rate), so an invalid test value is silently skipped. True, and could hide a test mistake, but limited to test setup code. |
-| 8 | 93824 | `flusher.py:65` Potential division by zero: if max_processes is falsy, self.num_processes can be zero, causing i % self.num_processes to raise ZeroDivisionError. | - | none | incorrect | max_processes falls back to len(buffer.assigned_shards) when falsy (`self.max_processes = max_processes or len(buffer.assigned_shards)`), and the modulo only runs inside a loop over assigned_shards, so the claimed ZeroDivisionError cannot occur. |
-| 10 | 93824 | `__init__.py:433` Documentation not updated for the new "--flusher-processes" option, which changes user-facing behavior. | - | none | incorrect | The option is documented only by its own help text, which this PR adds in the same code change; no separate documentation page for it exists in this repository (searched the repo for the option name), so the claim that documentation was not updated is false. |
-| 23 | 95633 | `__init__.py:121` The addition of the 'thread-queue-parallel' mode changes the CLI's user-facing behavior but no documentation under docs/ appears to be updated. Add or update documentation accordingly. | - | none | low-value | No documentation page describing the consumer modes exists in this repository (searched for the existing mode 'batched-parallel': all 9 matching files are Python source); the PR adds the new choice value without describing it, and the existing help text is unchanged. True but minor, since consumer modes are not documented outside the code. |
-| 26 | 95633 | `test_results_consumer.py:1780` Syntax error: function definition missing return type after '->' | - | none | incorrect | The real code has a return annotation after '->' in the PR diff, so the reported syntax error does not exist; possibly caused by a chunk truncated mid-line (to be confirmed in the failure analysis). |
-| 27 | 80168 | `detector.py:49` Changed return type of public function process_detectors; confirm backward compatibility is handled and deprecation is documented. | 80168-R2 | ambiguous | low-value | Same code change as 80168-R2 (stale docstring) but the finding only asks to confirm compatibility; the PR already updates the callers, so the comment raises no concrete problem. |
-
-
 ### Cost and reproducibility
 Model calls for the 7 scored PRs: 42 attempts (33 succeeded, 9 failed on rate limits); 107,539 input and 33,140 output tokens. Costs are computed from token counts at $0.15 / $0.60 per million input / output tokens, without a caching discount; the free tier was used, so nothing was billed. Failed attempts carry no cost.
 
@@ -125,35 +224,11 @@ Diffs are cached byte-for-byte (`evals/diffs/`, not committed) with SHA-256 hash
 ### Earlier superseded reading
 The first report counted 1 match out of 32 findings and 26 reference issues (3.1% precision, 3.8% recall) on 8 PRs, at $0.006956 per PR. It was revised because: PR 92393 was excluded; the match on PR 80168 is no longer counted as strict; and the match definition was made stricter. The earlier cost figure also included the 39 traces of a first run with the wrong playbook (superseded) and PR 92393. That first report also stated that 31 of 32 findings came from two rules; the labeled data gives 17 of 28.
 
-## Known limitations
+## Known limitations (week 1)
 - Small set: 7 PRs and 22 reference issues. The reference comments are partial and have no line numbers, so matching is semantic. The set has duplicates (93824-R2 and R4) and at least one comment not tied to the final diff (94376-R2), so recall cannot reach 100%.
 - One run per condition at temperature 0: the gaps between 6, 2 and 0 matches are indicative, not statistically tested. Outputs vary between runs.
-- Labeling: experiment 0 (initial) was labeled by the team with a draft from an AI assistant and no second labeler. The rerun, experiment 1 and experiment 2 were pre-filled by an AI assistant and are to be reviewed by the team; the matches behind the headline figures should be re-read by a second person.
+- Labeling: experiment 0 (initial) was labeled by the team with a draft from an AI assistant and no second labeler. The rerun, experiment 1 and experiment 2 were pre-filled by an AI assistant and are to be reviewed by the team.
 - Retries on free-tier rate limits are included in the token and cost figures (2 failed attempts in the rerun, 1 in experiment 1, 16 in experiment 2).
 - The Sentry playbook comes from the current Sentry AGENTS.md files, which postdate some of the PRs; conventions that postdate a PR are judged low-value.
 - Splitting by file can hide dependencies between files.
 - The initial experiment 0 was assembled from several partial runs, the code changed between them, and the model saw only part of two large diffs (PR 95633: 44%, PR 80168: 46%). It is kept as a documented starting point and replaced by the rerun.
-
-## LLM judge
-
-**Role.** Each review finding is matched to the known issues of its pull request by a second model call
-("same defect?"). One call per PR: the judge receives all known issues (A, B, C...) and all findings
-(1, 2, 3...) and returns, for each finding, the known issues it describes. A finding counts as correct
-if it matches at least one known issue; a known issue counts as found if at least one finding matches it.
-Precision, recall and F1 are computed from these counts (`evals/metrics.py`, tested on a toy case).
-
-**Setup.** Judge model: `gemini-3.1-flash-lite`, temperature 0, JSON output. It is not the model that
-writes the reviews (`gemini-3.5-flash-lite`). Prompt: `evals/judge.py`. A finding matches only if it points
-to the same defect (same root cause); the same code with a different defect, or a vague comment, does not match.
-
-**Validation.** 30 (finding, known issue) pairs drawn from the bare-prompt runs (10 close, 10 medium, 10 distant
-by word overlap), 15 labelled "same" and 15 "different".
-- Agreement with the labels: **93.3%** (28/30), Cohen's kappa **0.87** (bar: 85%).
-- Both disagreements are false matches (judge says "same", label says "different"): P06 and P28.
-  The judge never rejected a pair that the labels accepted.
-
-**Limitations.**
-- With 30 pairs the agreement estimate is imprecise (roughly 78% to 99%).
-- The judge is slightly lenient: it can credit a finding that targets the right code but a different defect, so absolute precision may be a little inflated. All configurations are judged by the same judge, so comparisons between them are less affected.
-- The pairs come from word-overlap sampling, not from the natural distribution of findings.
-- Spot check: of 12 random judged matches from the bare config, 10 were clearly the same defect, 1 was borderline and 1 was a false match, consistent with the 93% validation agreement. Absolute precision may be inflated by a few points; comparisons between configs are less affected because the same judge scores all of them.
