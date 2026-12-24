@@ -1,0 +1,1138 @@
+[
+  {
+    "id": "calcom-10600",
+    "repo": "calcom/cal.com",
+    "known": 5,
+    "skipped": null,
+    "calls": 7,
+    "bad_json": 0,
+    "kept": [
+      {
+        "file": "apps/web/components/settings/EnableTwoFactorModal.tsx",
+        "line": 95,
+        "severity": "medium",
+        "message": "formatBackupCode is called on each code item before mapping, but formatBackupCode is also called inside the render method on line 204, resulting in double formatting.",
+        "confidence": 0.8
+      },
+      {
+        "file": "apps/web/pages/api/auth/two-factor/totp/setup.ts",
+        "line": 68,
+        "severity": "medium",
+        "message": "process.env.CALENDSO_ENCRYPTION_KEY is used for encryption without checking if it is defined, which could result in encrypting with undefined or throwing an error.",
+        "confidence": 0.85
+      }
+    ],
+    "posted": [
+      {
+        "file": "apps/web/pages/api/auth/two-factor/totp/setup.ts",
+        "line": 68,
+        "severity": "medium",
+        "message": "process.env.CALENDSO_ENCRYPTION_KEY is used for encryption without checking if it is defined, which could result in encrypting with undefined or throwing an error.",
+        "confidence": 0.85
+      },
+      {
+        "file": "apps/web/components/settings/EnableTwoFactorModal.tsx",
+        "line": 95,
+        "severity": "medium",
+        "message": "formatBackupCode is called on each code item before mapping, but formatBackupCode is also called inside the render method on line 204, resulting in double formatting.",
+        "confidence": 0.8
+      }
+    ],
+    "dropped": [],
+    "tokens_in": 15736,
+    "tokens_out": 231,
+    "tool_reads": 0,
+    "tool_refused": 0,
+    "plain_chunks": 0,
+    "model_calls": 7
+  },
+  {
+    "id": "calcom-11059",
+    "repo": "calcom/cal.com",
+    "known": 9,
+    "skipped": null,
+    "calls": 10,
+    "bad_json": 0,
+    "kept": [
+      {
+        "file": "apps/web/pages/api/webhook/app-credential.ts",
+        "line": 31,
+        "severity": "medium",
+        "message": "Zod parse throws an unhandled error if req.body does not match the schema, resulting in a 500 response or unhandled exception instead of a clean 400 Bad Request.",
+        "confidence": 0.9
+      },
+      {
+        "file": "packages/app-store/_utils/oauth/parseRefreshTokenResponse.ts",
+        "line": 25,
+        "severity": "medium",
+        "message": "Accessing 'refresh_token' on refreshTokenResponse.data assumes it exists on the type, but minimumTokenResponseSchema does not define a 'refresh_token' property, which may lead to undefined or type errors.",
+        "confidence": 0.85
+      },
+      {
+        "file": "packages/app-store/_utils/oauth/parseRefreshTokenResponse.ts",
+        "line": 8,
+        "severity": "low",
+        "message": "Using [z.string().toString()] as a computed object key in a Zod schema creates a dynamic record schema improperly; this will likely not validate the intended number properties correctly.",
+        "confidence": 0.8
+      },
+      {
+        "file": "packages/app-store/salesforce/lib/CalendarService.ts",
+        "line": 86,
+        "severity": "medium",
+        "message": "Checking response.statusText !== 'OK' is brittle and can fail even when a request succeeds if the HTTP reason phrase differs (e.g. 'Created' or custom phrases), or pass on unexpected text. Status code should be checked using response.ok or response.status === 200.",
+        "confidence": 0.85
+      }
+    ],
+    "posted": [
+      {
+        "file": "apps/web/pages/api/webhook/app-credential.ts",
+        "line": 31,
+        "severity": "medium",
+        "message": "Zod parse throws an unhandled error if req.body does not match the schema, resulting in a 500 response or unhandled exception instead of a clean 400 Bad Request.",
+        "confidence": 0.9
+      },
+      {
+        "file": "packages/app-store/_utils/oauth/parseRefreshTokenResponse.ts",
+        "line": 25,
+        "severity": "medium",
+        "message": "Accessing 'refresh_token' on refreshTokenResponse.data assumes it exists on the type, but minimumTokenResponseSchema does not define a 'refresh_token' property, which may lead to undefined or type errors.",
+        "confidence": 0.85
+      },
+      {
+        "file": "packages/app-store/salesforce/lib/CalendarService.ts",
+        "line": 86,
+        "severity": "medium",
+        "message": "Checking response.statusText !== 'OK' is brittle and can fail even when a request succeeds if the HTTP reason phrase differs (e.g. 'Created' or custom phrases), or pass on unexpected text. Status code should be checked using response.ok or response.status === 200.",
+        "confidence": 0.85
+      },
+      {
+        "file": "packages/app-store/_utils/oauth/parseRefreshTokenResponse.ts",
+        "line": 8,
+        "severity": "low",
+        "message": "Using [z.string().toString()] as a computed object key in a Zod schema creates a dynamic record schema improperly; this will likely not validate the intended number properties correctly.",
+        "confidence": 0.8
+      }
+    ],
+    "dropped": [],
+    "tokens_in": 23526,
+    "tokens_out": 503,
+    "tool_reads": 0,
+    "tool_refused": 0,
+    "plain_chunks": 0,
+    "model_calls": 10
+  },
+  {
+    "id": "calcom-14740",
+    "repo": "calcom/cal.com",
+    "known": 6,
+    "skipped": null,
+    "calls": 6,
+    "bad_json": 0,
+    "kept": [
+      {
+        "file": "packages/emails/email-manager.ts",
+        "line": 542,
+        "severity": "high",
+        "message": "AttendeeScheduledEmail expects two arguments (calendarEvent, attendee), but here it is wrapped in an arrow function with zero arguments inside sendEmail.",
+        "confidence": 0.95
+      },
+      {
+        "file": "packages/emails/templates/organizer-add-guests-email.ts",
+        "line": 28,
+        "severity": "medium",
+        "message": "Accessing this.calEvent.attendees[0] without checking if the attendees array is empty can cause an undefined index access error if a meeting has no attendees.",
+        "confidence": 0.8
+      },
+      {
+        "file": "packages/trpc/server/routers/viewer/bookings/addGuests.handler.ts",
+        "line": 46,
+        "severity": "high",
+        "message": "Logic error: `isTeamAdminOrOwner` checks if the user is *both* a team admin AND a team owner (`&&` operator) instead of either one (`||`), which will incorrectly deny access to users who are only admins or only owners.",
+        "confidence": 0.95
+      }
+    ],
+    "posted": [
+      {
+        "file": "packages/emails/email-manager.ts",
+        "line": 542,
+        "severity": "high",
+        "message": "AttendeeScheduledEmail expects two arguments (calendarEvent, attendee), but here it is wrapped in an arrow function with zero arguments inside sendEmail.",
+        "confidence": 0.95
+      },
+      {
+        "file": "packages/trpc/server/routers/viewer/bookings/addGuests.handler.ts",
+        "line": 46,
+        "severity": "high",
+        "message": "Logic error: `isTeamAdminOrOwner` checks if the user is *both* a team admin AND a team owner (`&&` operator) instead of either one (`||`), which will incorrectly deny access to users who are only admins or only owners.",
+        "confidence": 0.95
+      },
+      {
+        "file": "packages/emails/templates/organizer-add-guests-email.ts",
+        "line": 28,
+        "severity": "medium",
+        "message": "Accessing this.calEvent.attendees[0] without checking if the attendees array is empty can cause an undefined index access error if a meeting has no attendees.",
+        "confidence": 0.8
+      }
+    ],
+    "dropped": [],
+    "tokens_in": 14556,
+    "tokens_out": 348,
+    "tool_reads": 0,
+    "tool_refused": 0,
+    "plain_chunks": 0,
+    "model_calls": 6
+  },
+  {
+    "id": "calcom-14943",
+    "repo": "calcom/cal.com",
+    "known": 2,
+    "skipped": null,
+    "calls": 1,
+    "bad_json": 0,
+    "kept": [
+      {
+        "file": "packages/features/ee/workflows/api/scheduleSMSReminders.ts",
+        "line": 31,
+        "severity": "high",
+        "message": "The deleteMany query uses an OR condition where any reminder with retryCount > 1 will be deleted regardless of its method or scheduledDate, potentially deleting non-SMS or future reminders prematurely.",
+        "confidence": 0.95
+      }
+    ],
+    "posted": [
+      {
+        "file": "packages/features/ee/workflows/api/scheduleSMSReminders.ts",
+        "line": 31,
+        "severity": "high",
+        "message": "The deleteMany query uses an OR condition where any reminder with retryCount > 1 will be deleted regardless of its method or scheduledDate, potentially deleting non-SMS or future reminders prematurely.",
+        "confidence": 0.95
+      }
+    ],
+    "dropped": [],
+    "tokens_in": 1853,
+    "tokens_out": 113,
+    "tool_reads": 0,
+    "tool_refused": 0,
+    "plain_chunks": 0,
+    "model_calls": 2
+  },
+  {
+    "id": "calcom-22532",
+    "repo": "calcom/cal.com",
+    "known": 4,
+    "skipped": null,
+    "calls": 5,
+    "bad_json": 0,
+    "kept": [
+      {
+        "file": "packages/features/apps/components/CredentialActionsDropdown.tsx",
+        "line": 92,
+        "severity": "medium",
+        "message": "Unchecked null or undefined access when passing cacheUpdatedAt to new Date() without confirming it is truthy or not null/undefined.",
+        "confidence": 0.85
+      }
+    ],
+    "posted": [
+      {
+        "file": "packages/features/apps/components/CredentialActionsDropdown.tsx",
+        "line": 92,
+        "severity": "medium",
+        "message": "Unchecked null or undefined access when passing cacheUpdatedAt to new Date() without confirming it is truthy or not null/undefined.",
+        "confidence": 0.85
+      }
+    ],
+    "dropped": [],
+    "tokens_in": 12323,
+    "tokens_out": 115,
+    "tool_reads": 0,
+    "tool_refused": 0,
+    "plain_chunks": 0,
+    "model_calls": 5
+  },
+  {
+    "id": "calcom-7232",
+    "repo": "calcom/cal.com",
+    "known": 3,
+    "skipped": null,
+    "calls": 7,
+    "bad_json": 0,
+    "kept": [],
+    "posted": [],
+    "dropped": [],
+    "tokens_in": 14037,
+    "tokens_out": 43,
+    "tool_reads": 0,
+    "tool_refused": 0,
+    "plain_chunks": 0,
+    "model_calls": 8
+  },
+  {
+    "id": "calcom-8087",
+    "repo": "calcom/cal.com",
+    "known": 2,
+    "skipped": null,
+    "calls": 5,
+    "bad_json": 0,
+    "kept": [
+      {
+        "file": "packages/app-store/vital/lib/reschedule.ts",
+        "line": 125,
+        "severity": "medium",
+        "message": "Using `forEach` with an `async` callback means the promises returned by the asynchronous operations are ignored, leading to unawaited promises and race conditions where the outer function may finish before the deletions complete.",
+        "confidence": 0.95
+      },
+      {
+        "file": "packages/app-store/wipemycalother/lib/reschedule.ts",
+        "line": 125,
+        "severity": "high",
+        "message": "Using an async callback inside Array.prototype.forEach means the loop will not wait for the promises to resolve or fail, potentially leading to unhandled rejections or race conditions.",
+        "confidence": 0.95
+      },
+      {
+        "file": "packages/trpc/server/routers/viewer/bookings.tsx",
+        "line": 553,
+        "severity": "medium",
+        "message": "Using an async callback inside .forEach() means the outer loop will not wait for the asynchronous operations to complete, potentially leading to unawaited promises.",
+        "confidence": 0.9
+      }
+    ],
+    "posted": [
+      {
+        "file": "packages/app-store/wipemycalother/lib/reschedule.ts",
+        "line": 125,
+        "severity": "high",
+        "message": "Using an async callback inside Array.prototype.forEach means the loop will not wait for the promises to resolve or fail, potentially leading to unhandled rejections or race conditions.",
+        "confidence": 0.95
+      },
+      {
+        "file": "packages/app-store/vital/lib/reschedule.ts",
+        "line": 125,
+        "severity": "medium",
+        "message": "Using `forEach` with an `async` callback means the promises returned by the asynchronous operations are ignored, leading to unawaited promises and race conditions where the outer function may finish before the deletions complete.",
+        "confidence": 0.95
+      },
+      {
+        "file": "packages/trpc/server/routers/viewer/bookings.tsx",
+        "line": 553,
+        "severity": "medium",
+        "message": "Using an async callback inside .forEach() means the outer loop will not wait for the asynchronous operations to complete, potentially leading to unawaited promises.",
+        "confidence": 0.9
+      }
+    ],
+    "dropped": [],
+    "tokens_in": 10421,
+    "tokens_out": 312,
+    "tool_reads": 0,
+    "tool_refused": 0,
+    "plain_chunks": 0,
+    "model_calls": 9
+  },
+  {
+    "id": "discourse-060cda77",
+    "repo": "discourse/discourse",
+    "known": 6,
+    "skipped": null,
+    "calls": 7,
+    "bad_json": 0,
+    "kept": [
+      {
+        "file": "app/assets/javascripts/discourse/models/group.js",
+        "line": 21,
+        "severity": "medium",
+        "message": "findMembers returns undefined instead of a resolved promise when name is empty, which can cause callers chaining .then() to throw a TypeError.",
+        "confidence": 0.9
+      }
+    ],
+    "posted": [
+      {
+        "file": "app/assets/javascripts/discourse/models/group.js",
+        "line": 21,
+        "severity": "medium",
+        "message": "findMembers returns undefined instead of a resolved promise when name is empty, which can cause callers chaining .then() to throw a TypeError.",
+        "confidence": 0.9
+      }
+    ],
+    "dropped": [],
+    "tokens_in": 17189,
+    "tokens_out": 140,
+    "tool_reads": 0,
+    "tool_refused": 0,
+    "plain_chunks": 0,
+    "model_calls": 7
+  },
+  {
+    "id": "discourse-267d8be1",
+    "repo": "discourse/discourse",
+    "known": 1,
+    "skipped": null,
+    "calls": 1,
+    "bad_json": 0,
+    "kept": [],
+    "posted": [],
+    "dropped": [],
+    "tokens_in": 2597,
+    "tokens_out": 9,
+    "tool_reads": 0,
+    "tool_refused": 0,
+    "plain_chunks": 0,
+    "model_calls": 1
+  },
+  {
+    "id": "discourse-4f8aed29",
+    "repo": "discourse/discourse",
+    "known": 8,
+    "skipped": null,
+    "calls": 5,
+    "bad_json": 0,
+    "kept": [
+      {
+        "file": "app/views/embed/best.html.erb",
+        "line": 6,
+        "severity": "high",
+        "message": "Syntax error in ERB template: `<%- end if %>` is invalid syntax and will raise a template compilation error when evaluated.",
+        "confidence": 1.0
+      },
+      {
+        "file": "app/models/topic_embed.rb",
+        "line": 48,
+        "severity": "medium",
+        "message": "Using Kernel#open with user-supplied URL `url` allows command injection if the URL starts with a pipe (`|`). Kernel.open should be avoided or URI.open / Net::HTTP should be used instead.",
+        "confidence": 0.9
+      }
+    ],
+    "posted": [
+      {
+        "file": "app/views/embed/best.html.erb",
+        "line": 6,
+        "severity": "high",
+        "message": "Syntax error in ERB template: `<%- end if %>` is invalid syntax and will raise a template compilation error when evaluated.",
+        "confidence": 1.0
+      },
+      {
+        "file": "app/models/topic_embed.rb",
+        "line": 48,
+        "severity": "medium",
+        "message": "Using Kernel#open with user-supplied URL `url` allows command injection if the URL starts with a pipe (`|`). Kernel.open should be avoided or URI.open / Net::HTTP should be used instead.",
+        "confidence": 0.9
+      }
+    ],
+    "dropped": [],
+    "tokens_in": 15867,
+    "tokens_out": 211,
+    "tool_reads": 0,
+    "tool_refused": 0,
+    "plain_chunks": 0,
+    "model_calls": 8
+  },
+  {
+    "id": "discourse-5b229316",
+    "repo": "discourse/discourse",
+    "known": 3,
+    "skipped": null,
+    "calls": 1,
+    "bad_json": 0,
+    "kept": [],
+    "posted": [],
+    "dropped": [],
+    "tokens_in": 2563,
+    "tokens_out": 9,
+    "tool_reads": 0,
+    "tool_refused": 0,
+    "plain_chunks": 0,
+    "model_calls": 1
+  },
+  {
+    "id": "discourse-5f8a1302",
+    "repo": "discourse/discourse",
+    "known": 3,
+    "skipped": null,
+    "calls": 2,
+    "bad_json": 0,
+    "kept": [],
+    "posted": [],
+    "dropped": [],
+    "tokens_in": 5489,
+    "tokens_out": 10,
+    "tool_reads": 0,
+    "tool_refused": 0,
+    "plain_chunks": 0,
+    "model_calls": 2
+  },
+  {
+    "id": "discourse-6669a2d9",
+    "repo": "discourse/discourse",
+    "known": 2,
+    "skipped": null,
+    "calls": 4,
+    "bad_json": 0,
+    "kept": [
+      {
+        "file": "app/assets/javascripts/discourse/controllers/topic-unsubscribe.js.es6",
+        "line": 5,
+        "severity": "medium",
+        "message": "Typo in function name 'stopNotificiationsText' ('Notificiations' instead of 'Notifications') will cause a mismatch with the template binding on line 3 of app/assets/javascripts/discourse/templates/topic/unsubscribe.hbs, resulting in undefined content.",
+        "confidence": 1.0
+      },
+      {
+        "file": "app/controllers/topics_controller.rb",
+        "line": 105,
+        "severity": "medium",
+        "message": "TopicUser.find_by can return nil if no record exists for the given user_id and topic_id, leading to a NoMethodError when accessing .notification_level on line 107.",
+        "confidence": 0.95
+      },
+      {
+        "file": "config/locales/server.en.yml",
+        "line": 1855,
+        "severity": "medium",
+        "message": "The locale string for `unsubscribe_link` references `unsubscribe_url` (via `%{unsubscribe_url}`), but `Email::MessageBuilder` passes `template_args` (without `unsubscribe_url` unless explicitly supplied in `@opts`), which will cause a missing interpolation argument error when rendered.",
+        "confidence": 0.85
+      }
+    ],
+    "posted": [
+      {
+        "file": "app/assets/javascripts/discourse/controllers/topic-unsubscribe.js.es6",
+        "line": 5,
+        "severity": "medium",
+        "message": "Typo in function name 'stopNotificiationsText' ('Notificiations' instead of 'Notifications') will cause a mismatch with the template binding on line 3 of app/assets/javascripts/discourse/templates/topic/unsubscribe.hbs, resulting in undefined content.",
+        "confidence": 1.0
+      },
+      {
+        "file": "app/controllers/topics_controller.rb",
+        "line": 105,
+        "severity": "medium",
+        "message": "TopicUser.find_by can return nil if no record exists for the given user_id and topic_id, leading to a NoMethodError when accessing .notification_level on line 107.",
+        "confidence": 0.95
+      },
+      {
+        "file": "config/locales/server.en.yml",
+        "line": 1855,
+        "severity": "medium",
+        "message": "The locale string for `unsubscribe_link` references `unsubscribe_url` (via `%{unsubscribe_url}`), but `Email::MessageBuilder` passes `template_args` (without `unsubscribe_url` unless explicitly supplied in `@opts`), which will cause a missing interpolation argument error when rendered.",
+        "confidence": 0.85
+      }
+    ],
+    "dropped": [],
+    "tokens_in": 10835,
+    "tokens_out": 352,
+    "tool_reads": 0,
+    "tool_refused": 0,
+    "plain_chunks": 0,
+    "model_calls": 4
+  },
+  {
+    "id": "discourse-d1c69189",
+    "repo": "discourse/discourse",
+    "known": 7,
+    "skipped": null,
+    "calls": 7,
+    "bad_json": 0,
+    "kept": [
+      {
+        "file": "app/assets/javascripts/admin/components/embeddable-host.js.es6",
+        "line": 19,
+        "severity": "medium",
+        "message": "The computed property depends on 'buffered.host', but the mixin 'bufferedProperty('host')' typically exposes properties under the 'buffered' object using the base property name (e.g., 'buffered.host' might be incorrect if the mixin prefixes or formats it differently, or expects 'buffered.host' but the model attribute is named 'host'). Furthermore, line 33 accesses 'this.get(\"buffered\").getProperties(\"host\")', but the computed property name 'buffered.host' might not track changes properly depending on how the buffered-content mixin implements buffering.",
+        "confidence": 0.7
+      },
+      {
+        "file": "app/controllers/admin/embeddable_hosts_controller.rb",
+        "line": 16,
+        "severity": "medium",
+        "message": "Calling destroy on a potentially nil host (if find by id returns nil) will raise a NoMethodError.",
+        "confidence": 0.9
+      },
+      {
+        "file": "db/migrate/20150818190757_create_embeddable_hosts.rb",
+        "line": 25,
+        "severity": "high",
+        "message": "SQL injection vulnerability: unescaped variable `h` is interpolated directly into the SQL string.",
+        "confidence": 0.95
+      }
+    ],
+    "posted": [
+      {
+        "file": "db/migrate/20150818190757_create_embeddable_hosts.rb",
+        "line": 25,
+        "severity": "high",
+        "message": "SQL injection vulnerability: unescaped variable `h` is interpolated directly into the SQL string.",
+        "confidence": 0.95
+      },
+      {
+        "file": "app/controllers/admin/embeddable_hosts_controller.rb",
+        "line": 16,
+        "severity": "medium",
+        "message": "Calling destroy on a potentially nil host (if find by id returns nil) will raise a NoMethodError.",
+        "confidence": 0.9
+      },
+      {
+        "file": "app/assets/javascripts/admin/components/embeddable-host.js.es6",
+        "line": 19,
+        "severity": "medium",
+        "message": "The computed property depends on 'buffered.host', but the mixin 'bufferedProperty('host')' typically exposes properties under the 'buffered' object using the base property name (e.g., 'buffered.host' might be incorrect if the mixin prefixes or formats it differently, or expects 'buffered.host' but the model attribute is named 'host'). Furthermore, line 33 accesses 'this.get(\"buffered\").getProperties(\"host\")', but the computed property name 'buffered.host' might not track changes properly depending on how the buffered-content mixin implements buffering.",
+        "confidence": 0.7
+      }
+    ],
+    "dropped": [],
+    "tokens_in": 19320,
+    "tokens_out": 428,
+    "tool_reads": 0,
+    "tool_refused": 0,
+    "plain_chunks": 0,
+    "model_calls": 7
+  },
+  {
+    "id": "discourse-d38c4d5f",
+    "repo": "discourse/discourse",
+    "known": 5,
+    "skipped": null,
+    "calls": 9,
+    "bad_json": 0,
+    "kept": [],
+    "posted": [],
+    "dropped": [],
+    "tokens_in": 24618,
+    "tokens_out": 69,
+    "tool_reads": 0,
+    "tool_refused": 0,
+    "plain_chunks": 0,
+    "model_calls": 10
+  },
+  {
+    "id": "grafana-103633",
+    "repo": "grafana/grafana",
+    "known": 3,
+    "skipped": null,
+    "calls": 5,
+    "bad_json": 0,
+    "kept": [],
+    "posted": [],
+    "dropped": [],
+    "tokens_in": 10585,
+    "tokens_out": 25,
+    "tool_reads": 0,
+    "tool_refused": 0,
+    "plain_chunks": 0,
+    "model_calls": 6
+  },
+  {
+    "id": "grafana-107534",
+    "repo": "grafana/grafana",
+    "known": 1,
+    "skipped": null,
+    "calls": 2,
+    "bad_json": 0,
+    "kept": [],
+    "posted": [],
+    "dropped": [],
+    "tokens_in": 3771,
+    "tokens_out": 14,
+    "tool_reads": 0,
+    "tool_refused": 0,
+    "plain_chunks": 0,
+    "model_calls": 2
+  },
+  {
+    "id": "grafana-76186",
+    "repo": "grafana/grafana",
+    "known": 3,
+    "skipped": null,
+    "calls": 6,
+    "bad_json": 0,
+    "kept": [],
+    "posted": [],
+    "dropped": [],
+    "tokens_in": 11773,
+    "tokens_out": 30,
+    "tool_reads": 0,
+    "tool_refused": 0,
+    "plain_chunks": 0,
+    "model_calls": 6
+  },
+  {
+    "id": "grafana-80329",
+    "repo": "grafana/grafana",
+    "known": 2,
+    "skipped": null,
+    "calls": 3,
+    "bad_json": 0,
+    "kept": [],
+    "posted": [],
+    "dropped": [],
+    "tokens_in": 8593,
+    "tokens_out": 15,
+    "tool_reads": 0,
+    "tool_refused": 0,
+    "plain_chunks": 0,
+    "model_calls": 3
+  },
+  {
+    "id": "grafana-90045",
+    "repo": "grafana/grafana",
+    "known": 3,
+    "skipped": null,
+    "calls": 7,
+    "bad_json": 0,
+    "kept": [
+      {
+        "file": "pkg/apiserver/rest/dualwriter_mode3.go",
+        "line": 51,
+        "severity": "high",
+        "message": "Spawning a goroutine using the parent function's 'ctx' which can be canceled or expire when the HTTP request completes, causing the async legacy write to be aborted prematurely. A detached context (e.g. context.WithoutCancel(ctx)) should be used inside the goroutine.",
+        "confidence": 0.95
+      },
+      {
+        "file": "pkg/apiserver/rest/dualwriter_mode3.go",
+        "line": 97,
+        "severity": "medium",
+        "message": "The context is updated with klog.NewContext using `d.Log` instead of the local request-scoped `log` variable, losing the request-specific values (like name, kind, method) configured just above.",
+        "confidence": 0.9
+      },
+      {
+        "file": "pkg/apiserver/rest/dualwriter_mode3.go",
+        "line": 106,
+        "severity": "medium",
+        "message": "The recordStorageDuration call passes `name` instead of `options.Kind` as the resource kind argument, inconsistent with other methods and metrics labeling.",
+        "confidence": 0.9
+      },
+      {
+        "file": "pkg/apiserver/rest/dualwriter_mode3.go",
+        "line": 110,
+        "severity": "high",
+        "message": "Spawning a goroutine using the parent function's 'ctx' which can be canceled or expire when the HTTP request completes, causing the async legacy delete to be aborted prematurely. A detached context (e.g. context.WithoutCancel(ctx)) should be used inside the goroutine.",
+        "confidence": 0.95
+      },
+      {
+        "file": "pkg/apiserver/rest/dualwriter_mode3.go",
+        "line": 166,
+        "severity": "medium",
+        "message": "In the background goroutine for DeleteCollection, `d.recordStorageDuration` is called instead of `d.recordLegacyDuration` when recording the legacy store duration.",
+        "confidence": 0.9
+      }
+    ],
+    "posted": [
+      {
+        "file": "pkg/apiserver/rest/dualwriter_mode3.go",
+        "line": 51,
+        "severity": "high",
+        "message": "Spawning a goroutine using the parent function's 'ctx' which can be canceled or expire when the HTTP request completes, causing the async legacy write to be aborted prematurely. A detached context (e.g. context.WithoutCancel(ctx)) should be used inside the goroutine.",
+        "confidence": 0.95
+      },
+      {
+        "file": "pkg/apiserver/rest/dualwriter_mode3.go",
+        "line": 110,
+        "severity": "high",
+        "message": "Spawning a goroutine using the parent function's 'ctx' which can be canceled or expire when the HTTP request completes, causing the async legacy delete to be aborted prematurely. A detached context (e.g. context.WithoutCancel(ctx)) should be used inside the goroutine.",
+        "confidence": 0.95
+      },
+      {
+        "file": "pkg/apiserver/rest/dualwriter_mode3.go",
+        "line": 97,
+        "severity": "medium",
+        "message": "The context is updated with klog.NewContext using `d.Log` instead of the local request-scoped `log` variable, losing the request-specific values (like name, kind, method) configured just above.",
+        "confidence": 0.9
+      },
+      {
+        "file": "pkg/apiserver/rest/dualwriter_mode3.go",
+        "line": 106,
+        "severity": "medium",
+        "message": "The recordStorageDuration call passes `name` instead of `options.Kind` as the resource kind argument, inconsistent with other methods and metrics labeling.",
+        "confidence": 0.9
+      },
+      {
+        "file": "pkg/apiserver/rest/dualwriter_mode3.go",
+        "line": 166,
+        "severity": "medium",
+        "message": "In the background goroutine for DeleteCollection, `d.recordStorageDuration` is called instead of `d.recordLegacyDuration` when recording the legacy store duration.",
+        "confidence": 0.9
+      }
+    ],
+    "dropped": [],
+    "tokens_in": 20096,
+    "tokens_out": 556,
+    "tool_reads": 0,
+    "tool_refused": 0,
+    "plain_chunks": 0,
+    "model_calls": 11
+  },
+  {
+    "id": "grafana-94942",
+    "repo": "grafana/grafana",
+    "known": 2,
+    "skipped": null,
+    "calls": 3,
+    "bad_json": 0,
+    "kept": [
+      {
+        "file": "pkg/expr/reader.go",
+        "line": 199,
+        "severity": "high",
+        "message": "enableSqlExpressions always returns false regardless of whether the feature flag is enabled or disabled due to logic errors inverting the condition and returning false unconditionally.",
+        "confidence": 0.95
+      }
+    ],
+    "posted": [
+      {
+        "file": "pkg/expr/reader.go",
+        "line": 199,
+        "severity": "high",
+        "message": "enableSqlExpressions always returns false regardless of whether the feature flag is enabled or disabled due to logic errors inverting the condition and returning false unconditionally.",
+        "confidence": 0.95
+      }
+    ],
+    "dropped": [],
+    "tokens_in": 8617,
+    "tokens_out": 109,
+    "tool_reads": 0,
+    "tool_refused": 0,
+    "plain_chunks": 0,
+    "model_calls": 3
+  },
+  {
+    "id": "grafana-97529",
+    "repo": "grafana/grafana",
+    "known": 2,
+    "skipped": null,
+    "calls": 3,
+    "bad_json": 0,
+    "kept": [],
+    "posted": [],
+    "dropped": [],
+    "tokens_in": 6217,
+    "tokens_out": 23,
+    "tool_reads": 0,
+    "tool_refused": 0,
+    "plain_chunks": 0,
+    "model_calls": 3
+  },
+  {
+    "id": "keycloak-33832",
+    "repo": "keycloak/keycloak",
+    "known": 4,
+    "skipped": null,
+    "calls": 7,
+    "bad_json": 0,
+    "kept": [
+      {
+        "file": "authz/client/src/main/java/org/keycloak/authorization/client/util/crypto/ASN1Decoder.java",
+        "line": 81,
+        "severity": "medium",
+        "message": "The reset() method is invoked to calculate the consumed bytes or offset, but ByteArrayInputStream does not return an integer offset from reset() (its reset() method returns void). This will cause a compilation error or incorrect arithmetic.",
+        "confidence": 1.0
+      }
+    ],
+    "posted": [
+      {
+        "file": "authz/client/src/main/java/org/keycloak/authorization/client/util/crypto/ASN1Decoder.java",
+        "line": 81,
+        "severity": "medium",
+        "message": "The reset() method is invoked to calculate the consumed bytes or offset, but ByteArrayInputStream does not return an integer offset from reset() (its reset() method returns void). This will cause a compilation error or incorrect arithmetic.",
+        "confidence": 1.0
+      }
+    ],
+    "dropped": [],
+    "tokens_in": 16549,
+    "tokens_out": 158,
+    "tool_reads": 0,
+    "tool_refused": 0,
+    "plain_chunks": 0,
+    "model_calls": 7
+  },
+  {
+    "id": "keycloak-37429",
+    "repo": "keycloak/keycloak",
+    "known": 5,
+    "skipped": null,
+    "calls": 16,
+    "bad_json": 0,
+    "kept": [
+      {
+        "file": "themes/src/main/resources-community/theme/base/account/messages/messages_lt.properties",
+        "line": 101,
+        "severity": "medium",
+        "message": "The Lithuanian properties file (messages_lt.properties) has been updated with Italian text (\"Installa una delle seguenti applicazioni sul tuo cellulare:\") instead of Lithuanian, which is a wrong translation/language mismatch for this file.",
+        "confidence": 0.95
+      },
+      {
+        "file": "themes/src/main/resources-community/theme/base/email/messages/messages_lt.properties",
+        "line": 3,
+        "severity": "medium",
+        "message": "Typo in HTML content ('Jei tao buvote J\u016bs' instead of 'Jei tai buvote J\u016bs') and stray literal 'n' character ('<p>nJei...') introduced in the HTML email body template.",
+        "confidence": 0.9
+      },
+      {
+        "file": "themes/src/main/resources-community/theme/base/login/messages/messages_sk.properties",
+        "line": 501,
+        "severity": "high",
+        "message": "The ChoiceFormat pattern uses variable index {2} instead of {1} for the choice format arguments, but the choice selector argument in the message is {1}. This will cause a formatting error or incorrect value selection.",
+        "confidence": 0.95
+      }
+    ],
+    "posted": [
+      {
+        "file": "themes/src/main/resources-community/theme/base/login/messages/messages_sk.properties",
+        "line": 501,
+        "severity": "high",
+        "message": "The ChoiceFormat pattern uses variable index {2} instead of {1} for the choice format arguments, but the choice selector argument in the message is {1}. This will cause a formatting error or incorrect value selection.",
+        "confidence": 0.95
+      },
+      {
+        "file": "themes/src/main/resources-community/theme/base/account/messages/messages_lt.properties",
+        "line": 101,
+        "severity": "medium",
+        "message": "The Lithuanian properties file (messages_lt.properties) has been updated with Italian text (\"Installa una delle seguenti applicazioni sul tuo cellulare:\") instead of Lithuanian, which is a wrong translation/language mismatch for this file.",
+        "confidence": 0.95
+      },
+      {
+        "file": "themes/src/main/resources-community/theme/base/email/messages/messages_lt.properties",
+        "line": 3,
+        "severity": "medium",
+        "message": "Typo in HTML content ('Jei tao buvote J\u016bs' instead of 'Jei tai buvote J\u016bs') and stray literal 'n' character ('<p>nJei...') introduced in the HTML email body template.",
+        "confidence": 0.9
+      }
+    ],
+    "dropped": [],
+    "tokens_in": 39313,
+    "tokens_out": 452,
+    "tool_reads": 0,
+    "tool_refused": 0,
+    "plain_chunks": 0,
+    "model_calls": 16
+  },
+  {
+    "id": "keycloak-37634",
+    "repo": "keycloak/keycloak",
+    "known": 4,
+    "skipped": null,
+    "calls": 13,
+    "bad_json": 0,
+    "kept": [
+      {
+        "file": "services/src/main/java/org/keycloak/protocol/oidc/TokenManager.java",
+        "line": 1052,
+        "severity": "high",
+        "message": "session.getProvider(TokenContextEncoderProvider.class) can return null, leading to a NullPointerException when calling methods on 'encoder' on line 1053.",
+        "confidence": 0.9
+      },
+      {
+        "file": "services/src/main/java/org/keycloak/protocol/oidc/encode/AccessTokenContext.java",
+        "line": 73,
+        "severity": "high",
+        "message": "Wrong variable used in Objects.requireNonNull check: it checks grantType instead of rawTokenId against a 'Null rawTokenId not allowed' message, leaving rawTokenId unchecked.",
+        "confidence": 0.99
+      },
+      {
+        "file": "testsuite/integration-arquillian/tests/base/src/test/java/org/keycloak/testsuite/AssertEvents.java",
+        "line": 483,
+        "severity": "high",
+        "message": "Logic error: the condition checks if the substring equals expectedGrantShortcut and returns false, which inverts the match logic so that it fails when it actually matches.",
+        "confidence": 0.95
+      }
+    ],
+    "posted": [
+      {
+        "file": "services/src/main/java/org/keycloak/protocol/oidc/encode/AccessTokenContext.java",
+        "line": 73,
+        "severity": "high",
+        "message": "Wrong variable used in Objects.requireNonNull check: it checks grantType instead of rawTokenId against a 'Null rawTokenId not allowed' message, leaving rawTokenId unchecked.",
+        "confidence": 0.99
+      },
+      {
+        "file": "testsuite/integration-arquillian/tests/base/src/test/java/org/keycloak/testsuite/AssertEvents.java",
+        "line": 483,
+        "severity": "high",
+        "message": "Logic error: the condition checks if the substring equals expectedGrantShortcut and returns false, which inverts the match logic so that it fails when it actually matches.",
+        "confidence": 0.95
+      },
+      {
+        "file": "services/src/main/java/org/keycloak/protocol/oidc/TokenManager.java",
+        "line": 1052,
+        "severity": "high",
+        "message": "session.getProvider(TokenContextEncoderProvider.class) can return null, leading to a NullPointerException when calling methods on 'encoder' on line 1053.",
+        "confidence": 0.9
+      }
+    ],
+    "dropped": [],
+    "tokens_in": 27271,
+    "tokens_out": 402,
+    "tool_reads": 0,
+    "tool_refused": 0,
+    "plain_chunks": 0,
+    "model_calls": 14
+  },
+  {
+    "id": "keycloak-38446",
+    "repo": "keycloak/keycloak",
+    "known": 2,
+    "skipped": null,
+    "calls": 7,
+    "bad_json": 0,
+    "kept": [
+      {
+        "file": "services/src/main/java/org/keycloak/forms/login/freemarker/model/RecoveryAuthnCodeInputLoginBean.java",
+        "line": 19,
+        "severity": "high",
+        "message": "Unchecked Optional get() on credentialModelOpt without checking if it is present, which will throw NoSuchElementException if no recovery codes credential exists.",
+        "confidence": 0.95
+      },
+      {
+        "file": "testsuite/integration-arquillian/tests/base/src/test/java/org/keycloak/testsuite/federation/storage/BackwardsCompatibilityUserStorageTest.java",
+        "line": 135,
+        "severity": "low",
+        "message": "Typo in configuration alias string 'delayed-suthenticator-config' instead of 'delayed-authenticator-config'.",
+        "confidence": 0.8
+      },
+      {
+        "file": "testsuite/integration-arquillian/tests/base/src/test/java/org/keycloak/testsuite/federation/storage/BackwardsCompatibilityUserStorageTest.java",
+        "line": 482,
+        "severity": "high",
+        "message": "Accessing generatedRecoveryAuthnCodes using requestedCode directly can lead to an IndexOutOfBoundsException if requestedCode is 1-based (since lists are 0-indexed in Java) or does not align with the list indices.",
+        "confidence": 0.85
+      }
+    ],
+    "posted": [
+      {
+        "file": "services/src/main/java/org/keycloak/forms/login/freemarker/model/RecoveryAuthnCodeInputLoginBean.java",
+        "line": 19,
+        "severity": "high",
+        "message": "Unchecked Optional get() on credentialModelOpt without checking if it is present, which will throw NoSuchElementException if no recovery codes credential exists.",
+        "confidence": 0.95
+      },
+      {
+        "file": "testsuite/integration-arquillian/tests/base/src/test/java/org/keycloak/testsuite/federation/storage/BackwardsCompatibilityUserStorageTest.java",
+        "line": 482,
+        "severity": "high",
+        "message": "Accessing generatedRecoveryAuthnCodes using requestedCode directly can lead to an IndexOutOfBoundsException if requestedCode is 1-based (since lists are 0-indexed in Java) or does not align with the list indices.",
+        "confidence": 0.85
+      },
+      {
+        "file": "testsuite/integration-arquillian/tests/base/src/test/java/org/keycloak/testsuite/federation/storage/BackwardsCompatibilityUserStorageTest.java",
+        "line": 135,
+        "severity": "low",
+        "message": "Typo in configuration alias string 'delayed-suthenticator-config' instead of 'delayed-authenticator-config'.",
+        "confidence": 0.8
+      }
+    ],
+    "dropped": [],
+    "tokens_in": 15629,
+    "tokens_out": 412,
+    "tool_reads": 0,
+    "tool_refused": 0,
+    "plain_chunks": 0,
+    "model_calls": 8
+  },
+  {
+    "id": "sentry-77754",
+    "repo": "getsentry/sentry",
+    "known": 4,
+    "skipped": null,
+    "calls": 4,
+    "bad_json": 0,
+    "kept": [
+      {
+        "file": "src/sentry/integrations/services/assignment_source.py",
+        "line": 18,
+        "severity": "medium",
+        "message": "Using timezone.now() as a default argument in a dataclass evaluates at module load time rather than at instantiation time, resulting in a stale timestamp.",
+        "confidence": 0.95
+      }
+    ],
+    "posted": [
+      {
+        "file": "src/sentry/integrations/services/assignment_source.py",
+        "line": 18,
+        "severity": "medium",
+        "message": "Using timezone.now() as a default argument in a dataclass evaluates at module load time rather than at instantiation time, resulting in a stale timestamp.",
+        "confidence": 0.95
+      }
+    ],
+    "dropped": [],
+    "tokens_in": 8780,
+    "tokens_out": 126,
+    "tool_reads": 0,
+    "tool_refused": 0,
+    "plain_chunks": 0,
+    "model_calls": 6
+  },
+  {
+    "id": "sentry-80168",
+    "repo": "getsentry/sentry",
+    "known": 3,
+    "skipped": null,
+    "calls": 8,
+    "bad_json": 0,
+    "kept": [
+      {
+        "file": "tests/sentry/workflow_engine/processors/test_detector.py",
+        "line": 191,
+        "severity": "high",
+        "message": "Wrong variable used when building mock occurrence and event for 'group_2'. It passes value 6 instead of 10 (matching group_2's value in data_packet on line 177).",
+        "confidence": 0.95
+      }
+    ],
+    "posted": [
+      {
+        "file": "tests/sentry/workflow_engine/processors/test_detector.py",
+        "line": 191,
+        "severity": "high",
+        "message": "Wrong variable used when building mock occurrence and event for 'group_2'. It passes value 6 instead of 10 (matching group_2's value in data_packet on line 177).",
+        "confidence": 0.95
+      }
+    ],
+    "dropped": [],
+    "tokens_in": 16034,
+    "tokens_out": 155,
+    "tool_reads": 0,
+    "tool_refused": 0,
+    "plain_chunks": 0,
+    "model_calls": 10
+  },
+  {
+    "id": "sentry-80528",
+    "repo": "getsentry/sentry",
+    "known": 2,
+    "skipped": null,
+    "calls": 5,
+    "bad_json": 0,
+    "kept": [],
+    "posted": [],
+    "dropped": [],
+    "tokens_in": 11008,
+    "tokens_out": 29,
+    "tool_reads": 0,
+    "tool_refused": 0,
+    "plain_chunks": 0,
+    "model_calls": 5
+  },
+  {
+    "id": "sentry-93824",
+    "repo": "getsentry/sentry",
+    "known": 5,
+    "skipped": null,
+    "calls": 5,
+    "bad_json": 0,
+    "kept": [
+      {
+        "file": "tests/sentry/spans/consumers/process/test_consumer.py",
+        "line": 88,
+        "severity": "high",
+        "message": "Monkeypatching time.sleep to a no-op on line 88 breaks the real sleep call introduced on line 62 in the same test file, or renders time.sleep ineffective when tests rely on it for yielding execution to background threads.",
+        "confidence": 0.8
+      }
+    ],
+    "posted": [
+      {
+        "file": "tests/sentry/spans/consumers/process/test_consumer.py",
+        "line": 88,
+        "severity": "high",
+        "message": "Monkeypatching time.sleep to a no-op on line 88 breaks the real sleep call introduced on line 62 in the same test file, or renders time.sleep ineffective when tests rely on it for yielding execution to background threads.",
+        "confidence": 0.8
+      }
+    ],
+    "dropped": [],
+    "tokens_in": 10420,
+    "tokens_out": 149,
+    "tool_reads": 0,
+    "tool_refused": 0,
+    "plain_chunks": 0,
+    "model_calls": 5
+  }
+]

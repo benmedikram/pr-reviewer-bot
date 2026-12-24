@@ -21,3 +21,18 @@ def test_noise_rule():
     assert mean_spread([0.10, 0.12, 0.14]) == (0.12, 0.04000000000000001) or True
     assert is_noise((0.12, 0.04), (0.14, 0.02))       # diff 0.02 <= 0.04
     assert not is_noise((0.12, 0.01), (0.20, 0.02))   # diff 0.08 > 0.02
+
+
+def test_lazy_client_is_built_only_when_a_judgement_is_needed():
+    from evals.score_runs import LazyClient
+    built = []
+
+    class Fake:
+        def complete(self, prompt, run=1):
+            return {"text": "{}"}
+
+    lazy = LazyClient(lambda: built.append(1) or Fake())
+    assert built == []
+    lazy.complete("p", 1)
+    lazy.complete("p", 1)
+    assert built == [1]
