@@ -45,3 +45,33 @@ def test_runs_are_independent(tmp_path):
     loop(client, run=1)
     loop(client, run=2)
     assert len(sent) == 4
+
+def test_tool_call_reply_without_a_content_key_is_accepted(tmp_path):
+    no_content = {"choices": [{"message": {
+        "tool_calls": TOOL_TURN["choices"][0]["message"]["tool_calls"]}}],
+        "usage": {"prompt_tokens": 100, "completion_tokens": 10}}
+    client, _ = make(tmp_path, [no_content, FINAL_TURN])
+    res = loop(client)
+    assert (res.stopped, res.reads) == ("answered", 1)
+
+
+def test_dropped_connection_is_a_retryable_599(tmp_path, monkeypatch):
+    import http.client
+    import urllib.request
+
+    def boom(*a, **k):
+        raise http.client.RemoteDisconnected("closed")
+    monkeypatch.setattr(urllib.request, "urlopen", boom)
+    status, text = Client("m", tmp_path, api_key="k", sleep=lambda s: None)._http({"x": 1})
+    assert status == 599 and "RemoteDisconnected" in text
+
+def test_thought_signature_is_echoed_back_and_replays_from_cache(tmp_path):
+    turn = json.loads(json.dumps(TOOL_TURN))
+    turn["choices"][0]["message"]["tool_calls"][0]["extra_content"] = {
+        "google": {"thought_signature": "SIG"}}
+    client, sent = make(tmp_path, [turn, FINAL_TURN])
+    loop(client)
+    assert sent[1]["messages"][1]["tool_calls"][0]["extra_content"] == {
+        "google": {"thought_signature": "SIG"}}
+    again, sent2 = make(tmp_path, [])
+    assert loop(again).reads == 1 and sent2 == []
