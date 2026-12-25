@@ -47,7 +47,7 @@ the reviews; they cut recall by 10 to 13 points without changing precision** (ta
 | bare | 0.660 (±0.020) | 0.321 (±0.009) | 0.432 (±0.012) | $0.00184 |
 | agents | 0.656 (±0.024) | 0.216 (±0.036) | 0.325 (±0.038) | $0.00214 |
 | skills | 0.675 (±0.053) | 0.195 (±0.027) | 0.303 (±0.032) | $0.00223 |
-| full | TODO | TODO | TODO | TODO |
+| full | 0.721 (±0.027) | 0.219 (±0.018) | 0.336 (±0.024) | $0.00253 |
 | agents_v2 (tuned on these PRs) | TODO | TODO | TODO | TODO |
 
 Spread is shown as ± (maximum minus minimum over the 3 runs).
@@ -59,7 +59,10 @@ Reading (differences against `bare` unless stated):
   the Skills add nothing measurable to the playbook alone.
 - `bare` often reaches the cap of 5 findings per PR (11 findings dropped in run 1), which slightly holds its recall
   back; the real gap to `agents` is therefore a little larger.
-- Tool use in `full`: TODO (reads per PR and fallbacks; in the first 23 PRs of run 1 the model read files only 4 times).
+- `full` against `bare`: precision +0.061 (real), recall -0.102 (real), F1 -0.096 (real); cost +37%. 
+`full` against `agents`: precision +0.065 (real), recall +0.003 and F1 +0.011 (noise). 
+`full` against `skills`: precision +0.046 and recall +0.024 are noise; F1 +0.033 is at the edge of the spread (0.032), so we do not count it as demonstrated. Tools raise precision a little but do not bring the recall lost to the playbook back.
+- Tool use in `full`: the model rarely used the file-reading tool. Over 3 runs x 30 PRs (90 PR-runs) it made 17 reads in total, in 11 PR-runs (12%); no read was refused; 4 diff chunks fell back to the plain (no-tool) path because the tool loop gave no usable answer; 537 model calls (about 6 per PR-run). With so few reads, the precision gain of `full` cannot be attributed to file reading: it may come from the combination of playbook, Skills and a different number of findings, which this ablation does not separate.
 - `agents_v2` was tuned on the error analysis of these same 30 PRs, so its row is optimistic.
   TODO: check on dev PRs outside the ablation set if time allows.
 
@@ -73,7 +76,48 @@ TODO: after-numbers.
 TODO: results of the 5 seeded PRs once run.
 
 ## Reproduce one row
-TODO: exact commands from a clean checkout.
+Two levels of reproduction.
+
+**A. Score a row from the committed outputs (no API key, no quota).** The run outputs and the judge's
+verdicts are committed under `evals/out/<config>/`, so a row can be recomputed from a clean checkout:
+
+```
+git clone https://github.com/benmedikram/pr-reviewer-bot.git
+cd pr-reviewer-bot
+python -m venv venv
+venv\Scripts\activate              # Linux/macOS: source venv/bin/activate
+pip install -r requirements.txt
+python evals/score_runs.py bare --runs 3
+```
+
+Expected output (checked on a fresh clone without `.env` or cache):
+
+```
+bare     P 0.660 (±0.020) | R 0.321 (±0.009) | F1 0.432 (±0.012) | cost/PR $0.00184 (±0.00000)
+```
+
+Several configs can be given in one command (`python evals/score_runs.py bare agents skills --runs 3`);
+every config after the first is compared with the first and labelled `noise` or `real`.
+
+**B. Re-run a configuration from the model (needs keys and free-tier quota).**
+Set `GEMINI_API_KEY` (reviewer and judge) and `GITHUB_PERSONAL_ACCESS_TOKEN` (read-only, public repositories;
+used to download diffs and, for the `full` config, to read files at the PR head commit) in `.env` or the environment.
+
+```
+python evals/fetch_diffs.py                       # diffs go to evals/diffs (not committed)
+python evals/add_seeded.py                        # the 5 seeded PRs (safe to rerun)
+python evals/run.py --config configs/bare.yaml --runs 3 --daily-limit 490
+python evals/score_runs.py bare --runs 3
+```
+
+A configuration needs about 520 model requests (3 runs, 30 PRs), roughly one day of the free tier
+(about 500 requests per day per model). `run.py` stops cleanly at the daily limit and resumes with the
+same command; finished PRs are skipped and answered requests are served from `evals/cache`.
+A re-run is not byte-identical, because the model varies between runs even at temperature 0;
+its row should fall within the reported spread (check in the next paragraph).
+
+Tests: `pytest -q` (all tests) and `pytest evals/tests/test_metrics.py -q` (toy case: 3 posted, 2 correct,
+2 of 4 known found gives precision 0.67 and recall 0.50).
 
 ## Limitations (week 3)
 - The ablation uses Gemini 3.5 Flash Lite; the production model is gpt-oss-120b. Conclusions about context may not transfer.
