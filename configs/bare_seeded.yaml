@@ -1,0 +1,7 @@
+name: bare_seeded
+model: models/gemini-3.5-flash-lite
+temperature: 0
+playbook: null
+skills: false
+tools: false
+set: seeded
