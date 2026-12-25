@@ -1,0 +1,167 @@
+[
+  {
+    "id": "seeded-1",
+    "repo": "benmedikram/click",
+    "known": 1,
+    "skipped": null,
+    "calls": 1,
+    "bad_json": 0,
+    "kept": [
+      {
+        "file": "seeded/pr1/range_check.py",
+        "line": 12,
+        "severity": "high",
+        "message": "When page is greater than total_pages, the function returns total_pages instead of page due to returning the wrong variable.",
+        "confidence": 1.0
+      }
+    ],
+    "posted": [
+      {
+        "file": "seeded/pr1/range_check.py",
+        "line": 12,
+        "severity": "high",
+        "message": "When page is greater than total_pages, the function returns total_pages instead of page due to returning the wrong variable.",
+        "confidence": 1.0
+      }
+    ],
+    "dropped": [],
+    "tokens_in": 941,
+    "tokens_out": 68,
+    "tool_reads": 0,
+    "tool_refused": 0,
+    "plain_chunks": 0,
+    "model_calls": 1
+  },
+  {
+    "id": "seeded-2",
+    "repo": "benmedikram/click",
+    "known": 1,
+    "skipped": null,
+    "calls": 1,
+    "bad_json": 0,
+    "kept": [
+      {
+        "file": "seeded/pr2/settings_lookup.py",
+        "line": 9,
+        "severity": "high",
+        "message": "Unchecked key access on dictionary config['network']['timeout'] can raise KeyError if 'network' or 'timeout' is missing from the JSON file.",
+        "confidence": 0.95
+      }
+    ],
+    "posted": [
+      {
+        "file": "seeded/pr2/settings_lookup.py",
+        "line": 9,
+        "severity": "high",
+        "message": "Unchecked key access on dictionary config['network']['timeout'] can raise KeyError if 'network' or 'timeout' is missing from the JSON file.",
+        "confidence": 0.95
+      }
+    ],
+    "dropped": [],
+    "tokens_in": 925,
+    "tokens_out": 73,
+    "tool_reads": 0,
+    "tool_refused": 0,
+    "plain_chunks": 0,
+    "model_calls": 1
+  },
+  {
+    "id": "seeded-3",
+    "repo": "benmedikram/click",
+    "known": 1,
+    "skipped": null,
+    "calls": 1,
+    "bad_json": 0,
+    "kept": [
+      {
+        "file": "seeded/pr3/report_writer.py",
+        "line": 6,
+        "severity": "medium",
+        "message": "File is opened without a context manager or explicit try-finally, meaning `fh.close()` will not be called if an exception occurs during writing.",
+        "confidence": 0.9
+      }
+    ],
+    "posted": [
+      {
+        "file": "seeded/pr3/report_writer.py",
+        "line": 6,
+        "severity": "medium",
+        "message": "File is opened without a context manager or explicit try-finally, meaning `fh.close()` will not be called if an exception occurs during writing.",
+        "confidence": 0.9
+      }
+    ],
+    "dropped": [],
+    "tokens_in": 941,
+    "tokens_out": 72,
+    "tool_reads": 0,
+    "tool_refused": 0,
+    "plain_chunks": 0,
+    "model_calls": 1
+  },
+  {
+    "id": "seeded-4",
+    "repo": "benmedikram/click",
+    "known": 1,
+    "skipped": null,
+    "calls": 1,
+    "bad_json": 0,
+    "kept": [
+      {
+        "file": "seeded/pr4/archive_tool.py",
+        "line": 12,
+        "severity": "high",
+        "message": "Using shell=True with unvalidated user input (name and destination) introduces a shell injection vulnerability.",
+        "confidence": 0.95
+      }
+    ],
+    "posted": [
+      {
+        "file": "seeded/pr4/archive_tool.py",
+        "line": 12,
+        "severity": "high",
+        "message": "Using shell=True with unvalidated user input (name and destination) introduces a shell injection vulnerability.",
+        "confidence": 0.95
+      }
+    ],
+    "dropped": [],
+    "tokens_in": 877,
+    "tokens_out": 88,
+    "tool_reads": 0,
+    "tool_refused": 0,
+    "plain_chunks": 0,
+    "model_calls": 1
+  },
+  {
+    "id": "seeded-5",
+    "repo": "benmedikram/click",
+    "known": 1,
+    "skipped": null,
+    "calls": 1,
+    "bad_json": 0,
+    "kept": [
+      {
+        "file": "seeded/pr5/test_discount.py",
+        "line": 7,
+        "severity": "high",
+        "message": "Mocking the function under test makes the assertion meaningless because it mocks out the actual logic being tested.",
+        "confidence": 1.0
+      }
+    ],
+    "posted": [
+      {
+        "file": "seeded/pr5/test_discount.py",
+        "line": 7,
+        "severity": "high",
+        "message": "Mocking the function under test makes the assertion meaningless because it mocks out the actual logic being tested.",
+        "confidence": 1.0
+      }
+    ],
+    "dropped": [],
+    "tokens_in": 1112,
+    "tokens_out": 62,
+    "tool_reads": 0,
+    "tool_refused": 0,
+    "plain_chunks": 0,
+    "model_calls": 1
+  }
+]

@@ -1,0 +1,167 @@
+[
+  {
+    "id": "seeded-1",
+    "repo": "benmedikram/click",
+    "known": 1,
+    "skipped": null,
+    "calls": 1,
+    "bad_json": 0,
+    "kept": [
+      {
+        "file": "seeded/pr1/range_check.py",
+        "line": 12,
+        "severity": "high",
+        "message": "When page > total_pages, line 12 returns total_pages instead of returning the page variable (or total_pages when clamped), causing page numbers greater than total_pages to be incorrectly reduced to total_pages rather than returning page, or vice-versa. Specifically, if page=5 and total_pages=3, it returns 3 instead of returning page or total_pages properly.",
+        "confidence": 0.95
+      }
+    ],
+    "posted": [
+      {
+        "file": "seeded/pr1/range_check.py",
+        "line": 12,
+        "severity": "high",
+        "message": "When page > total_pages, line 12 returns total_pages instead of returning the page variable (or total_pages when clamped), causing page numbers greater than total_pages to be incorrectly reduced to total_pages rather than returning page, or vice-versa. Specifically, if page=5 and total_pages=3, it returns 3 instead of returning page or total_pages properly.",
+        "confidence": 0.95
+      }
+    ],
+    "dropped": [],
+    "tokens_in": 1096,
+    "tokens_out": 150,
+    "tool_reads": 0,
+    "tool_refused": 0,
+    "plain_chunks": 0,
+    "model_calls": 1
+  },
+  {
+    "id": "seeded-2",
+    "repo": "benmedikram/click",
+    "known": 1,
+    "skipped": null,
+    "calls": 1,
+    "bad_json": 0,
+    "kept": [
+      {
+        "file": "seeded/pr2/settings_lookup.py",
+        "line": 9,
+        "severity": "medium",
+        "message": "Accessing config[\"network\"][\"timeout\"] can raise a KeyError if the JSON file lacks the \"network\" key or if \"timeout\" is missing, and it ignores the default parameter provided to load_timeout.",
+        "confidence": 0.95
+      }
+    ],
+    "posted": [
+      {
+        "file": "seeded/pr2/settings_lookup.py",
+        "line": 9,
+        "severity": "medium",
+        "message": "Accessing config[\"network\"][\"timeout\"] can raise a KeyError if the JSON file lacks the \"network\" key or if \"timeout\" is missing, and it ignores the default parameter provided to load_timeout.",
+        "confidence": 0.95
+      }
+    ],
+    "dropped": [],
+    "tokens_in": 1080,
+    "tokens_out": 88,
+    "tool_reads": 0,
+    "tool_refused": 0,
+    "plain_chunks": 0,
+    "model_calls": 1
+  },
+  {
+    "id": "seeded-3",
+    "repo": "benmedikram/click",
+    "known": 1,
+    "skipped": null,
+    "calls": 1,
+    "bad_json": 0,
+    "kept": [
+      {
+        "file": "seeded/pr3/report_writer.py",
+        "line": 6,
+        "severity": "medium",
+        "message": "The file opened with `open(path, \"w\")` is never closed if an exception occurs during writing inside the loop (lines 8-10), causing a resource leak. Use a `with` statement or try/finally block to ensure `fh.close()` is called.",
+        "confidence": 0.95
+      }
+    ],
+    "posted": [
+      {
+        "file": "seeded/pr3/report_writer.py",
+        "line": 6,
+        "severity": "medium",
+        "message": "The file opened with `open(path, \"w\")` is never closed if an exception occurs during writing inside the loop (lines 8-10), causing a resource leak. Use a `with` statement or try/finally block to ensure `fh.close()` is called.",
+        "confidence": 0.95
+      }
+    ],
+    "dropped": [],
+    "tokens_in": 1096,
+    "tokens_out": 102,
+    "tool_reads": 0,
+    "tool_refused": 0,
+    "plain_chunks": 0,
+    "model_calls": 1
+  },
+  {
+    "id": "seeded-4",
+    "repo": "benmedikram/click",
+    "known": 1,
+    "skipped": null,
+    "calls": 1,
+    "bad_json": 0,
+    "kept": [
+      {
+        "file": "seeded/pr4/archive_tool.py",
+        "line": 12,
+        "severity": "high",
+        "message": "Using shell=True with subprocess.call and unvalidated input 'name' and 'destination' allows command injection if malicious strings are passed.",
+        "confidence": 0.95
+      }
+    ],
+    "posted": [
+      {
+        "file": "seeded/pr4/archive_tool.py",
+        "line": 12,
+        "severity": "high",
+        "message": "Using shell=True with subprocess.call and unvalidated input 'name' and 'destination' allows command injection if malicious strings are passed.",
+        "confidence": 0.95
+      }
+    ],
+    "dropped": [],
+    "tokens_in": 1032,
+    "tokens_out": 72,
+    "tool_reads": 0,
+    "tool_refused": 0,
+    "plain_chunks": 0,
+    "model_calls": 1
+  },
+  {
+    "id": "seeded-5",
+    "repo": "benmedikram/click",
+    "known": 1,
+    "skipped": null,
+    "calls": 1,
+    "bad_json": 0,
+    "kept": [
+      {
+        "file": "seeded/pr5/test_discount.py",
+        "line": 7,
+        "severity": "high",
+        "message": "The test mocks the function under test (`discount.apply_discount`), making the assertion in line 8 meaningless because it tests the mock's return value rather than the actual implementation.",
+        "confidence": 1.0
+      }
+    ],
+    "posted": [
+      {
+        "file": "seeded/pr5/test_discount.py",
+        "line": 7,
+        "severity": "high",
+        "message": "The test mocks the function under test (`discount.apply_discount`), making the assertion in line 8 meaningless because it tests the mock's return value rather than the actual implementation.",
+        "confidence": 1.0
+      }
+    ],
+    "dropped": [],
+    "tokens_in": 1267,
+    "tokens_out": 79,
+    "tool_reads": 0,
+    "tool_refused": 0,
+    "plain_chunks": 0,
+    "model_calls": 1
+  }
+]
