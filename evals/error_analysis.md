@@ -26,6 +26,7 @@ Each wrong finding and each missed issue gets exactly one tag.
 
 Note: when `agents` posted nothing on a PR, `silent` was chosen over `subtle`, even if the defect is also subtle.
 
+
 ## Before (playbook v1)
 Wrong findings (50): speculative 19, valid_extra 14, misread 10, style 5, duplicate 2.
 Missed known issues (30): silent 9, subtle 9, cross_file 6, suppressed 6.
@@ -37,3 +38,8 @@ Not fixed on purpose: suppressed (style remarks stay excluded) and valid_extra (
 Also removed from v1: "prefer fewer findings" and "lower your confidence", which made the model hold back.
 
 ## After (playbook v2)
+Method (short version, chosen for lack of time): we count how many of the same 30 missed issues the config `agents_v2` finds, with `python evals/after_misses.py agents_v2 --runs N` (judged matches, same judge as the ablation). The wrong findings of `agents_v2` were **not** re-tagged.
+
+How to read the number: the 30 issues were selected because `agents` never found them, so any other configuration will find a few by run-to-run variation alone. For reference, `bare` (no playbook) finds 4 of the 30 (3, 4 and 2 per run). `agents` finds 0 of 30 by construction (checked: the script gives 0). Only a clear gap above the `bare` figure would count as an effect of the playbook v2. The playbook v2 was written from the analysis of these same PRs, so the result is optimistic.
+
+Result: TODO (fill after the `agents_v2` run).
