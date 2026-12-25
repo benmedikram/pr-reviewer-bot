@@ -1,0 +1,48 @@
+{
+ "runs": [
+  {
+   "precision": 1.0,
+   "recall": 1.0,
+   "f1": 1.0,
+   "cost_per_pr": 0.00012875999999999998,
+   "posted": 5
+  },
+  {
+   "precision": 1.0,
+   "recall": 1.0,
+   "f1": 1.0,
+   "cost_per_pr": 0.00013044,
+   "posted": 5
+  },
+  {
+   "precision": 1.0,
+   "recall": 1.0,
+   "f1": 1.0,
+   "cost_per_pr": 0.00012984000000000002,
+   "posted": 5
+  }
+ ],
+ "summary": {
+  "precision": [
+   1.0,
+   0.0
+  ],
+  "recall": [
+   1.0,
+   0.0
+  ],
+  "f1": [
+   1.0,
+   0.0
+  ],
+  "cost_per_pr": [
+   0.00012968,
+   1.6800000000000246e-06
+  ],
+  "posted": [
+   5.0,
+   0
+  ]
+ },
+ "skipped_prs": 0
+}

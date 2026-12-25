@@ -1,0 +1,22 @@
+{
+  "config": {
+    "name": "agents_seeded",
+    "model": "models/gemini-3.5-flash-lite",
+    "temperature": 0,
+    "playbook": "evals/playbooks/general_AGENTS.md",
+    "skills": false,
+    "tools": false,
+    "set": "seeded"
+  },
+  "ids": [
+    "seeded-1",
+    "seeded-2",
+    "seeded-3",
+    "seeded-4",
+    "seeded-5"
+  ],
+  "date_utc": "2026-12-25T18:54:19+00:00",
+  "bot_commit": "2b5a15a",
+  "playbook_sha256": "d16965aa2ed0fb7032ea0d52d09d0472487615f8ce36821057439164d8a24e0e",
+  "max_chars": 6000
+}

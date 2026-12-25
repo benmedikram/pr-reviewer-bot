@@ -1,0 +1,22 @@
+{
+  "config": {
+    "name": "bare_seeded",
+    "model": "models/gemini-3.5-flash-lite",
+    "temperature": 0,
+    "playbook": null,
+    "skills": false,
+    "tools": false,
+    "set": "seeded"
+  },
+  "ids": [
+    "seeded-1",
+    "seeded-2",
+    "seeded-3",
+    "seeded-4",
+    "seeded-5"
+  ],
+  "date_utc": "2026-12-25T18:52:53+00:00",
+  "bot_commit": "2b5a15a",
+  "playbook_sha256": null,
+  "max_chars": 6000
+}

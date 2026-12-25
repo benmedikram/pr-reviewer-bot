@@ -1,0 +1,167 @@
+[
+  {
+    "id": "seeded-1",
+    "repo": "benmedikram/click",
+    "known": 1,
+    "skipped": null,
+    "calls": 1,
+    "bad_json": 0,
+    "kept": [
+      {
+        "file": "seeded/pr1/range_check.py",
+        "line": 12,
+        "severity": "high",
+        "message": "When page > total_pages, line 12 returns total_pages instead of returning the page variable (or total_pages when clamped), returning total_pages unconditionally which causes the function to return total_pages whenever page > total_pages instead of the clamped page value.",
+        "confidence": 1.0
+      }
+    ],
+    "posted": [
+      {
+        "file": "seeded/pr1/range_check.py",
+        "line": 12,
+        "severity": "high",
+        "message": "When page > total_pages, line 12 returns total_pages instead of returning the page variable (or total_pages when clamped), returning total_pages unconditionally which causes the function to return total_pages whenever page > total_pages instead of the clamped page value.",
+        "confidence": 1.0
+      }
+    ],
+    "dropped": [],
+    "tokens_in": 1096,
+    "tokens_out": 123,
+    "tool_reads": 0,
+    "tool_refused": 0,
+    "plain_chunks": 0,
+    "model_calls": 1
+  },
+  {
+    "id": "seeded-2",
+    "repo": "benmedikram/click",
+    "known": 1,
+    "skipped": null,
+    "calls": 1,
+    "bad_json": 0,
+    "kept": [
+      {
+        "file": "seeded/pr2/settings_lookup.py",
+        "line": 9,
+        "severity": "high",
+        "message": "When the JSON file does not contain the 'network' key or 'timeout' key, config['network']['timeout'] will raise a KeyError, and the default parameter is never used.",
+        "confidence": 1.0
+      }
+    ],
+    "posted": [
+      {
+        "file": "seeded/pr2/settings_lookup.py",
+        "line": 9,
+        "severity": "high",
+        "message": "When the JSON file does not contain the 'network' key or 'timeout' key, config['network']['timeout'] will raise a KeyError, and the default parameter is never used.",
+        "confidence": 1.0
+      }
+    ],
+    "dropped": [],
+    "tokens_in": 1080,
+    "tokens_out": 103,
+    "tool_reads": 0,
+    "tool_refused": 0,
+    "plain_chunks": 0,
+    "model_calls": 1
+  },
+  {
+    "id": "seeded-3",
+    "repo": "benmedikram/click",
+    "known": 1,
+    "skipped": null,
+    "calls": 1,
+    "bad_json": 0,
+    "kept": [
+      {
+        "file": "seeded/pr3/report_writer.py",
+        "line": 6,
+        "severity": "high",
+        "message": "The file opened with open(path, \"w\") on line 6 is never closed if an exception occurs during iteration over lines (lines 8-10), leading to a resource leak. Using a context manager (with open(...) as fh:) should be used instead.",
+        "confidence": 1.0
+      }
+    ],
+    "posted": [
+      {
+        "file": "seeded/pr3/report_writer.py",
+        "line": 6,
+        "severity": "high",
+        "message": "The file opened with open(path, \"w\") on line 6 is never closed if an exception occurs during iteration over lines (lines 8-10), leading to a resource leak. Using a context manager (with open(...) as fh:) should be used instead.",
+        "confidence": 1.0
+      }
+    ],
+    "dropped": [],
+    "tokens_in": 1096,
+    "tokens_out": 122,
+    "tool_reads": 0,
+    "tool_refused": 0,
+    "plain_chunks": 0,
+    "model_calls": 1
+  },
+  {
+    "id": "seeded-4",
+    "repo": "benmedikram/click",
+    "known": 1,
+    "skipped": null,
+    "calls": 1,
+    "bad_json": 0,
+    "kept": [
+      {
+        "file": "seeded/pr4/archive_tool.py",
+        "line": 12,
+        "severity": "high",
+        "message": "Using shell=True with command string constructed from unvalidated input 'name' and 'destination' allows command injection if malicious directory names or destinations are passed.",
+        "confidence": 1.0
+      }
+    ],
+    "posted": [
+      {
+        "file": "seeded/pr4/archive_tool.py",
+        "line": 12,
+        "severity": "high",
+        "message": "Using shell=True with command string constructed from unvalidated input 'name' and 'destination' allows command injection if malicious directory names or destinations are passed.",
+        "confidence": 1.0
+      }
+    ],
+    "dropped": [],
+    "tokens_in": 1032,
+    "tokens_out": 74,
+    "tool_reads": 0,
+    "tool_refused": 0,
+    "plain_chunks": 0,
+    "model_calls": 1
+  },
+  {
+    "id": "seeded-5",
+    "repo": "benmedikram/click",
+    "known": 1,
+    "skipped": null,
+    "calls": 1,
+    "bad_json": 0,
+    "kept": [
+      {
+        "file": "seeded/pr5/test_discount.py",
+        "line": 7,
+        "severity": "high",
+        "message": "The test patches `discount.apply_discount` with a mock returning 90.0 and then calls `discount.apply_discount(100.0, 10)`, which invokes the mock instead of the actual implementation. Passing `price=100.0, percent=10` triggers the mock, meaning the test does not test the real logic.",
+        "confidence": 1.0
+      }
+    ],
+    "posted": [
+      {
+        "file": "seeded/pr5/test_discount.py",
+        "line": 7,
+        "severity": "high",
+        "message": "The test patches `discount.apply_discount` with a mock returning 90.0 and then calls `discount.apply_discount(100.0, 10)`, which invokes the mock instead of the actual implementation. Passing `price=100.0, percent=10` triggers the mock, meaning the test does not test the real logic.",
+        "confidence": 1.0
+      }
+    ],
+    "dropped": [],
+    "tokens_in": 1267,
+    "tokens_out": 120,
+    "tool_reads": 0,
+    "tool_refused": 0,
+    "plain_chunks": 0,
+    "model_calls": 1
+  }
+]

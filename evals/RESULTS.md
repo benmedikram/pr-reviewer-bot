@@ -73,7 +73,22 @@ prefer fewer findings and to lower its confidence, and the model produced 37 raw
 TODO: after-numbers.
 
 ## Seeded PRs
-TODO: results of the 5 seeded PRs once run.
+Configs `bare_seeded`, `agents_seeded` and `agents_v2_seeded` (same model and settings as the ablation, 3 runs each, scored with `python evals/score_runs.py bare_seeded agents_seeded agents_v2_seeded --runs 3 --expect 5`).
+
+| Config | Precision | Recall | F1 | Cost per PR |
+|---|---|---|---|---|
+| bare_seeded | 1.000 (±0.000) | 1.000 (±0.000) | 1.000 (±0.000) | $0.00013 |
+| agents_seeded | 1.000 (±0.000) | 1.000 (±0.000) | 1.000 (±0.000) | $0.00020 |
+| agents_v2_seeded | 1.000 (±0.000) | 1.000 (±0.000) | 1.000 (±0.000) | $0.00023 |
+
+Every config found all 5 seeded defects in all 3 runs, with one finding per PR and identical file and line in every
+run. We checked the 5 findings of `bare_seeded` run 1 by hand against `evals/seeded/known.json`: all 5 describe the
+planted defect. This set is **not discriminating**: each PR is one small file with one textbook defect (inverted
+branches, unclosed file, `shell=True`, a test that mocks the function under test), so every configuration reaches
+the ceiling, and 5 PRs would move recall in steps of 20 points anyway. What it does show: the pipeline works end to
+end on PRs that are not in the public benchmark (so the model cannot have memorised them), and the playbooks do not
+make the model miss obvious defects. It says nothing about subtle defects, which is where the ablation shows the
+differences.
 
 ## Reproduce one row
 Two levels of reproduction.
