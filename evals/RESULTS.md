@@ -48,7 +48,7 @@ the reviews; they cut recall by 10 to 13 points without changing precision** (ta
 | agents | 0.656 (±0.024) | 0.216 (±0.036) | 0.325 (±0.038) | $0.00214 |
 | skills | 0.675 (±0.053) | 0.195 (±0.027) | 0.303 (±0.032) | $0.00223 |
 | full | 0.721 (±0.027) | 0.219 (±0.018) | 0.336 (±0.024) | $0.00253 |
-| agents_v2 (tuned on these PRs) | TODO | TODO | TODO | TODO |
+| agents_v2 (tuned on these PRs, 2 runs) | 0.642 (±0.034) | 0.243 (±0.000) | 0.353 (±0.005) | $0.00232 |
 
 Spread is shown as ± (maximum minus minimum over the 3 runs).
 
@@ -63,14 +63,19 @@ Reading (differences against `bare` unless stated):
 `full` against `agents`: precision +0.065 (real), recall +0.003 and F1 +0.011 (noise). 
 `full` against `skills`: precision +0.046 and recall +0.024 are noise; F1 +0.033 is at the edge of the spread (0.032), so we do not count it as demonstrated. Tools raise precision a little but do not bring the recall lost to the playbook back.
 - Tool use in `full`: the model rarely used the file-reading tool. Over 3 runs x 30 PRs (90 PR-runs) it made 17 reads in total, in 11 PR-runs (12%); no read was refused; 4 diff chunks fell back to the plain (no-tool) path because the tool loop gave no usable answer; 537 model calls (about 6 per PR-run). With so few reads, the precision gain of `full` cannot be attributed to file reading: it may come from the combination of playbook, Skills and a different number of findings, which this ablation does not separate.
-- `agents_v2` was tuned on the error analysis of these same 30 PRs, so its row is optimistic.
-  TODO: check on dev PRs outside the ablation set if time allows.
+- `agents_v2` (2 runs only, so its spreads are underestimated; it was tuned on the error analysis of these same
+  30 PRs, so its row is optimistic): against `bare`, precision -0.018 (noise), recall -0.078 and F1 -0.079 (real);
+  against `agents`, precision -0.014, recall +0.027 and F1 +0.028, all noise. The playbook v2 did not recover the
+  recall lost to the playbook v1, even though it makes the model post more findings (44 against 36 in run 1).
+  The effect of "prefer fewer findings" in the v1 is therefore not confirmed as the main cause; what costs recall
+  was not isolated. A check on dev PRs outside the ablation set was not done.
 
 ## Error analysis
 Details, tag definitions and before/after counts: `error_analysis.md`. Before (playbook v1): wrong findings were mostly
 `speculative` (19 of 50); missed issues were `silent` (9) and `subtle` (9) out of 30. The playbook v1 told the model to
 prefer fewer findings and to lower its confidence, and the model produced 37 raw findings against 72 for `bare`.
-TODO: after-numbers.
+After (playbook v2, 2 runs): `agents_v2` finds 2 of the 30 missed issues (silent 0 of 9, subtle 1 of 9,
+cross_file 0 of 6, suppressed 1 of 6), against 4 for `bare` and 0 for `agents`. This is no evidence that the v2 fixed the misses.
 
 ## Seeded PRs
 Configs `bare_seeded`, `agents_seeded` and `agents_v2_seeded` (same model and settings as the ablation, 3 runs each, scored with `python evals/score_runs.py bare_seeded agents_seeded agents_v2_seeded --runs 3 --expect 5`).

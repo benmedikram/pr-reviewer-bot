@@ -42,4 +42,5 @@ Method (short version, chosen for lack of time): we count how many of the same 3
 
 How to read the number: the 30 issues were selected because `agents` never found them, so any other configuration will find a few by run-to-run variation alone. For reference, `bare` (no playbook) finds 4 of the 30 (3, 4 and 2 per run). `agents` finds 0 of 30 by construction (checked: the script gives 0). Only a clear gap above the `bare` figure would count as an effect of the playbook v2. The playbook v2 was written from the analysis of these same PRs, so the result is optimistic.
 
-Result: TODO (fill after the `agents_v2` run).
+Result (2 runs): `agents_v2` finds 2 of the 30 missed issues (run 1: 2, run 2: 1): silent 0 of 9, subtle 1 of 9, cross_file 0 of 6, suppressed 1 of 6. This is below the 4 of 30 found by `bare` and far from the target (the 9 silent misses are unchanged), so the fixes of the playbook v2 are **not shown to work**. The wrong findings were
+not re-tagged (see the method above).
