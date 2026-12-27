@@ -1,0 +1,1189 @@
+[
+  {
+    "id": "calcom-10600",
+    "repo": "calcom/cal.com",
+    "known": 5,
+    "skipped": null,
+    "calls": 7,
+    "bad_json": 0,
+    "kept": [
+      {
+        "file": "apps/web/components/auth/BackupCode.tsx",
+        "line": 7,
+        "severity": "high",
+        "message": "Component function is named TwoFactor in BackupCode.tsx, which creates a duplicate export name conflict if both files are imported in the same scope or wrong component is rendered.",
+        "confidence": 0.9,
+        "link": ""
+      },
+      {
+        "file": "apps/web/components/settings/EnableTwoFactorModal.tsx",
+        "line": 95,
+        "severity": "medium",
+        "message": "formatBackupCode is called on already formatted or raw codes inside map at line 95, and then formatBackupCode is called again inside the render method at line 204, causing backup codes to be incorrectly formatted or sliced twice.",
+        "confidence": 0.9
+      }
+    ],
+    "posted": [
+      {
+        "file": "apps/web/components/auth/BackupCode.tsx",
+        "line": 7,
+        "severity": "high",
+        "message": "Component function is named TwoFactor in BackupCode.tsx, which creates a duplicate export name conflict if both files are imported in the same scope or wrong component is rendered.",
+        "confidence": 0.9
+      },
+      {
+        "file": "apps/web/components/settings/EnableTwoFactorModal.tsx",
+        "line": 95,
+        "severity": "medium",
+        "message": "formatBackupCode is called on already formatted or raw codes inside map at line 95, and then formatBackupCode is called again inside the render method at line 204, causing backup codes to be incorrectly formatted or sliced twice.",
+        "confidence": 0.9
+      }
+    ],
+    "dropped": [],
+    "tokens_in": 16821,
+    "tokens_out": 234,
+    "tool_reads": 0,
+    "tool_refused": 0,
+    "plain_chunks": 0,
+    "model_calls": 7
+  },
+  {
+    "id": "calcom-11059",
+    "repo": "calcom/cal.com",
+    "known": 9,
+    "skipped": null,
+    "calls": 10,
+    "bad_json": 0,
+    "kept": [
+      {
+        "file": "apps/web/pages/api/webhook/app-credential.ts",
+        "line": 25,
+        "severity": "medium",
+        "message": "Node.js http headers are normalized to lowercase. Using `process.env.CALCOM_WEBHOOK_HEADER_NAME` which might contain uppercase characters will result in undefined header lookup when headers are automatically lowercased by Node.js.",
+        "confidence": 0.9
+      },
+      {
+        "file": "packages/app-store/_utils/oauth/parseRefreshTokenResponse.ts",
+        "line": 25,
+        "severity": "medium",
+        "message": "Property 'refresh_token' does not exist on type corresponding to minimumTokenResponseSchema (inferred as never or strict schema output without refresh_token), so accessing refreshTokenResponse.data.refresh_token or assigning to it will cause a runtime or type error when safeParse succeeds.",
+        "confidence": 0.85
+      },
+      {
+        "file": "packages/app-store/zoho-bigin/api/add.ts",
+        "line": 17,
+        "severity": "medium",
+        "message": "The redirect URI was hardcoded to 'zoho-bigin' instead of using appConfig.slug, which may break if the slug differs or changes.",
+        "confidence": 0.8
+      }
+    ],
+    "posted": [
+      {
+        "file": "apps/web/pages/api/webhook/app-credential.ts",
+        "line": 25,
+        "severity": "medium",
+        "message": "Node.js http headers are normalized to lowercase. Using `process.env.CALCOM_WEBHOOK_HEADER_NAME` which might contain uppercase characters will result in undefined header lookup when headers are automatically lowercased by Node.js.",
+        "confidence": 0.9
+      },
+      {
+        "file": "packages/app-store/_utils/oauth/parseRefreshTokenResponse.ts",
+        "line": 25,
+        "severity": "medium",
+        "message": "Property 'refresh_token' does not exist on type corresponding to minimumTokenResponseSchema (inferred as never or strict schema output without refresh_token), so accessing refreshTokenResponse.data.refresh_token or assigning to it will cause a runtime or type error when safeParse succeeds.",
+        "confidence": 0.85
+      },
+      {
+        "file": "packages/app-store/zoho-bigin/api/add.ts",
+        "line": 17,
+        "severity": "medium",
+        "message": "The redirect URI was hardcoded to 'zoho-bigin' instead of using appConfig.slug, which may break if the slug differs or changes.",
+        "confidence": 0.8
+      }
+    ],
+    "dropped": [],
+    "tokens_in": 25076,
+    "tokens_out": 404,
+    "tool_reads": 0,
+    "tool_refused": 0,
+    "plain_chunks": 0,
+    "model_calls": 12
+  },
+  {
+    "id": "calcom-14740",
+    "repo": "calcom/cal.com",
+    "known": 6,
+    "skipped": null,
+    "calls": 6,
+    "bad_json": 0,
+    "kept": [
+      {
+        "file": "packages/emails/email-manager.ts",
+        "line": 542,
+        "severity": "high",
+        "message": "When sending emails to new guests in sendAddGuestsEmails, attendees whose email is in newGuests receive AttendeeScheduledEmail instead of AttendeeAddGuestsEmail, which contradicts the intention of sending an add guests email.",
+        "confidence": 0.95
+      },
+      {
+        "file": "packages/emails/templates/organizer-add-guests-email.ts",
+        "line": 28,
+        "severity": "medium",
+        "message": "Accessing `this.calEvent.attendees[0].name` without checking if `this.calEvent.attendees` is empty will throw a TypeError when an event has no attendees.",
+        "confidence": 0.9
+      },
+      {
+        "file": "packages/trpc/server/routers/viewer/bookings/addGuests.handler.ts",
+        "line": 46,
+        "severity": "high",
+        "message": "Logic error: `isTeamAdminOrOwner` uses the `&&` operator instead of `||` (or checking team admin AND team owner separately where team owner implies admin). Currently, a user must be BOTH a team admin and a team owner to pass this check when not an organizer or attendee.",
+        "confidence": 0.95
+      }
+    ],
+    "posted": [
+      {
+        "file": "packages/emails/email-manager.ts",
+        "line": 542,
+        "severity": "high",
+        "message": "When sending emails to new guests in sendAddGuestsEmails, attendees whose email is in newGuests receive AttendeeScheduledEmail instead of AttendeeAddGuestsEmail, which contradicts the intention of sending an add guests email.",
+        "confidence": 0.95
+      },
+      {
+        "file": "packages/trpc/server/routers/viewer/bookings/addGuests.handler.ts",
+        "line": 46,
+        "severity": "high",
+        "message": "Logic error: `isTeamAdminOrOwner` uses the `&&` operator instead of `||` (or checking team admin AND team owner separately where team owner implies admin). Currently, a user must be BOTH a team admin and a team owner to pass this check when not an organizer or attendee.",
+        "confidence": 0.95
+      },
+      {
+        "file": "packages/emails/templates/organizer-add-guests-email.ts",
+        "line": 28,
+        "severity": "medium",
+        "message": "Accessing `this.calEvent.attendees[0].name` without checking if `this.calEvent.attendees` is empty will throw a TypeError when an event has no attendees.",
+        "confidence": 0.9
+      }
+    ],
+    "dropped": [],
+    "tokens_in": 15486,
+    "tokens_out": 381,
+    "tool_reads": 0,
+    "tool_refused": 0,
+    "plain_chunks": 0,
+    "model_calls": 6
+  },
+  {
+    "id": "calcom-14943",
+    "repo": "calcom/cal.com",
+    "known": 2,
+    "skipped": null,
+    "calls": 1,
+    "bad_json": 0,
+    "kept": [
+      {
+        "file": "packages/features/ee/workflows/api/scheduleSMSReminders.ts",
+        "line": 31,
+        "severity": "high",
+        "message": "The deleteMany query uses an OR condition where any WorkflowReminder with retryCount > 1 gets deleted regardless of whether its scheduled date has passed or if it is an SMS, because the second condition { retryCount: { gt: 1 } } lacks a method: WorkflowMethods.SMS check or scheduledDate check.",
+        "confidence": 0.95
+      }
+    ],
+    "posted": [
+      {
+        "file": "packages/features/ee/workflows/api/scheduleSMSReminders.ts",
+        "line": 31,
+        "severity": "high",
+        "message": "The deleteMany query uses an OR condition where any WorkflowReminder with retryCount > 1 gets deleted regardless of whether its scheduled date has passed or if it is an SMS, because the second condition { retryCount: { gt: 1 } } lacks a method: WorkflowMethods.SMS check or scheduledDate check.",
+        "confidence": 0.95
+      }
+    ],
+    "dropped": [],
+    "tokens_in": 2008,
+    "tokens_out": 115,
+    "tool_reads": 0,
+    "tool_refused": 0,
+    "plain_chunks": 0,
+    "model_calls": 1
+  },
+  {
+    "id": "calcom-22532",
+    "repo": "calcom/cal.com",
+    "known": 4,
+    "skipped": null,
+    "calls": 5,
+    "bad_json": 0,
+    "kept": [
+      {
+        "file": "scripts/test-gcal-webhooks.sh",
+        "line": 68,
+        "severity": "medium",
+        "message": "Using `sed -i ''` is macOS-specific and will fail on Linux where `sed -i` takes no backup suffix argument or expects `-i` without an empty string, breaking portability when running the script on Linux environments.",
+        "confidence": 0.95
+      }
+    ],
+    "posted": [
+      {
+        "file": "scripts/test-gcal-webhooks.sh",
+        "line": 68,
+        "severity": "medium",
+        "message": "Using `sed -i ''` is macOS-specific and will fail on Linux where `sed -i` takes no backup suffix argument or expects `-i` without an empty string, breaking portability when running the script on Linux environments.",
+        "confidence": 0.95
+      }
+    ],
+    "dropped": [],
+    "tokens_in": 13098,
+    "tokens_out": 148,
+    "tool_reads": 0,
+    "tool_refused": 0,
+    "plain_chunks": 0,
+    "model_calls": 6
+  },
+  {
+    "id": "calcom-7232",
+    "repo": "calcom/cal.com",
+    "known": 3,
+    "skipped": null,
+    "calls": 7,
+    "bad_json": 0,
+    "kept": [
+      {
+        "file": "packages/features/ee/workflows/api/scheduleEmailReminders.ts",
+        "line": 57,
+        "severity": "medium",
+        "message": "Calling `await` inside a `for` loop for each item in `remindersToCancel` causes sequential execution. If `client.request` fails for one reminder, subsequent reminders in the loop and the `Promise.all` at line 74 are skipped, leaving the remaining reminders neither cancelled on the external service nor deleted from the database.",
+        "confidence": 0.9
+      }
+    ],
+    "posted": [
+      {
+        "file": "packages/features/ee/workflows/api/scheduleEmailReminders.ts",
+        "line": 57,
+        "severity": "medium",
+        "message": "Calling `await` inside a `for` loop for each item in `remindersToCancel` causes sequential execution. If `client.request` fails for one reminder, subsequent reminders in the loop and the `Promise.all` at line 74 are skipped, leaving the remaining reminders neither cancelled on the external service nor deleted from the database.",
+        "confidence": 0.9
+      }
+    ],
+    "dropped": [],
+    "tokens_in": 15122,
+    "tokens_out": 500,
+    "tool_reads": 0,
+    "tool_refused": 0,
+    "plain_chunks": 0,
+    "model_calls": 9
+  },
+  {
+    "id": "calcom-8087",
+    "repo": "calcom/cal.com",
+    "known": 2,
+    "skipped": null,
+    "calls": 5,
+    "bad_json": 0,
+    "kept": [
+      {
+        "file": "packages/app-store/vital/lib/reschedule.ts",
+        "line": 125,
+        "severity": "medium",
+        "message": "Using an async callback inside forEach at line 125 means the promises returned by calendar.deleteEvent and deleteMeeting are ignored, leading to unawaited asynchronous operations and potential unhandled rejections or execution order issues when deleting events.",
+        "confidence": 0.95
+      },
+      {
+        "file": "packages/app-store/wipemycalother/lib/reschedule.ts",
+        "line": 125,
+        "severity": "medium",
+        "message": "Using an async callback inside `forEach` (line 125) means the returned promises from `getCalendar` and `deleteEvent` are not awaited by the loop. This can lead to unhandled rejections or execution continuing before deletions finish when `Reschedule` executes.",
+        "confidence": 0.95
+      },
+      {
+        "file": "packages/trpc/server/routers/viewer/bookings.tsx",
+        "line": 553,
+        "severity": "medium",
+        "message": "Using an async callback inside forEach at line 553 means the loop will not await the asynchronous deletion of calendar events. If credentialsMap.get(bookingRef.type) or calendar.deleteEvent fails, the rejection will be unhandled or occur out of order.",
+        "confidence": 0.9
+      }
+    ],
+    "posted": [
+      {
+        "file": "packages/app-store/vital/lib/reschedule.ts",
+        "line": 125,
+        "severity": "medium",
+        "message": "Using an async callback inside forEach at line 125 means the promises returned by calendar.deleteEvent and deleteMeeting are ignored, leading to unawaited asynchronous operations and potential unhandled rejections or execution order issues when deleting events.",
+        "confidence": 0.95
+      },
+      {
+        "file": "packages/app-store/wipemycalother/lib/reschedule.ts",
+        "line": 125,
+        "severity": "medium",
+        "message": "Using an async callback inside `forEach` (line 125) means the returned promises from `getCalendar` and `deleteEvent` are not awaited by the loop. This can lead to unhandled rejections or execution continuing before deletions finish when `Reschedule` executes.",
+        "confidence": 0.95
+      },
+      {
+        "file": "packages/trpc/server/routers/viewer/bookings.tsx",
+        "line": 553,
+        "severity": "medium",
+        "message": "Using an async callback inside forEach at line 553 means the loop will not await the asynchronous deletion of calendar events. If credentialsMap.get(bookingRef.type) or calendar.deleteEvent fails, the rejection will be unhandled or occur out of order.",
+        "confidence": 0.9
+      }
+    ],
+    "dropped": [],
+    "tokens_in": 11196,
+    "tokens_out": 647,
+    "tool_reads": 0,
+    "tool_refused": 0,
+    "plain_chunks": 0,
+    "model_calls": 7
+  },
+  {
+    "id": "discourse-060cda77",
+    "repo": "discourse/discourse",
+    "known": 6,
+    "skipped": null,
+    "calls": 7,
+    "bad_json": 0,
+    "kept": [
+      {
+        "file": "app/assets/javascripts/discourse/models/group.js",
+        "line": 21,
+        "severity": "medium",
+        "message": "findMembers returns undefined instead of a resolved promise when the group name is empty, which can cause callers chaining .then() (like setupController or route hooks) to throw an error.",
+        "confidence": 0.9
+      },
+      {
+        "file": "app/assets/javascripts/discourse/templates/group/members.hbs",
+        "line": 6,
+        "severity": "medium",
+        "message": "The template iterates over `members`, but the controller's model is set to the group model instance itself, and `members` is populated asynchronously as a property on the model, so the list will likely be undefined or empty.",
+        "confidence": 0.85
+      }
+    ],
+    "posted": [
+      {
+        "file": "app/assets/javascripts/discourse/models/group.js",
+        "line": 21,
+        "severity": "medium",
+        "message": "findMembers returns undefined instead of a resolved promise when the group name is empty, which can cause callers chaining .then() (like setupController or route hooks) to throw an error.",
+        "confidence": 0.9
+      },
+      {
+        "file": "app/assets/javascripts/discourse/templates/group/members.hbs",
+        "line": 6,
+        "severity": "medium",
+        "message": "The template iterates over `members`, but the controller's model is set to the group model instance itself, and `members` is populated asynchronously as a property on the model, so the list will likely be undefined or empty.",
+        "confidence": 0.85
+      }
+    ],
+    "dropped": [],
+    "tokens_in": 18274,
+    "tokens_out": 265,
+    "tool_reads": 0,
+    "tool_refused": 0,
+    "plain_chunks": 0,
+    "model_calls": 8
+  },
+  {
+    "id": "discourse-267d8be1",
+    "repo": "discourse/discourse",
+    "known": 1,
+    "skipped": null,
+    "calls": 1,
+    "bad_json": 0,
+    "kept": [],
+    "posted": [],
+    "dropped": [],
+    "tokens_in": 2752,
+    "tokens_out": 5,
+    "tool_reads": 0,
+    "tool_refused": 0,
+    "plain_chunks": 0,
+    "model_calls": 1
+  },
+  {
+    "id": "discourse-4f8aed29",
+    "repo": "discourse/discourse",
+    "known": 8,
+    "skipped": null,
+    "calls": 5,
+    "bad_json": 0,
+    "kept": [
+      {
+        "file": "app/views/embed/best.html.erb",
+        "line": 6,
+        "severity": "medium",
+        "message": "The ERB tag '<%- end if %>' on line 6 is syntactically invalid and will raise a TemplateSyntaxError when rendering the template.",
+        "confidence": 1.0
+      },
+      {
+        "file": "lib/topic_retriever.rb",
+        "line": 41,
+        "severity": "medium",
+        "message": "Jobs::PollFeed.new.execute({}) is called with an empty hash, but feed polling jobs typically expect arguments like a feed_url or feed_id, which will cause it to poll incorrectly or fail when processing feeds.",
+        "confidence": 0.8
+      }
+    ],
+    "posted": [
+      {
+        "file": "app/views/embed/best.html.erb",
+        "line": 6,
+        "severity": "medium",
+        "message": "The ERB tag '<%- end if %>' on line 6 is syntactically invalid and will raise a TemplateSyntaxError when rendering the template.",
+        "confidence": 1.0
+      },
+      {
+        "file": "lib/topic_retriever.rb",
+        "line": 41,
+        "severity": "medium",
+        "message": "Jobs::PollFeed.new.execute({}) is called with an empty hash, but feed polling jobs typically expect arguments like a feed_url or feed_id, which will cause it to poll incorrectly or fail when processing feeds.",
+        "confidence": 0.8
+      }
+    ],
+    "dropped": [],
+    "tokens_in": 16642,
+    "tokens_out": 199,
+    "tool_reads": 0,
+    "tool_refused": 0,
+    "plain_chunks": 0,
+    "model_calls": 5
+  },
+  {
+    "id": "discourse-5b229316",
+    "repo": "discourse/discourse",
+    "known": 3,
+    "skipped": null,
+    "calls": 1,
+    "bad_json": 0,
+    "kept": [],
+    "posted": [],
+    "dropped": [],
+    "tokens_in": 2718,
+    "tokens_out": 5,
+    "tool_reads": 0,
+    "tool_refused": 0,
+    "plain_chunks": 0,
+    "model_calls": 1
+  },
+  {
+    "id": "discourse-5f8a1302",
+    "repo": "discourse/discourse",
+    "known": 3,
+    "skipped": null,
+    "calls": 2,
+    "bad_json": 0,
+    "kept": [],
+    "posted": [],
+    "dropped": [],
+    "tokens_in": 5799,
+    "tokens_out": 10,
+    "tool_reads": 0,
+    "tool_refused": 0,
+    "plain_chunks": 0,
+    "model_calls": 2
+  },
+  {
+    "id": "discourse-6669a2d9",
+    "repo": "discourse/discourse",
+    "known": 2,
+    "skipped": null,
+    "calls": 4,
+    "bad_json": 0,
+    "kept": [
+      {
+        "file": "app/assets/javascripts/discourse/controllers/topic-unsubscribe.js.es6",
+        "line": 5,
+        "severity": "medium",
+        "message": "Typo in method name 'stopNotificiationsText' (misspelled 'Notificiations' instead of 'Notifications') will cause it not to match the property referenced in the template as 'stopNotificiationsText' or cause issues if corrected elsewhere.",
+        "confidence": 0.9
+      },
+      {
+        "file": "app/controllers/topics_controller.rb",
+        "line": 105,
+        "severity": "high",
+        "message": "TopicUser.find_by can return nil if no record exists for current_user and topic_id, causing a NoMethodError on line 107 when calling .notification_level.",
+        "confidence": 1.0
+      }
+    ],
+    "posted": [
+      {
+        "file": "app/controllers/topics_controller.rb",
+        "line": 105,
+        "severity": "high",
+        "message": "TopicUser.find_by can return nil if no record exists for current_user and topic_id, causing a NoMethodError on line 107 when calling .notification_level.",
+        "confidence": 1.0
+      },
+      {
+        "file": "app/assets/javascripts/discourse/controllers/topic-unsubscribe.js.es6",
+        "line": 5,
+        "severity": "medium",
+        "message": "Typo in method name 'stopNotificiationsText' (misspelled 'Notificiations' instead of 'Notifications') will cause it not to match the property referenced in the template as 'stopNotificiationsText' or cause issues if corrected elsewhere.",
+        "confidence": 0.9
+      }
+    ],
+    "dropped": [],
+    "tokens_in": 11455,
+    "tokens_out": 365,
+    "tool_reads": 0,
+    "tool_refused": 0,
+    "plain_chunks": 0,
+    "model_calls": 5
+  },
+  {
+    "id": "discourse-d1c69189",
+    "repo": "discourse/discourse",
+    "known": 7,
+    "skipped": null,
+    "calls": 7,
+    "bad_json": 0,
+    "kept": [
+      {
+        "file": "app/assets/javascripts/admin/components/embeddable-host.js.es6",
+        "line": 19,
+        "severity": "medium",
+        "message": "The computed property depends on 'buffered.host', but the mixin 'bufferedProperty('host')' creates a buffered property named 'buffered.host' only if configured, or more standardly the property on the buffer is accessed via 'buffered.property_name'. However, looking at line 33, it gets 'host' from the buffer using 'this.get(\"buffered\").getProperties(\"host\")'. In Ember with buffered-content, the property name on the buffer corresponding to 'host' is accessed as 'buffered.host', but line 19 passes 'buffered.host' as a dependent key to the computed macro '@computed(\"buffered.host\", ...)', where 'buffered.host' as a dependent key watches the nested property 'host' on the 'buffered' object, which may not fire correctly if the buffer itself or its property changes. More importantly, looking at line 21, the function argument is named 'host', but it receives the value of 'buffered.host'. If the user types in the input bound to 'buffered.host', `Ember.isEmpty(host)` checks if the buffered host string is empty. However, `bufferedProperty` creates properties directly on the component (e.g. `this.get('host')` returns the buffered value when editing, or `this.get('buffered.host')` depending on the mixin implementation). If `bufferedProperty('host')` is used, the buffered attribute is accessed via `this.get('host')` or `this.get('buffered.host')`. If `host` parameter in `cantSave(host, isSaving)` refers to `buffered.host`, but the component's `host` model is the second argument or `isSaving` is the second argument (since `host.isSaving` is passed as the second dependent key), `isSaving` will be passed as the second parameter `isSaving`, but what is the first parameter? The first dependent key is 'buffered.host', so the first argument to `cantSave` is the value of `buffered.host`. But wait, if `bufferedProperty('host')` is used, the original model is `this.get('model')` or `this.get('host')` (if model is host). Here the component is bound to `host` via `bufferedProperty('host')`, which proxies `host` property. Thus `this.get('host')` is already the buffered value. Passing `buffered.host` as a dependent key when `buffered` object might not have a `buffered` property (it's usually `buffered` as an object, so `buffered.host` watches property `host` on `buffered`). Actually, looking closely at Ember computed properties, `@computed('buffered.host', ...)` depends on `buffered.host`. If `buffered` is an object, `buffered.host` is valid, but if `buffered` is null or undefined initially, accessing `buffered.host` can throw an error or fail to update.",
+        "confidence": 0.8
+      },
+      {
+        "file": "app/controllers/admin/embeddable_hosts_controller.rb",
+        "line": 15,
+        "severity": "medium",
+        "message": "When host = EmbeddableHost.where(id: params[:id]).first returns nil (e.g., passing a non-existent id), calling host.destroy on line 16 will raise a NoMethodError for undefined method 'destroy' on nil.",
+        "confidence": 0.9
+      },
+      {
+        "file": "db/migrate/20150818190757_create_embeddable_hosts.rb",
+        "line": 25,
+        "severity": "high",
+        "message": "SQL injection vulnerability: unescaped host string `h` is interpolated directly into the SQL query string.",
+        "confidence": 0.95
+      }
+    ],
+    "posted": [
+      {
+        "file": "db/migrate/20150818190757_create_embeddable_hosts.rb",
+        "line": 25,
+        "severity": "high",
+        "message": "SQL injection vulnerability: unescaped host string `h` is interpolated directly into the SQL query string.",
+        "confidence": 0.95
+      },
+      {
+        "file": "app/controllers/admin/embeddable_hosts_controller.rb",
+        "line": 15,
+        "severity": "medium",
+        "message": "When host = EmbeddableHost.where(id: params[:id]).first returns nil (e.g., passing a non-existent id), calling host.destroy on line 16 will raise a NoMethodError for undefined method 'destroy' on nil.",
+        "confidence": 0.9
+      },
+      {
+        "file": "app/assets/javascripts/admin/components/embeddable-host.js.es6",
+        "line": 19,
+        "severity": "medium",
+        "message": "The computed property depends on 'buffered.host', but the mixin 'bufferedProperty('host')' creates a buffered property named 'buffered.host' only if configured, or more standardly the property on the buffer is accessed via 'buffered.property_name'. However, looking at line 33, it gets 'host' from the buffer using 'this.get(\"buffered\").getProperties(\"host\")'. In Ember with buffered-content, the property name on the buffer corresponding to 'host' is accessed as 'buffered.host', but line 19 passes 'buffered.host' as a dependent key to the computed macro '@computed(\"buffered.host\", ...)', where 'buffered.host' as a dependent key watches the nested property 'host' on the 'buffered' object, which may not fire correctly if the buffer itself or its property changes. More importantly, looking at line 21, the function argument is named 'host', but it receives the value of 'buffered.host'. If the user types in the input bound to 'buffered.host', `Ember.isEmpty(host)` checks if the buffered host string is empty. However, `bufferedProperty` creates properties directly on the component (e.g. `this.get('host')` returns the buffered value when editing, or `this.get('buffered.host')` depending on the mixin implementation). If `bufferedProperty('host')` is used, the buffered attribute is accessed via `this.get('host')` or `this.get('buffered.host')`. If `host` parameter in `cantSave(host, isSaving)` refers to `buffered.host`, but the component's `host` model is the second argument or `isSaving` is the second argument (since `host.isSaving` is passed as the second dependent key), `isSaving` will be passed as the second parameter `isSaving`, but what is the first parameter? The first dependent key is 'buffered.host', so the first argument to `cantSave` is the value of `buffered.host`. But wait, if `bufferedProperty('host')` is used, the original model is `this.get('model')` or `this.get('host')` (if model is host). Here the component is bound to `host` via `bufferedProperty('host')`, which proxies `host` property. Thus `this.get('host')` is already the buffered value. Passing `buffered.host` as a dependent key when `buffered` object might not have a `buffered` property (it's usually `buffered` as an object, so `buffered.host` watches property `host` on `buffered`). Actually, looking closely at Ember computed properties, `@computed('buffered.host', ...)` depends on `buffered.host`. If `buffered` is an object, `buffered.host` is valid, but if `buffered` is null or undefined initially, accessing `buffered.host` can throw an error or fail to update.",
+        "confidence": 0.8
+      }
+    ],
+    "dropped": [],
+    "tokens_in": 20405,
+    "tokens_out": 973,
+    "tool_reads": 0,
+    "tool_refused": 0,
+    "plain_chunks": 0,
+    "model_calls": 7
+  },
+  {
+    "id": "discourse-d38c4d5f",
+    "repo": "discourse/discourse",
+    "known": 5,
+    "skipped": null,
+    "calls": 9,
+    "bad_json": 0,
+    "kept": [
+      {
+        "file": "app/assets/stylesheets/desktop/user.scss",
+        "line": 522,
+        "severity": "medium",
+        "message": "Unintended value change: light-mode lightness changed from 30% to 50% when replacing scale-color($primary, $lightness: 30%) with dark-light-choose(scale-color($primary, $lightness: 50%), ...).",
+        "confidence": 0.95
+      }
+    ],
+    "posted": [
+      {
+        "file": "app/assets/stylesheets/desktop/user.scss",
+        "line": 522,
+        "severity": "medium",
+        "message": "Unintended value change: light-mode lightness changed from 30% to 50% when replacing scale-color($primary, $lightness: 30%) with dark-light-choose(scale-color($primary, $lightness: 50%), ...).",
+        "confidence": 0.95
+      }
+    ],
+    "dropped": [],
+    "tokens_in": 26013,
+    "tokens_out": 178,
+    "tool_reads": 0,
+    "tool_refused": 0,
+    "plain_chunks": 0,
+    "model_calls": 10
+  },
+  {
+    "id": "grafana-103633",
+    "repo": "grafana/grafana",
+    "known": 3,
+    "skipped": null,
+    "calls": 5,
+    "bad_json": 0,
+    "kept": [],
+    "posted": [],
+    "dropped": [],
+    "tokens_in": 11360,
+    "tokens_out": 33,
+    "tool_reads": 0,
+    "tool_refused": 0,
+    "plain_chunks": 0,
+    "model_calls": 6
+  },
+  {
+    "id": "grafana-107534",
+    "repo": "grafana/grafana",
+    "known": 1,
+    "skipped": null,
+    "calls": 2,
+    "bad_json": 0,
+    "kept": [],
+    "posted": [],
+    "dropped": [],
+    "tokens_in": 4081,
+    "tokens_out": 14,
+    "tool_reads": 0,
+    "tool_refused": 0,
+    "plain_chunks": 0,
+    "model_calls": 2
+  },
+  {
+    "id": "grafana-76186",
+    "repo": "grafana/grafana",
+    "known": 3,
+    "skipped": null,
+    "calls": 6,
+    "bad_json": 0,
+    "kept": [],
+    "posted": [],
+    "dropped": [],
+    "tokens_in": 12703,
+    "tokens_out": 38,
+    "tool_reads": 0,
+    "tool_refused": 0,
+    "plain_chunks": 0,
+    "model_calls": 6
+  },
+  {
+    "id": "grafana-80329",
+    "repo": "grafana/grafana",
+    "known": 2,
+    "skipped": null,
+    "calls": 3,
+    "bad_json": 0,
+    "kept": [],
+    "posted": [],
+    "dropped": [],
+    "tokens_in": 9058,
+    "tokens_out": 19,
+    "tool_reads": 0,
+    "tool_refused": 0,
+    "plain_chunks": 0,
+    "model_calls": 3
+  },
+  {
+    "id": "grafana-90045",
+    "repo": "grafana/grafana",
+    "known": 3,
+    "skipped": null,
+    "calls": 7,
+    "bad_json": 0,
+    "kept": [
+      {
+        "file": "pkg/apiserver/rest/dualwriter_mode3.go",
+        "line": 51,
+        "severity": "medium",
+        "message": "Spawning a goroutine using the request context 'ctx' (line 51) will cause the context to be canceled as soon as the HTTP request handler returns, potentially cutting short the asynchronous Legacy.Create operation prematurely despite using a timeout cause.",
+        "confidence": 0.95
+      },
+      {
+        "file": "pkg/apiserver/rest/dualwriter_mode3.go",
+        "line": 59,
+        "severity": "low",
+        "message": "In DualWriterMode3.Create, the function returns 'err' from the storage create, but if 'err' is nil, it returns 'created, err' which is correct. However, if 'err' is non-nil, it returns early on line 46. Thus 'err' on line 59 is always guaranteed to be nil, making 'return created, err' identical to 'return created, nil'.",
+        "confidence": 0.9
+      },
+      {
+        "file": "pkg/apiserver/rest/dualwriter_mode3.go",
+        "line": 97,
+        "severity": "medium",
+        "message": "In DualWriterMode3.Delete, klog.NewContext uses 'd.Log' instead of the derived 'log' variable with request-scoped key-values, failing to propagate the request-scoped logger to the context.",
+        "confidence": 0.9
+      },
+      {
+        "file": "pkg/apiserver/rest/dualwriter_mode3.go",
+        "line": 106,
+        "severity": "low",
+        "message": "In DualWriterMode3.Delete, recordStorageDuration uses 'name' instead of 'options.Kind' as the resource/kind parameter, which is inconsistent with recordStorageDuration calls in other methods like Create, Get, List, and Update.",
+        "confidence": 0.85
+      },
+      {
+        "file": "pkg/apiserver/rest/dualwriter_mode3.go",
+        "line": 110,
+        "severity": "medium",
+        "message": "Spawning a goroutine using the request context 'ctx' (line 110) in DualWriterMode3.Delete will cause the context to be canceled when the request completes, terminating the background legacy delete prematurely.",
+        "confidence": 0.95
+      },
+      {
+        "file": "pkg/apiserver/rest/dualwriter_mode3.go",
+        "line": 166,
+        "severity": "high",
+        "message": "In `DeleteCollection`'s asynchronous goroutine on line 166, `d.recordStorageDuration` is called with the legacy operation result instead of `d.recordLegacyDuration`, incorrectly recording legacy duration metrics as storage metrics.",
+        "confidence": 0.95
+      }
+    ],
+    "posted": [
+      {
+        "file": "pkg/apiserver/rest/dualwriter_mode3.go",
+        "line": 166,
+        "severity": "high",
+        "message": "In `DeleteCollection`'s asynchronous goroutine on line 166, `d.recordStorageDuration` is called with the legacy operation result instead of `d.recordLegacyDuration`, incorrectly recording legacy duration metrics as storage metrics.",
+        "confidence": 0.95
+      },
+      {
+        "file": "pkg/apiserver/rest/dualwriter_mode3.go",
+        "line": 51,
+        "severity": "medium",
+        "message": "Spawning a goroutine using the request context 'ctx' (line 51) will cause the context to be canceled as soon as the HTTP request handler returns, potentially cutting short the asynchronous Legacy.Create operation prematurely despite using a timeout cause.",
+        "confidence": 0.95
+      },
+      {
+        "file": "pkg/apiserver/rest/dualwriter_mode3.go",
+        "line": 110,
+        "severity": "medium",
+        "message": "Spawning a goroutine using the request context 'ctx' (line 110) in DualWriterMode3.Delete will cause the context to be canceled when the request completes, terminating the background legacy delete prematurely.",
+        "confidence": 0.95
+      },
+      {
+        "file": "pkg/apiserver/rest/dualwriter_mode3.go",
+        "line": 97,
+        "severity": "medium",
+        "message": "In DualWriterMode3.Delete, klog.NewContext uses 'd.Log' instead of the derived 'log' variable with request-scoped key-values, failing to propagate the request-scoped logger to the context.",
+        "confidence": 0.9
+      },
+      {
+        "file": "pkg/apiserver/rest/dualwriter_mode3.go",
+        "line": 59,
+        "severity": "low",
+        "message": "In DualWriterMode3.Create, the function returns 'err' from the storage create, but if 'err' is nil, it returns 'created, err' which is correct. However, if 'err' is non-nil, it returns early on line 46. Thus 'err' on line 59 is always guaranteed to be nil, making 'return created, err' identical to 'return created, nil'.",
+        "confidence": 0.9
+      }
+    ],
+    "dropped": [
+      "over_limit"
+    ],
+    "tokens_in": 21181,
+    "tokens_out": 735,
+    "tool_reads": 0,
+    "tool_refused": 0,
+    "plain_chunks": 0,
+    "model_calls": 7
+  },
+  {
+    "id": "grafana-94942",
+    "repo": "grafana/grafana",
+    "known": 2,
+    "skipped": null,
+    "calls": 3,
+    "bad_json": 0,
+    "kept": [
+      {
+        "file": "pkg/expr/reader.go",
+        "line": 194,
+        "severity": "high",
+        "message": "The function enableSqlExpressions always returns false regardless of the feature flag state because lines 196-198 return false when enabled is true, and line 199 unconditionally returns false. Therefore, any SQL expression query will always be blocked with 'sqlExpressions is not implemented'.",
+        "confidence": 1.0
+      }
+    ],
+    "posted": [
+      {
+        "file": "pkg/expr/reader.go",
+        "line": 194,
+        "severity": "high",
+        "message": "The function enableSqlExpressions always returns false regardless of the feature flag state because lines 196-198 return false when enabled is true, and line 199 unconditionally returns false. Therefore, any SQL expression query will always be blocked with 'sqlExpressions is not implemented'.",
+        "confidence": 1.0
+      }
+    ],
+    "dropped": [],
+    "tokens_in": 9082,
+    "tokens_out": 135,
+    "tool_reads": 0,
+    "tool_refused": 0,
+    "plain_chunks": 0,
+    "model_calls": 3
+  },
+  {
+    "id": "grafana-97529",
+    "repo": "grafana/grafana",
+    "known": 2,
+    "skipped": null,
+    "calls": 3,
+    "bad_json": 0,
+    "kept": [],
+    "posted": [],
+    "dropped": [],
+    "tokens_in": 6682,
+    "tokens_out": 19,
+    "tool_reads": 0,
+    "tool_refused": 0,
+    "plain_chunks": 0,
+    "model_calls": 3
+  },
+  {
+    "id": "keycloak-33832",
+    "repo": "keycloak/keycloak",
+    "known": 4,
+    "skipped": null,
+    "calls": 7,
+    "bad_json": 0,
+    "kept": [
+      {
+        "file": "authz/client/src/main/java/org/keycloak/authorization/client/util/crypto/AuthzClientCryptoProvider.java",
+        "line": 63,
+        "severity": "medium",
+        "message": "KeyStore.getInstance(KeyStore.getDefaultType()).getProvider() returns the provider of the default keystore type (e.g., SUN or PKCS12), not the Bouncy Castle provider as required by getBouncyCastleProvider().",
+        "confidence": 0.9
+      }
+    ],
+    "posted": [
+      {
+        "file": "authz/client/src/main/java/org/keycloak/authorization/client/util/crypto/AuthzClientCryptoProvider.java",
+        "line": 63,
+        "severity": "medium",
+        "message": "KeyStore.getInstance(KeyStore.getDefaultType()).getProvider() returns the provider of the default keystore type (e.g., SUN or PKCS12), not the Bouncy Castle provider as required by getBouncyCastleProvider().",
+        "confidence": 0.9
+      }
+    ],
+    "dropped": [],
+    "tokens_in": 17634,
+    "tokens_out": 177,
+    "tool_reads": 0,
+    "tool_refused": 0,
+    "plain_chunks": 0,
+    "model_calls": 7
+  },
+  {
+    "id": "keycloak-37429",
+    "repo": "keycloak/keycloak",
+    "known": 5,
+    "skipped": null,
+    "calls": 16,
+    "bad_json": 0,
+    "kept": [
+      {
+        "file": "misc/theme-verifier/src/main/java/org/keycloak/themeverifier/VerifyMessageProperties.java",
+        "line": 155,
+        "severity": "medium",
+        "message": "In santizeAnchors, value.replaceFirst uses englishMatcher.group() (the anchor tag found in englishValue) instead of matcher.group() (the anchor tag found in value), which will fail to replace the anchor tag in value when they differ or cause unexpected replacements.",
+        "confidence": 0.95
+      },
+      {
+        "file": "themes/src/main/resources-community/theme/base/account/messages/messages_lt.properties",
+        "line": 101,
+        "severity": "high",
+        "message": "The translation value for totpStep1 is in Italian instead of Lithuanian, which contradicts the language of the file (messages_lt.properties) and the surrounding Lithuanian messages.",
+        "confidence": 0.95
+      },
+      {
+        "file": "themes/src/main/resources-community/theme/base/email/messages/messages_lt.properties",
+        "line": 3,
+        "severity": "low",
+        "message": "Typo in HTML template: '<p>nJei' contains a literal 'n' character instead of a newline or proper text, remaining from line 2.",
+        "confidence": 0.9
+      },
+      {
+        "file": "themes/src/main/resources-community/theme/base/email/messages/messages_lt.properties",
+        "line": 6,
+        "severity": "low",
+        "message": "Typo in HTML template: '<p>\u017eas' is missing the beginning of the word ('Ka\u017eas'), leaving an incomplete word compared to line 5.",
+        "confidence": 0.9
+      },
+      {
+        "file": "themes/src/main/resources-community/theme/base/login/messages/messages_lt.properties",
+        "line": 71,
+        "severity": "medium",
+        "message": "The Lithuanian properties file (messages_lt.properties) has been incorrectly updated with an Italian translation ('Installa una delle seguenti applicazioni sul tuo cellulare:') on line 71, introducing wrong localization for Lithuanian users.",
+        "confidence": 1.0
+      },
+      {
+        "file": "themes/src/main/resources-community/theme/base/login/messages/messages_sk.properties",
+        "line": 501,
+        "severity": "high",
+        "message": "In the property error-invalid-multivalued-size, the second choice format argument was changed from {1} to {2} ({2,choice,...}), but the maximum allowed size variable is {2}, whereas the choice format options (0#hodn\u00f4t|1#hodnotu|1<hodnoty|4<hodn\u00f4t) evaluate based on the number passed to the choice format. If the maximum size {2} is 1 or greater than 4, using {2} inside the choice format instead of the current value {1} will incorrectly pluralize based on the maximum limit rather than the actual number of values.",
+        "confidence": 0.9
+      }
+    ],
+    "posted": [
+      {
+        "file": "themes/src/main/resources-community/theme/base/account/messages/messages_lt.properties",
+        "line": 101,
+        "severity": "high",
+        "message": "The translation value for totpStep1 is in Italian instead of Lithuanian, which contradicts the language of the file (messages_lt.properties) and the surrounding Lithuanian messages.",
+        "confidence": 0.95
+      },
+      {
+        "file": "themes/src/main/resources-community/theme/base/login/messages/messages_sk.properties",
+        "line": 501,
+        "severity": "high",
+        "message": "In the property error-invalid-multivalued-size, the second choice format argument was changed from {1} to {2} ({2,choice,...}), but the maximum allowed size variable is {2}, whereas the choice format options (0#hodn\u00f4t|1#hodnotu|1<hodnoty|4<hodn\u00f4t) evaluate based on the number passed to the choice format. If the maximum size {2} is 1 or greater than 4, using {2} inside the choice format instead of the current value {1} will incorrectly pluralize based on the maximum limit rather than the actual number of values.",
+        "confidence": 0.9
+      },
+      {
+        "file": "themes/src/main/resources-community/theme/base/login/messages/messages_lt.properties",
+        "line": 71,
+        "severity": "medium",
+        "message": "The Lithuanian properties file (messages_lt.properties) has been incorrectly updated with an Italian translation ('Installa una delle seguenti applicazioni sul tuo cellulare:') on line 71, introducing wrong localization for Lithuanian users.",
+        "confidence": 1.0
+      },
+      {
+        "file": "misc/theme-verifier/src/main/java/org/keycloak/themeverifier/VerifyMessageProperties.java",
+        "line": 155,
+        "severity": "medium",
+        "message": "In santizeAnchors, value.replaceFirst uses englishMatcher.group() (the anchor tag found in englishValue) instead of matcher.group() (the anchor tag found in value), which will fail to replace the anchor tag in value when they differ or cause unexpected replacements.",
+        "confidence": 0.95
+      },
+      {
+        "file": "themes/src/main/resources-community/theme/base/email/messages/messages_lt.properties",
+        "line": 3,
+        "severity": "low",
+        "message": "Typo in HTML template: '<p>nJei' contains a literal 'n' character instead of a newline or proper text, remaining from line 2.",
+        "confidence": 0.9
+      }
+    ],
+    "dropped": [
+      "over_limit"
+    ],
+    "tokens_in": 41793,
+    "tokens_out": 854,
+    "tool_reads": 0,
+    "tool_refused": 0,
+    "plain_chunks": 0,
+    "model_calls": 17
+  },
+  {
+    "id": "keycloak-37634",
+    "repo": "keycloak/keycloak",
+    "known": 4,
+    "skipped": null,
+    "calls": 13,
+    "bad_json": 0,
+    "kept": [
+      {
+        "file": "services/src/main/java/org/keycloak/protocol/oidc/encode/AccessTokenContext.java",
+        "line": 73,
+        "severity": "high",
+        "message": "Copy-paste error in null check: Objects.requireNonNull checks grantType again instead of rawTokenId, causing rawTokenId to remain unchecked for null when passed to the constructor.",
+        "confidence": 1.0
+      },
+      {
+        "file": "testsuite/integration-arquillian/tests/base/src/test/java/org/keycloak/testsuite/AssertEvents.java",
+        "line": 483,
+        "severity": "high",
+        "message": "In isAccessTokenId, the condition `if (items[0].substring(3, 5).equals(expectedGrantShortcut)) return false;` returns false when the grant type shortcut matches the expected one, instead of returning true. This causes tests to fail when the grant shortcut matches, because it inverts the expected check.",
+        "confidence": 1.0
+      }
+    ],
+    "posted": [
+      {
+        "file": "services/src/main/java/org/keycloak/protocol/oidc/encode/AccessTokenContext.java",
+        "line": 73,
+        "severity": "high",
+        "message": "Copy-paste error in null check: Objects.requireNonNull checks grantType again instead of rawTokenId, causing rawTokenId to remain unchecked for null when passed to the constructor.",
+        "confidence": 1.0
+      },
+      {
+        "file": "testsuite/integration-arquillian/tests/base/src/test/java/org/keycloak/testsuite/AssertEvents.java",
+        "line": 483,
+        "severity": "high",
+        "message": "In isAccessTokenId, the condition `if (items[0].substring(3, 5).equals(expectedGrantShortcut)) return false;` returns false when the grant type shortcut matches the expected one, instead of returning true. This causes tests to fail when the grant shortcut matches, because it inverts the expected check.",
+        "confidence": 1.0
+      }
+    ],
+    "dropped": [],
+    "tokens_in": 29286,
+    "tokens_out": 443,
+    "tool_reads": 0,
+    "tool_refused": 0,
+    "plain_chunks": 0,
+    "model_calls": 14
+  },
+  {
+    "id": "keycloak-38446",
+    "repo": "keycloak/keycloak",
+    "known": 2,
+    "skipped": null,
+    "calls": 7,
+    "bad_json": 0,
+    "kept": [
+      {
+        "file": "testsuite/integration-arquillian/tests/base/src/test/java/org/keycloak/testsuite/federation/storage/BackwardsCompatibilityUserStorageTest.java",
+        "line": 135,
+        "severity": "medium",
+        "message": "Typo in configuration alias string 'delayed-suthenticator-config' instead of 'delayed-authenticator-config'.",
+        "confidence": 0.9
+      },
+      {
+        "file": "testsuite/integration-arquillian/tests/base/src/test/java/org/keycloak/testsuite/federation/storage/BackwardsCompatibilityUserStorageTest.java",
+        "line": 482,
+        "severity": "high",
+        "message": "Using requestedCode (which equals expectedCode, likely 1-based indexing) as an index to access generatedRecoveryAuthnCodes will throw an IndexOutOfBoundsException if expectedCode starts at 1, or access the wrong element since lists are 0-indexed.",
+        "confidence": 0.9
+      }
+    ],
+    "posted": [
+      {
+        "file": "testsuite/integration-arquillian/tests/base/src/test/java/org/keycloak/testsuite/federation/storage/BackwardsCompatibilityUserStorageTest.java",
+        "line": 482,
+        "severity": "high",
+        "message": "Using requestedCode (which equals expectedCode, likely 1-based indexing) as an index to access generatedRecoveryAuthnCodes will throw an IndexOutOfBoundsException if expectedCode starts at 1, or access the wrong element since lists are 0-indexed.",
+        "confidence": 0.9
+      },
+      {
+        "file": "testsuite/integration-arquillian/tests/base/src/test/java/org/keycloak/testsuite/federation/storage/BackwardsCompatibilityUserStorageTest.java",
+        "line": 135,
+        "severity": "medium",
+        "message": "Typo in configuration alias string 'delayed-suthenticator-config' instead of 'delayed-authenticator-config'.",
+        "confidence": 0.9
+      }
+    ],
+    "dropped": [],
+    "tokens_in": 16714,
+    "tokens_out": 251,
+    "tool_reads": 0,
+    "tool_refused": 0,
+    "plain_chunks": 0,
+    "model_calls": 8
+  },
+  {
+    "id": "sentry-77754",
+    "repo": "getsentry/sentry",
+    "known": 4,
+    "skipped": null,
+    "calls": 4,
+    "bad_json": 0,
+    "kept": [
+      {
+        "file": "src/sentry/integrations/services/assignment_source.py",
+        "line": 18,
+        "severity": "medium",
+        "message": "Using timezone.now() as a default argument in a dataclass evaluates once at module import time, resulting in a stale timestamp for all subsequent AssignmentSource instances created without an explicit queued argument.",
+        "confidence": 1.0
+      },
+      {
+        "file": "tests/sentry/integrations/services/test_assignment_source.py",
+        "line": 36,
+        "severity": "medium",
+        "message": "The test asserts that result.get(\"queued\") is not None, but AssignmentSource to_dict implementation likely serializes source_name and integration_id, causing this assertion to fail with None since \"queued\" is not a field.",
+        "confidence": 0.8
+      }
+    ],
+    "posted": [
+      {
+        "file": "src/sentry/integrations/services/assignment_source.py",
+        "line": 18,
+        "severity": "medium",
+        "message": "Using timezone.now() as a default argument in a dataclass evaluates once at module import time, resulting in a stale timestamp for all subsequent AssignmentSource instances created without an explicit queued argument.",
+        "confidence": 1.0
+      },
+      {
+        "file": "tests/sentry/integrations/services/test_assignment_source.py",
+        "line": 36,
+        "severity": "medium",
+        "message": "The test asserts that result.get(\"queued\") is not None, but AssignmentSource to_dict implementation likely serializes source_name and integration_id, causing this assertion to fail with None since \"queued\" is not a field.",
+        "confidence": 0.8
+      }
+    ],
+    "dropped": [],
+    "tokens_in": 9400,
+    "tokens_out": 223,
+    "tool_reads": 0,
+    "tool_refused": 0,
+    "plain_chunks": 0,
+    "model_calls": 5
+  },
+  {
+    "id": "sentry-80168",
+    "repo": "getsentry/sentry",
+    "known": 3,
+    "skipped": null,
+    "calls": 8,
+    "bad_json": 0,
+    "kept": [
+      {
+        "file": "tests/sentry/workflow_engine/processors/test_detector.py",
+        "line": 191,
+        "severity": "medium",
+        "message": "In `test_state_results_multi_group`, `build_mock_occurrence_and_event` is called with value 6 for group_2, even though data_packet specifies 10 for group_2 on line 177, meaning the mock event data and occurrence won't match the actual evaluated value for group_2.",
+        "confidence": 0.9
+      }
+    ],
+    "posted": [
+      {
+        "file": "tests/sentry/workflow_engine/processors/test_detector.py",
+        "line": 191,
+        "severity": "medium",
+        "message": "In `test_state_results_multi_group`, `build_mock_occurrence_and_event` is called with value 6 for group_2, even though data_packet specifies 10 for group_2 on line 177, meaning the mock event data and occurrence won't match the actual evaluated value for group_2.",
+        "confidence": 0.9
+      }
+    ],
+    "dropped": [],
+    "tokens_in": 17274,
+    "tokens_out": 163,
+    "tool_reads": 0,
+    "tool_refused": 0,
+    "plain_chunks": 0,
+    "model_calls": 8
+  },
+  {
+    "id": "sentry-80528",
+    "repo": "getsentry/sentry",
+    "known": 2,
+    "skipped": null,
+    "calls": 5,
+    "bad_json": 0,
+    "kept": [
+      {
+        "file": "src/sentry/monitors/logic/incidents.py",
+        "line": 93,
+        "severity": "high",
+        "message": "When `failure_issue_threshold` > 1 and `monitor_env.status` is `MonitorStatus.ERROR`, `previous_checkins` contains only a single element (the current `failed_checkin`). However, `create_incident_occurrence` is called inside a loop over `checkins` fetched using `previous_checkins`, and inside `create_incident_occurrence` or its callers, it may expect multiple previous check-ins corresponding to the threshold window, leading to incomplete incident occurrences or missing context when an incident is already active.",
+        "confidence": 0.85
+      }
+    ],
+    "posted": [
+      {
+        "file": "src/sentry/monitors/logic/incidents.py",
+        "line": 93,
+        "severity": "high",
+        "message": "When `failure_issue_threshold` > 1 and `monitor_env.status` is `MonitorStatus.ERROR`, `previous_checkins` contains only a single element (the current `failed_checkin`). However, `create_incident_occurrence` is called inside a loop over `checkins` fetched using `previous_checkins`, and inside `create_incident_occurrence` or its callers, it may expect multiple previous check-ins corresponding to the threshold window, leading to incomplete incident occurrences or missing context when an incident is already active.",
+        "confidence": 0.85
+      }
+    ],
+    "dropped": [],
+    "tokens_in": 11783,
+    "tokens_out": 211,
+    "tool_reads": 0,
+    "tool_refused": 0,
+    "plain_chunks": 0,
+    "model_calls": 5
+  },
+  {
+    "id": "sentry-93824",
+    "repo": "getsentry/sentry",
+    "known": 5,
+    "skipped": null,
+    "calls": 5,
+    "bad_json": 0,
+    "kept": [],
+    "posted": [],
+    "dropped": [],
+    "tokens_in": 11195,
+    "tokens_out": 33,
+    "tool_reads": 0,
+    "tool_refused": 0,
+    "plain_chunks": 0,
+    "model_calls": 5
+  }
+]
