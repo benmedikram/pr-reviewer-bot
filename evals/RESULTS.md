@@ -120,12 +120,13 @@ Several configs can be given in one command (`python evals/score_runs.py bare ag
 every config after the first is compared with the first and labelled `noise` or `real`.
 
 **B. Re-run a configuration from the model (needs keys and free-tier quota).**
-Set `GEMINI_API_KEY` (reviewer and judge) and `GITHUB_PERSONAL_ACCESS_TOKEN` (read-only, public repositories;
-used to download diffs and, for the `full` config, to read files at the PR head commit) in `.env` or the environment.
+Set `GEMINI_API_KEY` (reviewer and judge) and `GITHUB_PERSONAL_ACCESS_TOKEN` (read-only, public repositories; used to download diffs and, for the `full` config, to read files at the PR head commit) in `.env` or the environment.
+The eval code imports the bot's prompt module, which creates a Groq client at import time: set `GROQ_API_KEY` to
+any value (for example `unused-for-evals`; no call is made to Groq). Langfuse prints an authentication warning
+and disables itself; this is harmless.
 
 ```
-python evals/fetch_diffs.py                       # diffs go to evals/diffs (not committed)
-python evals/add_seeded.py                        # the 5 seeded PRs (safe to rerun)
+python evals/fetch_diffs.py                       # diffs of all 52 PRs go to evals/diffs (not committed)
 python evals/run.py --config configs/bare.yaml --runs 3 --daily-limit 490
 python evals/score_runs.py bare --runs 3
 ```
@@ -133,11 +134,21 @@ python evals/score_runs.py bare --runs 3
 A configuration needs about 520 model requests (3 runs, 30 PRs), roughly one day of the free tier
 (about 500 requests per day per model). `run.py` stops cleanly at the daily limit and resumes with the
 same command; finished PRs are skipped and answered requests are served from `evals/cache`.
-A re-run is not byte-identical, because the model varies between runs even at temperature 0;
-its row should fall within the reported spread (check in the next paragraph).
+To redo a configuration from scratch, delete `evals/out/<config>` (and `evals/cache` to avoid cached answers).
+A re-run is not byte-identical, because the model varies between runs even at temperature 0.
 
-Tests: `pytest -q` (all tests) and `pytest evals/tests/test_metrics.py -q` (toy case: 3 posted, 2 correct,
-2 of 4 known found gives precision 0.67 and recall 0.50).
+**Reproduction test (28 December 2026).** Fresh clone of `main`, empty cache, `bare` re-run for 1 run (183 model
+requests, none cached) and re-judged from scratch: P 0.650, R 0.288, F1 0.399. The 3 original runs gave P 0.652 to
+0.672, R 0.315 to 0.324 and F1 0.426 to 0.437. Precision is inside the reported spread (0.660 +/- 0.020), but
+recall and F1 are 0.027 below the lowest original run (32 known issues found instead of 35 or 36 of 111). The
+criterion "a re-run lands within the reported spread" is therefore **not met** for recall and F1. A spread
+estimated from 3 runs underestimates the real run-to-run variation (the reviewer and the judge are not
+deterministic; we did not check whether the hosted model changed between the two dates). With the re-run as a
+fourth observation the spread of `bare` is 0.036 for recall and 0.038 for F1. Every difference called "real" in
+the ablation table stays larger than that (the smallest is `agents_v2`, recall -0.078 against `bare`), and the
+differences called noise stay noise, so the conclusions hold. The reported spreads are lower bounds.
+
+Tests: `pytest -q` (all tests) and `pytest evals/tests/test_metrics.py -q` (toy case: 3 posted, 2 correct, 2 of 4 known found gives precision 0.67 and recall 0.50).
 
 ## Limitations (week 3)
 - The ablation uses Gemini 3.5 Flash Lite; the production model is gpt-oss-120b. Conclusions about context may not transfer.
@@ -148,6 +159,7 @@ Tests: `pytest -q` (all tests) and `pytest evals/tests/test_metrics.py -q` (toy 
   wrong findings in the sample), so measured precision is a lower bound.
 - The 4 PRs over 800 changed lines are excluded from the ablation; recall on the full set is capped at about 93%.
 - The held-out set was not used.
+- The spread over 3 runs is a lower bound: a re-run of `bare` from a clean checkout fell below the range of the original runs on recall and F1 (see "Reproduce one row").
 
 ## LLM judge
 
